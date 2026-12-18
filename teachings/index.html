@@ -6,6 +6,7 @@
 <title>Ski teachings · Niseko</title>
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#0F1E3A">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect fill='%230f1e3a' width='32' height='32' rx='7'/%3E%3Cpath fill='%23e9cf8f' d='M3 25 16 5 29 25H23L16 14 9 25Z'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
@@ -21,7 +22,7 @@
     var hana = { hanazono:1, 'hz-keep':1, 'hz-open':1, 'hz-flat':1, 'hz-lower':1 };
     var hira = { hirafu:1, level:1, keep:1, turn:1, tip:1, aframe:1, look:1, hands:1 };
     var steep = { steep:1, 'st-run':1, 'st-line':1, 'st-phone':1 };
-    var face = { face:1, 'face-eyes':1, 'face-move':1 };
+    var face = { face:1, 'face-eyes':1, 'face-move':1, 'face-turns':1, 'face-drills':1 };
     var known = { hirafu:1, hanazono:1, steep:1, face:1 };
     if (!known[run]) {
       if (hana[h]) run = 'hanazono';
@@ -30,7 +31,7 @@
       else if (hira[h]) run = 'hirafu';
       else {
         var saved = localStorage.getItem('run');
-        run = known[saved] ? saved : 'hirafu';
+        run = known[saved] ? saved : 'face';
       }
     }
     document.documentElement.dataset.run = run;
@@ -73,6 +74,7 @@
   .langtog{position:absolute;top:0;right:0;display:inline-flex;padding:3px;gap:2px;border-radius:999px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.3)}
   .langtog button{border:0;background:transparent;color:#fff;font:600 14px/1 var(--sans);padding:8px 14px;border-radius:999px;cursor:pointer;min-height:36px}
   html[data-lang="en"] .langtog [data-set="en"], html[data-lang="zh"] .langtog [data-set="zh"]{background:#fff;color:#0F1E3A}
+  html[data-run="face"] .other-title,
   html[data-run="hirafu"] [data-for]:not([data-for="hirafu"]),
   html[data-run="hanazono"] [data-for]:not([data-for="hanazono"]),
   html[data-run="steep"] [data-for]:not([data-for="steep"]),
@@ -87,8 +89,9 @@
   html[data-run="steep"] #read,
   html[data-run="face"] #read{order:2}
   html[data-run="hanazono"] #plan,
-  html[data-run="steep"] #plan,
-  html[data-run="face"] #plan{order:3}
+  html[data-run="steep"] #plan{order:3}
+  html[data-run="face"] main :is(#face-turns,#face-drills){order:-1}
+  html[data-run="face"] main #plan{order:0}
   .chooser{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;max-width:1040px;margin:0 auto;padding:10px 12px;border-bottom:1px solid var(--line)}
   .chooser button{appearance:none;text-align:left;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:12px;padding:10px 12px;cursor:pointer;font:inherit;min-height:52px}
   .chooser button b{display:block;font-size:15px;letter-spacing:-.01em}
@@ -147,21 +150,108 @@
   li{margin:4px 0}
   .k{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:700;margin:0 0 4px}
   .compare{display:flex;justify-content:space-around;gap:12px;text-align:center}
+  .compare svg{max-width:100%;height:auto}
   .compare figcaption{padding-top:4px}
   .plan{gap:8px}
   .step{display:grid;grid-template-columns:32px 1fr;gap:10px;align-items:start}
   .n{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:var(--accent-soft);color:var(--accent);font-weight:700}
+  html[data-run="face"] header.top{
+    background:linear-gradient(90deg,#0F1E3A 28%,rgba(15,30,58,.91) 48%,rgba(15,30,58,.14)),
+      url("media/frames/face-slope.jpg") right 36% / max(70%,760px) auto no-repeat,#0F1E3A;
+  }
+  html[data-run="face"] .langtog{background:#0F1E3ACC}
+  html[data-run="face"] .lede{max-width:56ch}
+  #face-turns{padding-top:22px}
+  .review-head,.practice-head{display:flex;align-items:center;gap:12px;justify-content:space-between;flex-wrap:wrap;margin-bottom:12px}
+  .review-head h2,.practice-head h2{margin:0;font-size:clamp(23px,2.5vw,30px)}
+  .moments{display:flex;gap:6px;align-items:center}
+  .moments .k{margin:0 4px 0 0}
+  .moments button{cursor:pointer;background:var(--card);padding:10px 13px;border:1px solid var(--line);border-radius:9px;font:600 14px/1.3 var(--sans);font-variant-numeric:tabular-nums;color:var(--ink)}
+  .moments button:hover{border-color:var(--gold-line)}
+  .moments button[aria-pressed=true]{background:#0F1E3A;color:#fff;border-color:var(--gold-line);box-shadow:inset 0 0 0 1px var(--gold-line)}
+  .pair{display:grid;grid-template-columns:1fr 1fr;gap:2px;background:#0F1E3A}
+  .pair>div{min-width:0;overflow:hidden}
+  .film-label{background:#172B4F;color:#fff;display:flex;align-items:center;justify-content:space-between;gap:6px;padding:10px 16px;font:600 14px/1.4 var(--sans)}
+  .film-label output{color:#F5DFA8;font:600 13px ui-monospace,Menlo,monospace}
+  .stage{position:relative;background:#0F1E3A}
+  .stage video{display:block;width:100%;height:auto;aspect-ratio:168/95}
+  .stage i{position:absolute;transform:translate(-50%,-125%);width:clamp(8px,1.2vw,13px);height:clamp(7px,1vw,12px);pointer-events:none;filter:drop-shadow(0 1px 1px #0F1E3A)}
+  .stage i::after{content:"";display:block;height:100%;background:#FFCE5D;clip-path:polygon(0 0,100% 0,50% 100%)}
+  .playbar{padding:6px 16px;display:flex;align-items:center;gap:16px;background:#0F1E3A;color:#fff}
+  .playbar button{background:transparent;color:inherit;display:flex;align-items:center;justify-content:center;gap:8px;font:600 14px var(--sans);border:none;padding:0;min-height:44px;cursor:pointer;white-space:nowrap}
+  .playbar .toggle{min-width:80px}
+  .playbar .toggle::before{content:"";border:7px solid transparent;border-left:11px solid currentColor;border-right:0}
+  .playbar.pause .toggle::before{height:14px;border:solid currentColor;border-width:0 4px;width:4px}
+  .playbar:not(.pause) .pause-text,.playbar.pause .play-text{display:none}
+  .playbar input{flex:1;min-width:0;width:100%;margin:0;cursor:pointer;accent-color:#E9CF8F;height:38px}
+  .playbar .freeze{color:#F5DFA8}
+  .review figcaption{padding:12px 16px;font-size:15px}
+  .review [role=alert]{padding:8px 16px;color:var(--fire)}
+  .review-note{font-size:14px;margin:14px 0 0;max-width:90ch;color:var(--muted)}
+  .review-note strong{color:var(--ink)}
+  .drills{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+  .practice-status{display:flex;align-items:center;gap:12px;color:var(--muted);font-size:14px;font-weight:600}
+  .practice-status button{font:inherit;cursor:pointer;color:var(--accent);border:1px solid var(--line);background:var(--card);border-radius:8px;padding:10px 14px}
+  .practice-status button:disabled{opacity:.55;cursor:default}
+  .drills article{display:flex;flex-direction:column;margin:0;padding:16px 16px 4px}
+  .drills label{display:flex;align-items:center;gap:8px;cursor:pointer;font-weight:600;font-size:14px;min-height:50px;color:var(--accent);border-top:1px solid var(--line)}
+  .drills input{margin:0;width:19px;height:19px;accent-color:var(--ok)}
+  .drills article:has(:checked){border-color:var(--ok);background:var(--ok-soft)}
+  .drills label:has(:checked){color:var(--ok)}
+  .drills h3{font:650 17px/1.4 var(--sans);margin:4px 0 6px}
+  .drills p:not(.k){font-size:15px;margin:0 0 14px;flex:1}
+  .drills .k{color:var(--gold)}
+  .next{margin:12px 0 0;font-size:14px}
+  .lesson{margin:16px 0 0;padding:4px 0 4px 16px;border-left:3px solid var(--gold-line)}
+  .lesson p{margin:2px 0}
+  .season{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px;margin-top:20px}
+  .season article{border-top:2px solid var(--gold-line);padding:12px 4px 4px}
+  .season h3{font:650 16px/1.4 var(--sans);margin:4px 0}
+  .season p:not(.k){font-size:14px;color:var(--muted);margin:4px 0}
+  .season .k{color:var(--gold)}
+  .season-goal{background:var(--accent-soft);padding:14px 16px;border-radius:12px;font-size:15px}
+  .season-goal b{color:var(--accent)}
   footer{color:var(--muted);font-size:13px;padding:8px 20px 36px;max-width:1040px;margin:0 auto}
   @media (max-width:980px){
-    .chooser{grid-template-columns:1fr 1fr}
+    .chooser button{padding:9px 8px}
+    section{scroll-margin-top:150px}
   }
   @media (max-width:760px){
     .key,.grid.four,.run{grid-template-columns:1fr 1fr}
-    .chooser{grid-template-columns:1fr}
-    .beats,.split,.grid.two{grid-template-columns:1fr}
+    .beats,.split,.grid.two{grid-template-columns:minmax(0,1fr)}
+    .chooser{gap:4px;padding:8px}
+    .chooser button{text-align:center;padding:8px 1px;min-height:44px;border-radius:8px}
+    .chooser button b{font-size:clamp(12px,3.5vw,14px)}
+    .chooser button small{display:none}
+    section{scroll-margin-top:109px;padding-top:24px}
+    .drills{grid-template-columns:minmax(0,1fr);gap:8px}
+    .drills .card{margin:0}
+    .moments{flex-wrap:wrap}
+    .moments button{padding:10px;min-height:44px}
+    .moments .k{font-size:11px}
+    .film-label{padding:8px 10px;font-size:13px;flex-direction:column;align-items:start;gap:3px}
+    .film-label output{font-size:12px}
+    .playbar{gap:8px;padding:4px 10px}
+    .review figcaption{font-size:14px;padding:10px 12px}
+    html[data-run="face"] header.top{background-size:cover,cover;background-position:center,75% 32%}
+    html[data-run="face"] header.top .lede{font-size:15px;max-width:88%;text-shadow:0 1px 3px #0F1E3A}
+    html[data-run="face"] .eyebrow{letter-spacing:.1em;line-height:1.5}
+    .stage{width:148%;margin-left:-24%}
     header.top{padding:18px 20px 28px}
     header.top .wrap{display:flex;flex-direction:column;align-items:stretch}
     .langtog{position:static;align-self:flex-end;margin:0 0 8px}
+  }
+  @media (max-width:480px){
+    main{padding-left:12px;padding-right:12px}
+    header.top .wrap .langtog{position:absolute;top:-4px;right:0}
+    header.top .wrap .back{padding:6px 0}
+    .playbar button{font-size:12px}
+    .playbar .toggle{min-width:68px}
+    .moments button{font-size:13px}
+    .review-head{gap:8px}
+    .review-head h2::before,.practice-head h2::before{display:none}
+    .stage{width:175%;margin-left:-37.5%}
+    .film-label{font-size:12px}
   }
 </style>
 </head>
@@ -177,12 +267,12 @@
     <p class="eyebrow" data-for="hirafu"><span lang="en">Grand Hirafu groomer · Jan 22, 2026</span><span lang="zh">比罗夫压雪道 · 2026年1月22日</span></p>
     <p class="eyebrow" data-for="hanazono"><span lang="en">Silver Dream · Hanazono · Jan 20, 2026</span><span lang="zh">银梦 · 花园 · 2026年1月20日</span></p>
     <p class="eyebrow" data-for="steep"><span lang="en">Steep pitch in the snow · Jan 22, 2026 night</span><span lang="zh">风雪里的陡坡 · 2026年1月22日夜</span></p>
-    <p class="eyebrow" data-for="face"><span lang="en">Soft snow on the opening face · Jan 20, 2026</span><span lang="zh">开场陡坡上的软雪 · 2026年1月20日</span></p>
-    <h1><span lang="en">Ski teachings</span><span lang="zh">滑雪课</span></h1>
-    <p class="lede" data-for="hirafu"><span lang="en">Solid intermediate, about a PSIA 5. Parallel turns are already linked, and speed stays polite on this easy groomer. The loops show the motion. The stills freeze the three habits that decide whether this trip starts to carve.</span><span lang="zh">扎实的中级，大约 PSIA 5。平行弯已经能连起来，在这条缓压雪道上速度也控制得稳。循环视频看动作，定格看三个习惯——它们决定这次行程能不能开始刻滑。</span></p>
-    <p class="lede" data-for="hanazono"><span lang="en">The same level, on a longer cruise in flat light. The loops are the minutes the head stays on the boots. The stills are the A-frame that opens anyway.</span><span lang="zh">同一水平，平光里滑得更长。循环是头停在雪鞋上的那几分钟。定格是照样张开的 A 字。</span></p>
-    <p class="lede" data-for="steep"><span lang="en">The same level, once the hill steepens and the trees fade into falling snow and fog. For a short stretch the eyes stay on the skier ahead. Then the phone takes the pole hand until the slope eases.</span><span lang="zh">同一水平。坡变陡，树淡进落雪和雾里。有一小段眼睛停在前面的人身上。然后手机占了点杖的那只手，直到坡缓下来。</span></p>
-    <p class="lede" data-for="face"><span lang="en">The same level, on the white face that opens the Jan 20 evening. The head stays on the skis, and the hill shows at the crests. The chair at 8:00 is the finish.</span><span lang="zh">同一水平，在 1月20日晚上那段白坡的开头。头停在雪板上，山在坡顶露出来。8:00 的吊椅是这段的终点。</span></p>
+    <p class="eyebrow" data-for="face"><span lang="en">Niseko ski coaching · Jan 20, 2026</span><span lang="zh">二世古滑雪课 · 2026年1月20日</span></p>
+    <h1><span class="other-title"><span lang="en">Ski teachings</span><span lang="zh">滑雪课</span></span><span data-for="face"><span lang="en">From wedge to parallel</span><span lang="zh">从犁式到平行式</span></span></h1>
+    <p class="lede" data-for="hirafu"><span lang="en">You link turns comfortably on this easy groomer. The next step is to start both skis turning together when the pitch gets steeper.</span><span lang="zh">在这条平缓的压雪道上，你已经能轻松地连续转弯。下一步是让两块板在坡度加大时也能同步入弯。</span></p>
+    <p class="lede" data-for="hanazono"><span lang="en">On Silver Dream, compare the wider spacing at 2:20 with the more parallel skis at 3:19. Carry that coordination into the next turn.</span><span lang="zh">对比银梦雪道上 2:20 的较宽站距和 3:19 更平行的双板。试着把后者的协调感带入下一个弯。</span></p>
+    <p class="lede" data-for="steep"><span lang="en">The hill steepens and the trees fade into falling snow and fog. For a short stretch the eyes stay on the skier ahead. Then the phone takes the pole hand until the slope eases.</span><span lang="zh">坡变陡，树淡进落雪和雾里。有一小段眼睛停在前面的人身上。然后手机占了点杖的那只手，直到坡缓下来。</span></p>
+    <p class="lede" data-for="face"><span lang="en">You keep a rhythm in falling snow. On the steeper section, the ski tips sometimes draw together as you change direction. The turn at 13:44 shows what to build on.</span><span lang="zh">下着雪，你的转弯仍有节奏。到了较陡的路段，换向时两个板尖有时会靠得很近。13:44 这个弯值得多看几遍。</span></p>
   </div>
 </header>
 
@@ -200,9 +290,9 @@
       <b><span lang="en">Steep</span><span lang="zh">陡坡</span></b>
       <small><span lang="en">Jan 22 night · snow and fog</span><span lang="zh">1月22日夜 · 雪和雾</span></small>
     </button>
-    <button type="button" role="tab" id="tab-face" data-run="face" aria-controls="face">
-      <b><span lang="en">Soft</span><span lang="zh">软雪</span></b>
-      <small><span lang="en">Jan 20 · opening face</span><span lang="zh">1月20日 · 开场陡坡</span></small>
+    <button type="button" role="tab" id="tab-face" data-run="face" aria-controls="face-turns face-drills face face-eyes face-move">
+      <b><span lang="en">Turn review</span><span lang="zh">转弯回放</span></b>
+      <small><span lang="en">Jan 20 · soft snow &amp; drills</span><span lang="zh">1月20日 · 软雪与练习</span></small>
     </button>
   </div>
   <div class="wrap">
@@ -212,10 +302,10 @@
       <a href="#keep"><span lang="en">Keep</span><span lang="zh">保持</span></a>
       <a href="#turn"><span lang="en">The turn</span><span lang="zh">这个弯</span></a>
       <a href="#tip"><span lang="en">Tip</span><span lang="zh">立刃</span></a>
-      <a href="#aframe"><span lang="en">A-frame</span><span lang="zh">A字</span></a>
+      <a href="#aframe"><span lang="en">Timing</span><span lang="zh">同步</span></a>
       <a href="#look"><span lang="en">Eyes</span><span lang="zh">视线</span></a>
       <a href="#hands"><span lang="en">Hands</span><span lang="zh">手</span></a>
-      <a href="#plan"><span lang="en">This trip</span><span lang="zh">这次练</span></a>
+      <a href="#plan"><span lang="en">Season plan</span><span lang="zh">雪季计划</span></a>
     </div>
     <div class="links" data-for="hanazono">
       <a href="../"><span lang="en">Trip</span><span lang="zh">行程</span></a>
@@ -225,7 +315,7 @@
       <a href="#hz-flat"><span lang="en">Flat</span><span lang="zh">放平</span></a>
       <a href="#hz-lower"><span lang="en">Later</span><span lang="zh">后段</span></a>
       <a href="#read"><span lang="en">How to read</span><span lang="zh">怎么看</span></a>
-      <a href="#plan"><span lang="en">This trip</span><span lang="zh">这次练</span></a>
+      <a href="#plan"><span lang="en">Season plan</span><span lang="zh">雪季计划</span></a>
     </div>
     <div class="links" data-for="steep">
       <a href="../"><span lang="en">Trip</span><span lang="zh">行程</span></a>
@@ -233,15 +323,17 @@
       <a href="#st-line"><span lang="en">Eyes</span><span lang="zh">视线</span></a>
       <a href="#st-phone"><span lang="en">Phone</span><span lang="zh">手机</span></a>
       <a href="#read"><span lang="en">How to read</span><span lang="zh">怎么看</span></a>
-      <a href="#plan"><span lang="en">This trip</span><span lang="zh">这次练</span></a>
+      <a href="#plan"><span lang="en">Season plan</span><span lang="zh">雪季计划</span></a>
     </div>
     <div class="links" data-for="face">
       <a href="../"><span lang="en">Trip</span><span lang="zh">行程</span></a>
-      <a href="#face"><span lang="en">The face</span><span lang="zh">这段坡</span></a>
+      <a href="#face-turns"><span lang="en">Compare</span><span lang="zh">对比</span></a>
+      <a href="#face-drills"><span lang="en">On snow</span><span lang="zh">上雪练习</span></a>
+      <a href="#plan"><span lang="en">Season plan</span><span lang="zh">雪季计划</span></a>
+      <a href="#face"><span lang="en">Opening face</span><span lang="zh">开场陡坡</span></a>
       <a href="#face-eyes"><span lang="en">Eyes</span><span lang="zh">视线</span></a>
       <a href="#face-move"><span lang="en">Keep moving</span><span lang="zh">接着滑</span></a>
       <a href="#read"><span lang="en">How to read</span><span lang="zh">怎么看</span></a>
-      <a href="#plan"><span lang="en">This trip</span><span lang="zh">这次练</span></a>
     </div>
   </div>
 </nav>
@@ -251,8 +343,8 @@
 <section id="level" data-for="hirafu">
   <div class="card">
     <div class="meter-top">
-      <strong><span lang="en">About a PSIA 5</span><span lang="zh">大约 PSIA 5</span></strong>
-      <span><span lang="en">Steady on this pitch. Carving comes next.</span><span lang="zh">这个坡度上很稳。下一步是刻滑。</span></span>
+      <strong><span lang="en">Early intermediate · about 4–5 of 9</span><span lang="zh">中级入门 · 九级制约 4–5 级</span></strong>
+      <span><span lang="en">Next goal</span><span lang="zh">下一个目标</span> · <a href="?run=face#face-turns"><span lang="en">Parallel turn entries on steeper snow →</span><span lang="zh">较陡坡面上的平行入弯 →</span></a></span>
     </div>
     <div class="track" aria-hidden="true"><i></i><em class="pin"></em></div>
     <div class="scale">
@@ -277,26 +369,26 @@
     <article>
       <svg width="72" height="36" viewBox="0 0 72 36" aria-hidden="true"><rect x="22" y="2" width="12" height="32" rx="3" fill="currentColor"/><rect x="38" y="2" width="12" height="32" rx="3" fill="currentColor"/></svg>
       <h3><span lang="en">Broad logo</span><span lang="zh">板面正对镜头</span></h3>
-      <p><span lang="en">The HEAD graphic faces the camera. The ski is flat.</span><span lang="zh">HEAD 字正对着镜头。这块板是平的。</span></p>
+      <p><span lang="en">A visible logo is a useful reference for direction. Its width alone can’t tell you the edge angle.</span><span lang="zh">板面图案能帮助判断方向。仅凭图案宽度很难判断立刃角度。</span></p>
     </article>
     <article>
       <svg width="72" height="36" viewBox="0 0 72 36" aria-hidden="true"><rect x="28" y="4" width="7" height="28" rx="2" fill="currentColor" transform="rotate(-8 31 18)"/></svg>
       <h3><span lang="en">Narrow ski</span><span lang="zh">板变窄</span></h3>
-      <p><span lang="en">Sidewall showing. That ski is on edge.</span><span lang="zh">看得到侧壁。这块板立刃了。</span></p>
+      <p><span lang="en">A sidewall coming into view may suggest tipping. Check whether the camera also moved.</span><span lang="zh">看到侧壁可能意味着雪板在立刃，也要留意镜头角度的变化。</span></p>
     </article>
     <article>
       <svg width="72" height="36" viewBox="0 0 72 36" aria-hidden="true"><rect x="10" y="6" width="11" height="26" rx="3" fill="currentColor" transform="rotate(10 15 19)"/><rect x="48" y="2" width="11" height="30" rx="3" fill="currentColor" transform="rotate(-12 53 17)"/></svg>
       <h3><span lang="en">Tips open</span><span lang="zh">板尖张开</span></h3>
-      <p><span lang="en">A small A-frame. The two skis are not on the same edge.</span><span lang="zh">小 A 字。两块板不在同一条刃上。</span></p>
+      <p><span lang="en">Compare the gap at the tips with the gap at the boots. Watch which ski changes direction first.</span><span lang="zh">对比板尖和雪鞋之间的距离，看哪块板先改变方向。</span></p>
     </article>
     <article>
       <svg width="72" height="36" viewBox="0 0 72 36" aria-hidden="true"><rect x="28" y="22" width="7" height="12" rx="2" fill="currentColor"/><rect x="38" y="22" width="7" height="12" rx="2" fill="currentColor"/></svg>
       <h3><span lang="en">Tips only</span><span lang="zh">只见板尖</span></h3>
-      <p><span lang="en">Eyes are down the hill. Boots in frame means the head dropped.</span><span lang="zh">眼睛看山下。画面里出现雪鞋，就是低头了。</span></p>
+      <p><span lang="en">The camera shows more of the slope here. It can’t tell us exactly where you’re looking.</span><span lang="zh">镜头拍到了更多前方的坡面，但无法准确判断视线落在哪里。</span></p>
     </article>
   </div>
   <figure>
-    <img src="media/frames/ctx-slope.jpg" alt="Wide groomer into Hirafu village at 2:40">
+    <img loading="lazy" width="1800" height="1018" src="media/frames/ctx-slope.jpg" alt="Wide groomer into Hirafu village at 2:40">
     <figcaption><span class="time">2:40</span> · <span lang="en">The Hirafu rating sits on this hill: wide, mellow, packed, running into the village. The steeper pitch is the Jan 22 night clip. Bumps and powder are still ahead of these frames. The gondola boarded afterward is lettered Grand Hirafu.</span><span lang="zh">比罗夫的评级就基于这条道：宽、缓、压过雪、一直滑进村子。更陡的坡在 1月22日夜里那段。雪包和粉雪还在这些画面之外。后面坐上的缆车写着 Grand Hirafu。</span></figcaption>
   </figure>
 </section>
@@ -306,11 +398,11 @@
   <p class="sub"><span lang="en">Most of the run looks like the left frame. The right frame is the exception, at 2:29.</span><span lang="zh">大部分时候像左边。右边是 2:29 的例外。</span></p>
   <div class="grid two">
     <figure class="keep">
-      <img src="media/frames/eyes-up.jpg" alt="Eyes up, only ski tips in frame at 2:35">
+      <img loading="lazy" width="1800" height="1017" src="media/frames/eyes-up.jpg" alt="Eyes up, only ski tips in frame at 2:35">
       <figcaption><span class="tag keep"><span lang="en">Keep</span><span lang="zh">保持</span></span><span class="time">2:35.5</span><br><strong><span lang="en">Eyes up, skis quiet.</span><span lang="zh">眼睛看前，雪板安静。</span></strong> <span lang="en">Only the tips are in frame, close to parallel. The snow ahead is brushed. That is the carving lesson.</span><span lang="zh">画面里只有板尖，接近平行。前方的雪是抹开的。那就是刻滑这一课。</span></figcaption>
     </figure>
     <figure class="fix">
-      <img src="media/frames/look-down.jpg" alt="Looking down at yellow boots at 2:29">
+      <img loading="lazy" width="1800" height="1017" src="media/frames/look-down.jpg" alt="Looking down at yellow boots at 2:29">
       <figcaption><span class="tag fix"><span lang="en">Once</span><span lang="zh">一次</span></span><span class="time">2:29.0</span><br><strong><span lang="en">Eyes dropped to the boots.</span><span lang="zh">视线掉到雪鞋上。</span></strong> <span lang="en">The stance opens. The right ski rolls onto edge and the left stays flatter.</span><span lang="zh">站姿打开。右板立刃，左板还是平的。</span></figcaption>
     </figure>
   </div>
@@ -320,85 +412,85 @@
   <h2><span lang="en">Watch the turn</span><span lang="zh">看这个弯</span></h2>
   <p class="sub"><span class="time">2:00 – 2:07</span> · <span lang="en">Real speed. Loops.</span><span lang="zh">真实速度，循环播放。</span></p>
   <figure>
-    <img src="media/clips/turn-full.gif" alt="Loop of the full view from 2:00 to 2:07">
+    <img loading="lazy" width="400" height="226" src="media/clips/turn-full.gif" alt="Loop of the full view from 2:00 to 2:07">
     <figcaption><strong><span lang="en">Full view.</span><span lang="zh">全景。</span></strong> <span lang="en">Eyes stay down the hill for the whole turn. A glove drifts in from the right as the skis pass the fall line.</span><span lang="zh">整个弯眼睛都看着山下。雪板过滚落线时，一只手套从右边飘进画面。</span></figcaption>
   </figure>
   <figure>
-    <img src="media/clips/turn-skis.gif" alt="Loop of the ski tips from 2:00 to 2:07">
+    <img loading="lazy" width="560" height="146" src="media/clips/turn-skis.gif" alt="Loop of the ski tips from 2:00 to 2:07">
     <figcaption><strong><span lang="en">Skis only.</span><span lang="zh">只看雪板。</span></strong> <span lang="en">Tips start close, spread through the middle, and one ski leads. They come back together at the finish. The top of each ski keeps facing the camera.</span><span lang="zh">板尖开始很近，弯中张开，一块板冲到前面。结束时又并回来。板面一直正对镜头。</span></figcaption>
   </figure>
   <div class="beats">
     <article><h3>0.0s</h3><p><span lang="en">Matched and flat. This is the stance to keep.</span><span lang="zh">对齐、放平。这个站姿要留住。</span></p></article>
-    <article><h3>~3.5s</h3><p><span lang="en">Tips open into the A-frame. The outside ski never gets a clean edge.</span><span lang="zh">板尖张开成 A 字。外侧板没有得到干净的刃。</span></p></article>
-    <article><h3>~6s</h3><p><span lang="en">Back toward parallel. Tops still face the camera, so the turn was steered.</span><span lang="zh">回到接近平行。板面仍正对镜头，说明这个弯是拧过去的。</span></p></article>
+    <article><h3>~3.5s</h3><p><span lang="en">The tips spread as one ski moves ahead.</span><span lang="zh">一块板向前，板尖间距变大。</span></p></article>
+    <article><h3>~6s</h3><p><span lang="en">Back toward parallel. Look for this coordination earlier in the turn.</span><span lang="zh">回到接近平行。试着更早让双板同步。</span></p></article>
   </div>
 </section>
 
 <section id="tip" data-for="hirafu">
   <h2><span lang="en">Tip the ski. Don’t twist it.</span><span lang="zh">立刃，不要拧。</span></h2>
-  <p class="sub"><span lang="en">Cue: roll both ankles before the tips point down the hill. A scrape means the ski was twisted.</span><span lang="zh">口令：板尖还没指向山下时，两边脚踝一起翻。听到刮雪声，就是拧了。</span></p>
+  <p class="sub"><span lang="en">Save this carving drill for when you can already link round parallel turns. A controlled skid is fine while learning to match your skis.</span><span lang="zh">等你能连续滑出圆润的平行弯，再练刻滑。练习双板同步时，可以适当搓雪控速。</span></p>
   <div class="grid four">
     <figure>
-      <img src="media/frames/turn-12000.jpg" alt="2:00, ski tops facing the camera">
-      <figcaption><span class="time">2:00.0</span><br><span lang="en">Turn starts. Tops face the camera. Flat.</span><span lang="zh">起弯。板面正对镜头。平的。</span></figcaption>
+      <img loading="lazy" width="1520" height="344" src="media/frames/turn-12000.jpg" alt="2:00, ski tops facing the camera">
+      <figcaption><span class="time">2:00.0</span><br><span lang="en">The tops are visible as the turn starts.</span><span lang="zh">起弯时能看到板面。</span></figcaption>
     </figure>
     <figure class="keep">
-      <img src="media/frames/turn-12150.jpg" alt="2:01.5, tips closer and still flat">
-      <figcaption><span class="time">2:01.5</span><br><span lang="en">Best match of this turn. Still flat.</span><span lang="zh">这个弯里对齐得最好。仍然是平的。</span></figcaption>
+      <img loading="lazy" width="1520" height="344" src="media/frames/turn-12150.jpg" alt="2:01.5, tips closer and still flat">
+      <figcaption><span class="time">2:01.5</span><br><span lang="en">Best match of this turn.</span><span lang="zh">这个弯里对齐得最好。</span></figcaption>
     </figure>
     <figure>
-      <img src="media/frames/turn-12300.jpg" alt="2:03, tips opening, tops still visible">
+      <img loading="lazy" width="1520" height="344" src="media/frames/turn-12300.jpg" alt="2:03, tips opening, tops still visible">
       <figcaption><span class="time">2:03.0</span><br><span lang="en">Middle of the turn. Tops still square.</span><span lang="zh">弯中。板面还是正的。</span></figcaption>
     </figure>
     <figure>
-      <img src="media/frames/turn-12725.jpg" alt="2:07, tips back toward parallel">
+      <img loading="lazy" width="1520" height="344" src="media/frames/turn-12725.jpg" alt="2:07, tips back toward parallel">
       <figcaption><span class="time">2:07.3</span><br><span lang="en">Turn finishes. Still no sidewall.</span><span lang="zh">弯结束。还是看不到侧壁。</span></figcaption>
     </figure>
   </div>
   <div class="card split">
     <div>
       <p class="k"><span lang="en">What the four frames share</span><span lang="zh">这四帧的共同点</span></p>
-      <p><span lang="en">Across seven seconds the HEAD logo stays broad and readable. The ski is pointed through the turn and the snow is brushed off. That holds speed on this pitch. On a steeper blue it becomes a skid.</span><span lang="zh">七秒里 HEAD 字一直又宽又清楚。雪板是被指着转过去的，雪被抹开。在这个坡度上速度还压得住。换到更陡的蓝道，就变成侧滑。</span></p>
+      <p><span lang="en">The HEAD logo stays visible throughout these seven seconds. Check the tracks you leave in the snow to judge how much the skis brushed sideways.</span><span lang="zh">这七秒里一直看得到 HEAD 标志。滑完看看雪面上的板痕，能更好地判断雪板横向滑移的幅度。</span></p>
       <p><span lang="en">The other feeling is already there. At 2:29 the right ski gets narrow and the sidewall comes up. Do that with both skis, earlier.</span><span lang="zh">另一种感觉已经有了。2:29 右板变窄，侧壁立起来。两块板都这么做，而且更早做。</span></p>
       <p class="k" style="margin-top:12px"><span lang="en">Drill, one green run a day</span><span lang="zh">练习：每天一条缓道</span></p>
       <ol>
         <li><span lang="en">Ten turns whose goal is two thin lines, not a smear.</span><span lang="zh">十个弯，目标是两条细线，不是一片刮痕。</span></li>
         <li><span lang="en">Roll the ankles while the skis are still across the hill.</span><span lang="zh">雪板还横在山上时就翻脚踝。</span></li>
-        <li><span lang="en">A scrape means a twist. Tip again on the next turn.</span><span lang="zh">有刮雪声就是拧了。下一个弯再立刃。</span></li>
+        <li><span lang="en">Start with shallow arcs on gentle terrain. If speed builds, finish the turn and reset.</span><span lang="zh">从缓坡的小弧线开始。速度上来就把弯收完整，重新调整。</span></li>
       </ol>
     </div>
     <figure class="fix">
-      <img src="media/frames/edge-14900.jpg" alt="2:29 close crop, right ski on edge, left ski flatter">
+      <img loading="lazy" width="1520" height="344" src="media/frames/edge-14900.jpg" alt="2:29 close crop, right ski on edge, left ski flatter">
       <figcaption><span class="time">2:29</span> · <span lang="en">Right ski is the target shape. Left ski is the habit. Match the left to the right.</span><span lang="zh">右板是目标形状。左板是旧习惯。让左板跟上右板。</span></figcaption>
     </figure>
   </div>
 </section>
 
 <section id="aframe" data-for="hirafu">
-  <h2><span lang="en">Close the A-frame</span><span lang="zh">把 A 字收上</span></h2>
+  <h2><span lang="en">Coordinate both skis</span><span lang="zh">让双板同步</span></h2>
   <p class="sub"><span lang="en">Cue: at the end of the turn, the tips are the same distance apart as at the start. Replay the ski loop and watch 3 to 4 seconds.</span><span lang="zh">口令：弯结束时，板尖的间距和起弯时一样。把上面的雪板循环放到 3 到 4 秒看。</span></p>
   <div class="grid four">
     <figure class="keep">
-      <img src="media/frames/af-12325.jpg" alt="2:03.3 tips close together">
+      <img loading="lazy" width="1520" height="344" src="media/frames/af-12325.jpg" alt="2:03.3 tips close together">
       <figcaption><span class="time">2:03.3</span><br><span lang="en">Close. This is the stance to keep.</span><span lang="zh">很近。这个站姿要留住。</span></figcaption>
     </figure>
     <figure>
-      <img src="media/frames/af-12375.jpg" alt="2:03.8 tips separating">
+      <img loading="lazy" width="1520" height="344" src="media/frames/af-12375.jpg" alt="2:03.8 tips separating">
       <figcaption><span class="time">2:03.8</span><br><span lang="en">Half a second later they open.</span><span lang="zh">半秒后张开。</span></figcaption>
     </figure>
     <figure class="fix">
-      <img src="media/frames/af-12425.jpg" alt="2:04.3 tips far apart">
+      <img loading="lazy" width="1520" height="344" src="media/frames/af-12425.jpg" alt="2:04.3 tips far apart">
       <figcaption><span class="time">2:04.3</span><br><span lang="en">Widest. One ski has shot ahead.</span><span lang="zh">最开。一块板冲到了前面。</span></figcaption>
     </figure>
     <figure class="keep">
-      <img src="media/frames/af-15525.jpg" alt="2:35.3 tips closer again">
+      <img loading="lazy" width="1520" height="344" src="media/frames/af-15525.jpg" alt="2:35.3 tips closer again">
       <figcaption><span class="time">2:35.3</span><br><span lang="en">This shape comes back. Keep it through the turn.</span><span lang="zh">这个形状还会回来。弯里也保住它。</span></figcaption>
     </figure>
   </div>
   <div class="card split">
     <div>
       <p class="k"><span lang="en">Why it matters</span><span lang="zh">为什么重要</span></p>
-      <p><span lang="en">From 2:03.3 to 2:04.3 the inside ski stops matching. One tip leads, the other hangs back, and they stop sharing an edge. The outside ski cannot bend and carve while its partner is flat and ahead.</span><span lang="zh">从 2:03.3 到 2:04.3，内侧板不再对齐。一个板尖在前，另一个落在后面，两块板不再共用一条刃。搭档又平又靠前时，外侧板弯不起来，也刻不了滑。</span></p>
+      <p><span lang="en">Between 2:03.3 and 2:04.3 one tip moves ahead and the spacing changes. A little lead is normal. Focus on steering both skis in the same direction at a similar rate.</span><span lang="zh">从 2:03.3 到 2:04.3，一块板向前，板尖间距也变大。两块板稍有前后差是正常的，重点是让两块板以相近的速度朝同一方向转。</span></p>
       <p><span lang="en">The camera did not move in that second. The skis did.</span><span lang="zh">那一秒镜头没动。动的是雪板。</span></p>
       <p class="k" style="margin-top:12px"><span lang="en">Drill</span><span lang="zh">练习</span></p>
       <ol>
@@ -430,11 +522,11 @@
   <h2><span lang="en">Watch the look down</span><span lang="zh">看这一次低头</span></h2>
   <p class="sub"><span class="time">2:28 – 2:35</span> · <span lang="en">Real speed. Loops.</span><span lang="zh">真实速度，循环播放。</span></p>
   <figure>
-    <img src="media/clips/look-full.gif" alt="Loop from 2:28 to 2:35, the view drops to the boots and comes back">
+    <img loading="lazy" width="400" height="226" src="media/clips/look-full.gif" alt="Loop from 2:28 to 2:35, the view drops to the boots and comes back">
     <figcaption><strong><span lang="en">Full view.</span><span lang="zh">全景。</span></strong> <span lang="en">The hill disappears, the yellow boots fill the frame, then the view comes back up. That dip is one head movement.</span><span lang="zh">山消失了，黄色雪鞋占满画面，然后视线回到山上。这一沉是一次抬头低头。</span></figcaption>
   </figure>
   <figure>
-    <img src="media/clips/look-skis.gif" alt="Loop of the skis from 2:28 to 2:35">
+    <img loading="lazy" width="560" height="146" src="media/clips/look-skis.gif" alt="Loop of the skis from 2:28 to 2:35">
     <figcaption><strong><span lang="en">Skis only.</span><span lang="zh">只看雪板。</span></strong> <span lang="en">While the eyes are down, the right ski rolls up on edge and the left stays flatter and wider. Then both settle back toward the tips-only view.</span><span lang="zh">低头的时候，右板立起刃，左板更平、更开。然后两块板又回到只见板尖的画面。</span></figcaption>
   </figure>
   <div class="beats">
@@ -449,11 +541,11 @@
   <p class="sub"><span lang="en">Cue: the hand stays in front of the hip. It shows up beside the ski when the pole is late.</span><span lang="zh">口令：手停在髋的前面。它出现在雪板旁边，就是点杖晚了。</span></p>
   <div class="grid two">
     <figure class="fix">
-      <img src="media/frames/hand-a.jpg" alt="2:00.5 glove enters from the right">
+      <img loading="lazy" width="1800" height="1017" src="media/frames/hand-a.jpg" alt="2:00.5 glove enters from the right">
       <figcaption><span class="tag fix"><span lang="en">Late</span><span lang="zh">晚了</span></span><span class="time">2:00.5</span><br><strong><span lang="en">The hand arrives from the side.</span><span lang="zh">手从侧面进来。</span></strong> <span lang="en">Pole strap in the corner, skis still flat. A plant is a small touch downhill of the boot as the old turn ends, then the ankles roll.</span><span lang="zh">杖带在角落里，雪板还是平的。点杖是旧弯结束时在雪鞋下山一侧轻点一下，然后脚踝翻过去。</span></figcaption>
     </figure>
     <figure class="fix">
-      <img src="media/frames/af-15400.jpg" alt="2:34 glove at the edge, skis spread">
+      <img loading="lazy" width="1520" height="344" src="media/frames/af-15400.jpg" alt="2:34 glove at the edge, skis spread">
       <figcaption><span class="tag fix"><span lang="en">Same pattern</span><span lang="zh">同一模式</span></span><span class="time">2:34.0</span><br><strong><span lang="en">Hand out, eyes down, skis split.</span><span lang="zh">手伸出、眼睛向下、雪板分开。</span></strong> <span lang="en">These three show up together. Quiet hands make the other two easier. The same reach is in the 2:00 loop.</span><span lang="zh">这三件事一起出现。手安静，另外两件事会容易些。2:00 的循环里也有同样的手。</span></figcaption>
     </figure>
   </div>
@@ -464,13 +556,13 @@
       <li><span lang="en">Tap the snow when the skis go flat between turns. Then tip.</span><span lang="zh">两弯之间雪板放平时点一下雪。然后立刃。</span></li>
       <li><span lang="en">If the glove enters the side of the frame, the pole was late. Tap the next one earlier.</span><span lang="zh">手套从画面侧面进来，就是点晚了。下一杖提前。</span></li>
     </ol>
-    <p><span lang="en">Order on the hill: edge first, matching skis second, pole third. A neat pole plant on a flat ski does not change the level.</span><span lang="zh">山上的顺序：先立刃，再让两块板对齐，最后才是点杖。平着的雪板上点得很漂亮，水平不会变。</span></p>
+    <p><span lang="en">First release the old edges and guide both feet together. Add a light pole touch once the turns feel smooth.</span><span lang="zh">先松开原来的板刃，双脚同步转向。转弯顺畅后再加上轻点杖。</span></p>
   </div>
 </section>
 
 <section id="hanazono" data-for="hanazono">
   <h2><span lang="en">Silver Dream, Jan 20</span><span lang="zh">银梦，1月20日</span></h2>
-  <p class="sub"><span lang="en">Same level, on a longer run. About twenty minutes of skiing, flat light, snow falling. The clip starts at a hooded-chair unload and ends at Hanazono Edge, beside Hooded Lift #1. That chair serves Silver Dream, the long Hanazono cruise. No trail sign was readable. The length and the finish fit that run. Most of it is gentle. The steeper middle of this cruise waits for another day. The pitch already on film is the Jan 22 night clip.</span><span lang="zh">同一水平，滑得更长。大约二十分钟，平光，下着雪。视频从罩椅山顶下车开始，停在花园 Edge，就在 1 号罩椅旁边。这条吊椅通银梦，花园最长的那条巡航道。画面里没有看清雪道名牌。长度和终点对得上。大部分很缓。这条巡航道更陡的中段留到以后。已经拍到的陡坡是 1月22日夜里那段。</span></p>
+  <p class="sub"><span lang="en">About twenty minutes of skiing, flat light, snow falling. The clip starts at a hooded-chair unload and ends at Hanazono Edge, beside Hooded Lift #1. That chair serves Silver Dream, the long Hanazono cruise. No trail sign was readable. The length and the finish fit that run. Most of it is gentle. The steeper middle of this cruise waits for another day. The pitch already on film is the Jan 22 night clip.</span><span lang="zh">大约二十分钟，平光，下着雪。视频从罩椅山顶下车开始，停在花园 Edge，就在 1 号罩椅旁边。这条吊椅通银梦，花园最长的那条巡航道。画面里没有看清雪道名牌。长度和终点对得上。大部分很缓。这条巡航道更陡的中段留到以后。已经拍到的陡坡是 1月22日夜里那段。</span></p>
   <div class="run">
     <div><b>0:00–1:30</b><span lang="en">Top of the chair, traffic, getting going</span><span lang="zh">吊椅山顶，人多，刚起步</span></div>
     <div class="hot"><b>1:40–4:20</b><span lang="en">Head down. The loops below are from here.</span><span lang="zh">头低下去。下面的循环来自这一段。</span></div>
@@ -478,11 +570,11 @@
   </div>
   <div class="grid two" style="margin-top:10px">
     <figure>
-      <img src="media/frames/hz-slope.jpg" alt="Tree-lined Hanazono groomer at 7:00, tips only">
+      <img loading="lazy" width="1800" height="1017" src="media/frames/hz-slope.jpg" alt="Tree-lined Hanazono groomer at 7:00, tips only">
       <figcaption><span class="time">7:00</span> · <span lang="en">The run this rating sits on. Wide, tree-lined, packed, gentle. Tips only, which is the habit to keep.</span><span lang="zh">评级就基于这条道。宽、两边是树、压过雪、坡缓。画面里只有板尖，这是要留住的习惯。</span></figcaption>
     </figure>
     <figure>
-      <img src="media/frames/hz-base.jpg" alt="Hanazono base at 20:20, hooded chairs and the village">
+      <img loading="lazy" width="1800" height="1017" src="media/frames/hz-base.jpg" alt="Hanazono base at 20:20, hooded chairs and the village">
       <figcaption><span class="time">20:20</span> · <span lang="en">The finish. Hooded chairs parked on the right, the village behind the lift. The next thing in the clip is the gate and the bubble chair.</span><span lang="zh">终点。右边停着罩椅，缆车后面是村子。接下来是闸机和泡泡椅。</span></figcaption>
     </figure>
   </div>
@@ -493,11 +585,11 @@
   <p class="sub"><span lang="en">Flat light pulled the head down for almost three minutes. When the slope opened up, the quiet picture came back on its own.</span><span lang="zh">平光让头低了将近三分钟。坡一开阔，安静的画面自己就回来了。</span></p>
   <div class="grid two">
     <figure class="keep">
-      <img src="media/frames/hz-eyes.jpg" alt="Eyes up on the tree-lined groomer at 4:23">
+      <img loading="lazy" width="1800" height="1017" src="media/frames/hz-eyes.jpg" alt="Eyes up on the tree-lined groomer at 4:23">
       <figcaption><span class="tag keep"><span lang="en">Keep</span><span lang="zh">保持</span></span><span class="time">4:23.5</span><br><strong><span lang="en">A tree line, not the boots.</span><span lang="zh">看树线，不看雪鞋。</span></strong> <span lang="en">Only the tips are in frame. The tracks ahead are still brushed, so the carving lesson from Hirafu is the same one.</span><span lang="zh">画面里只有板尖。前方的雪痕还是抹开的，所以比罗夫那一课在这里一样。</span></figcaption>
     </figure>
     <figure class="fix">
-      <img src="media/frames/hz-aframe.jpg" alt="Wide A-frame at 2:20 while following a snowboarder">
+      <img loading="lazy" width="1800" height="1017" src="media/frames/hz-aframe.jpg" alt="Wide A-frame at 2:20 while following a snowboarder">
       <figcaption><span class="tag fix"><span lang="en">Open</span><span lang="zh">张开</span></span><span class="time">2:20</span><br><strong><span lang="en">Tips wide, tops facing the camera.</span><span lang="zh">板尖很开，板面正对镜头。</span></strong> <span lang="en">One ski is flatter and the other has shot ahead. A glove is already in from the side.</span><span lang="zh">一块板更平，另一块冲到前面。一只手套已经从侧面进来了。</span></figcaption>
     </figure>
   </div>
@@ -507,11 +599,11 @@
   <h2><span lang="en">Watch the tips open</span><span lang="zh">看板尖张开</span></h2>
   <p class="sub"><span class="time">2:16 – 2:23</span> · <span lang="en">Real speed. Loops.</span><span lang="zh">真实速度，循环播放。</span></p>
   <figure>
-    <img src="media/clips/hz-open-full.gif" alt="Loop from 2:16 to 2:23, tips open behind another rider">
+    <img loading="lazy" width="400" height="226" src="media/clips/hz-open-full.gif" alt="Loop from 2:16 to 2:23, tips open behind another rider">
     <figcaption><strong><span lang="en">Full view.</span><span lang="zh">全景。</span></strong> <span lang="en">The head is down the whole time. The tips spread while following the snowboarder, and a hand stays out for balance.</span><span lang="zh">整段头都是低的。跟着前面的单板时板尖张开，一只手伸在外面找平衡。</span></figcaption>
   </figure>
   <figure>
-    <img src="media/clips/hz-open-skis.gif" alt="Ski view of the tips opening from 2:16 to 2:23">
+    <img loading="lazy" width="560" height="196" src="media/clips/hz-open-skis.gif" alt="Ski view of the tips opening from 2:16 to 2:23">
     <figcaption><strong><span lang="en">Skis only.</span><span lang="zh">只看雪板。</span></strong> <span lang="en">One ski starts angled across. By the middle both tops face the camera and the tips are far apart. They ease back together as the boots fill more of the frame.</span><span lang="zh">一块板先横着。到中间，两块板面都正对镜头，板尖分得很开。雪鞋占得更多时，板尖又慢慢靠拢。</span></figcaption>
   </figure>
   <div class="beats">
@@ -525,20 +617,20 @@
   <h2><span lang="en">Matched, and still flat</span><span lang="zh">对齐了，却还是平的</span></h2>
   <p class="sub"><span class="time">3:10 – 3:17</span> · <span lang="en">Real speed. Loops. This is the best match on the run, and the tops of the skis never leave the camera.</span><span lang="zh">真实速度，循环播放。这是这段里对齐得最好的时候，板面却一直对着镜头。</span></p>
   <figure>
-    <img src="media/clips/hz-flat-full.gif" alt="Loop from 3:10 to 3:17, eyes on the boots, skis parallel and flat">
+    <img loading="lazy" width="400" height="226" src="media/clips/hz-flat-full.gif" alt="Loop from 3:10 to 3:17, eyes on the boots, skis parallel and flat">
     <figcaption><strong><span lang="en">Full view.</span><span lang="zh">全景。</span></strong> <span lang="en">Yellow boots, black pants, and a brushed groove. The hill is gone for the whole seven seconds.</span><span lang="zh">黄色雪鞋、黑裤、一道抹开的雪槽。这七秒里山都不在画面里。</span></figcaption>
   </figure>
   <figure>
-    <img src="media/clips/hz-flat-skis.gif" alt="Ski view from 3:10 to 3:17, parallel skis with the tops facing the camera">
+    <img loading="lazy" width="560" height="206" src="media/clips/hz-flat-skis.gif" alt="Ski view from 3:10 to 3:17, parallel skis with the tops facing the camera">
     <figcaption><strong><span lang="en">Skis only.</span><span lang="zh">只看雪板。</span></strong> <span lang="en">The tips stay close. Both graphics stay broad. The poles swing out beside the skis instead of a touch at the start of a new turn.</span><span lang="zh">板尖一直很近。两块板的图案都又宽又正。雪杖在板旁边摆，而不是在新弯开始时点一下。</span></figcaption>
   </figure>
   <div class="grid two">
     <figure class="fix">
-      <img src="media/frames/hz-flat.jpg" alt="3:19, skis parallel and flat, eyes on the boots">
+      <img loading="lazy" width="1800" height="1017" src="media/frames/hz-flat.jpg" alt="3:19, skis parallel and flat, eyes on the boots">
       <figcaption><span class="tag fix"><span lang="en">Steered</span><span lang="zh">拧过去的</span></span><span class="time">3:19</span><br><strong><span lang="en">Close, parallel, flat.</span><span lang="zh">很近、平行、平着。</span></strong> <span lang="en">This is the shape to keep, tipped. Right now the snow beside the ski is brushed, not a thin line.</span><span lang="zh">这个形状要留住，再加上立刃。现在雪板旁边的雪是抹开的，不是一条细线。</span></figcaption>
     </figure>
     <figure class="fix">
-      <img src="media/frames/hz-hands.jpg" alt="4:05, both hands out while looking at the skis">
+      <img loading="lazy" width="1800" height="1017" src="media/frames/hz-hands.jpg" alt="4:05, both hands out while looking at the skis">
       <figcaption><span class="tag fix"><span lang="en">Hands</span><span lang="zh">手</span></span><span class="time">4:05</span><br><strong><span lang="en">Both poles out as outriggers.</span><span lang="zh">两支雪杖伸出去当平衡杆。</span></strong> <span lang="en">Same three things as Hirafu at 2:34: hands out, eyes down, skis flat. Quiet hands make the other two easier.</span><span lang="zh">和比罗夫 2:34 是同一组：手伸出、眼睛向下、雪板放平。手安静，另外两件事会容易些。</span></figcaption>
     </figure>
   </div>
@@ -548,33 +640,33 @@
   <h2><span lang="en">Same split, later</span><span lang="zh">后半段还是分开</span></h2>
   <p class="sub"><span class="time">15:06 – 15:13</span> · <span lang="en">Real speed. The eyes are higher here. The skis have not caught up.</span><span lang="zh">真实速度。这里视线高了一些。雪板还没跟上。</span></p>
   <figure>
-    <img src="media/clips/hz-lower-full.gif" alt="Loop from 15:06 to 15:13 on the lower groomer">
+    <img loading="lazy" width="400" height="226" src="media/clips/hz-lower-full.gif" alt="Loop from 15:06 to 15:13 on the lower groomer">
     <figcaption><strong><span lang="en">Lower groomer.</span><span lang="zh">下半段压雪道。</span></strong> <span lang="en">One ski leads and stays flatter. The other hangs wider. By the end the tips are closer and the trees are back in frame, and the tops of the skis still face the camera.</span><span lang="zh">一块板在前，而且更平。另一块更开。结束时板尖靠近了，树又回到画面里，板面却还是正对镜头。</span></figcaption>
   </figure>
   <div class="grid two">
     <figure class="fix">
-      <img src="media/frames/hz-split.jpg" alt="15:08, one ski ahead and flatter">
+      <img loading="lazy" width="1800" height="1017" src="media/frames/hz-split.jpg" alt="15:08, one ski ahead and flatter">
       <figcaption><span class="time">15:08</span><br><span lang="en">One ski ahead, one ski wider. A glove in the corner.</span><span lang="zh">一块板在前，一块板更开。手套在角落里。</span></figcaption>
     </figure>
     <figure>
-      <img src="media/frames/hz-closer.jpg" alt="15:14, tips closer and still flat">
+      <img loading="lazy" width="1800" height="1017" src="media/frames/hz-closer.jpg" alt="15:14, tips closer and still flat">
       <figcaption><span class="time">15:14</span><br><span lang="en">Closer. Still flat. Take the 3:19 match and tip it here.</span><span lang="zh">靠近了。还是平的。把 3:19 的对齐带到这里，然后立刃。</span></figcaption>
     </figure>
   </div>
   <div class="card">
     <p class="k"><span lang="en">Use this run for the first two drills</span><span lang="zh">这条道用来做前两个练习</span></p>
     <ol>
-      <li><span lang="en">On the lower cruise, where 7:00 already looks like the keep frame: ten tipped turns. Thin lines. A scrape means a twist.</span><span lang="zh">在下半段，7:00 已经是要保持的画面：十个立刃的弯。细线。刮雪声就是拧了。</span></li>
-      <li><span lang="en">Close the 2:20 frame before the turn ends. The check is 2:20 against 3:19: same closeness, both skis tipped.</span><span lang="zh">弯结束前先收上 2:20 的画面。对照是 2:20 和 3:19：一样近，而且两块板都立刃。</span></li>
-      <li><span lang="en">In flat light, pick one tree and keep it. The 1:40–4:20 stretch is the one to replace. Hands stay where they can be seen without looking.</span><span lang="zh">平光里选定一棵树，盯住它。1:40 到 4:20 这段是要换掉的。手停在不用低头也能看见的地方。</span></li>
+      <li><span lang="en">On a quiet, gentle stretch, sideslip and stop with both skis parallel, ten times each way.</span><span lang="zh">在人少的缓坡上练习双板平行侧滑和停住，左右各十次。</span></li>
+      <li><span lang="en">Guide the inside foot through the turn. Use 3:19 as a reminder of skis pointing in the same direction.</span><span lang="zh">入弯时内脚主动转向。参考 3:19 两块板朝向一致的画面。</span></li>
+      <li><span lang="en">In flat light, scan the snow and traffic ahead. Keep your hands in peripheral vision.</span><span lang="zh">光线平淡时留意前方雪面和其他滑雪者。双手放在余光能看见的位置。</span></li>
     </ol>
-    <p><span lang="en">When that is automatic, the Jan 22 night pitch is the steeper test: the same turn, finished across the hill, with the phone in a pocket before the fog. The Jan 20 opening face is the soft-snow version: eight turns, eyes on one person, still moving at the chair.</span><span lang="zh">这变成自动的以后，1月22日夜里那段陡坡就是下一关：同一个弯，收到横向上，进雾之前把手机放进口袋。1月20日的开场陡坡是软雪版：八个弯，眼睛看一个人，到吊椅时雪板还在走。</span></p>
+    <p><span lang="en">Before moving to a steeper slope, try the <a href="?run=face#face-drills">ten-turn test</a> on an easy blue.</span><span lang="zh">换到更陡的坡之前，先在简单蓝道上试试<a href="?run=face#face-drills">连续十个弯</a>。</span></p>
   </div>
 </section>
 
 <section id="st-run" data-for="steep">
   <h2><span lang="en">The night pitch</span><span lang="zh">夜里这段坡</span></h2>
-  <p class="sub"><span lang="en">Same level, about a PSIA 5. This is the clip right after the village groomer. At 15:00 the hill is still the wide, flatter groomer, and the HEAD tops still face the camera. From about 16:00 the pitch steepens, the snow is tracked, trees sit on one side, and falling snow and fog take the far hill. No trail sign was readable. Later the clip ends on a chair.</span><span lang="zh">同一水平，大约 PSIA 5。这是进村压雪道之后的下一段。15:00 还是宽而缓的压雪道，HEAD 板面仍正对镜头。大约 16:00 起坡变陡，雪是轧过的，一侧是树，远处的山淡进落雪和雾里。画面里没有看清雪道名牌。视频后来停在吊椅上。</span></p>
+  <p class="sub"><span lang="en">This is the clip right after the village groomer. At 15:00 the hill is still the wide, flatter groomer, and the HEAD tops still face the camera. From about 16:00 the pitch steepens, the snow is tracked, trees sit on one side, and falling snow and fog take the far hill. No trail sign was readable. Later the clip ends on a chair.</span><span lang="zh">这是进村压雪道之后的下一段。15:00 还是宽而缓的压雪道，HEAD 板面仍正对镜头。大约 16:00 起坡变陡，雪是轧过的，一侧是树，远处的山淡进落雪和雾里。画面里没有看清雪道名牌。视频后来停在吊椅上。</span></p>
   <div class="run">
     <div><b>15:00</b><span lang="en">Flatter groomer. Same tops, tips a little apart.</span><span lang="zh">较缓的压雪道。板面一样，板尖稍微分开。</span></div>
     <div class="hot"><b>16:00–16:36</b><span lang="en">The pitch. Eyes on the skier ahead.</span><span lang="zh">这段坡。眼睛看前面的人。</span></div>
@@ -582,11 +674,11 @@
   </div>
   <div class="grid two" style="margin-top:10px">
     <figure>
-      <img src="media/frames/st-skis.jpg" alt="15:00, HEAD ski tops facing the camera on a wide groomer">
+      <img loading="lazy" width="1800" height="1017" src="media/frames/st-skis.jpg" alt="15:00, HEAD ski tops facing the camera on a wide groomer">
       <figcaption><span class="time">15:00</span> · <span lang="en">The shape from the easier runs, still here. Both HEAD tops face the camera. The tips sit a little apart. Other skiers are on the same wide hill.</span><span lang="zh">缓道上的形状，这里还在。两块 HEAD 板面正对镜头。板尖稍微分开。旁边还有别人，在同一条宽道上。</span></figcaption>
     </figure>
     <figure>
-      <img src="media/frames/st-pitch.jpg" alt="16:28, a steep tracked pitch in falling snow, a skier in a light jacket ahead">
+      <img loading="lazy" width="1800" height="1017" src="media/frames/st-pitch.jpg" alt="16:28, a steep tracked pitch in falling snow, a skier in a light jacket ahead">
       <figcaption><span class="time">16:28</span> · <span lang="en">The hill this section is about. Tracked snow, trees along one side, a light jacket ahead, a yellow pole strap in the corner. Fog is already taking the far slope.</span><span lang="zh">这一节说的就是这座山。轧过的雪，一侧是树，前面一件浅色外套，角落里一条黄色杖带。远处的坡已经进雾了。</span></figcaption>
     </figure>
   </div>
@@ -596,11 +688,11 @@
   <h2><span lang="en">Keep the eyes on the jacket</span><span lang="zh">眼睛留在那件外套上</span></h2>
   <p class="sub"><span class="time">16:16 – 16:24</span> · <span lang="en">A short loop of that window, about three seconds. The head is up, and the hill stays in the frame.</span><span lang="zh">这一小段收成大约三秒的循环。头是抬着的，山留在画面里。</span></p>
   <figure class="keep">
-    <img src="media/clips/st-line.gif" alt="Short loop around 16:16 to 16:24, eyes on a skier ahead on a steep snowy pitch">
+    <img loading="lazy" width="640" height="362" src="media/clips/st-line.gif" alt="Short loop around 16:16 to 16:24, eyes on a skier ahead on a steep snowy pitch">
     <figcaption><span class="tag keep"><span lang="en">Keep</span><span lang="zh">保持</span></span><strong><span lang="en">The light jacket, and the pitch under it.</span><span lang="zh">浅色外套，和它脚下的坡。</span></strong> <span lang="en">This is the window before the phone comes up. Falling snow is in the air. The skis themselves stay out of the picture, which is what eyes-down-the-hill looks like from this camera.</span><span lang="zh">这是手机举起来之前的那一小段。空中在落雪。雪板自己不在画面里，从头戴相机看，这就是眼睛看着山下。</span></figcaption>
   </figure>
   <figure class="keep">
-    <img src="media/frames/st-line.jpg" alt="16:20, eyes on a skier in a light jacket on a steep tracked pitch">
+    <img loading="lazy" width="1800" height="1017" src="media/frames/st-line.jpg" alt="16:20, eyes on a skier in a light jacket on a steep tracked pitch">
     <figcaption><span class="tag keep"><span lang="en">Keep</span><span lang="zh">保持</span></span><span class="time">16:20</span><br><strong><span lang="en">One person, on a hill you can still read.</span><span lang="zh">一个人，山还看得清。</span></strong> <span lang="en">Trees on the left, tracked snow, the jacket in the middle. This is the picture to take into the fog: one skier, or one tree, for eight to ten turns.</span><span lang="zh">左边是树，雪是轧过的，外套在中间。把这个画面带进雾里：一个人，或一棵树，滑八到十个弯。</span></figcaption>
   </figure>
 </section>
@@ -610,11 +702,11 @@
   <p class="sub"><span lang="en">By 16:44 the phone is in the bare right hand. It stays up through the steep fog. At 19:24 both gloves are back on separate poles, and the slope has eased.</span><span lang="zh">16:44 手机已经在没戴手套的右手里。陡坡和雾的这一段它一直举着。19:24 两只手套各自握回雪杖，坡也缓了。</span></p>
   <div class="grid two">
     <figure class="fix">
-      <img src="media/frames/st-phone.jpg" alt="18:44, phone in the right hand and both poles in the other, on a steep foggy pitch">
+      <img loading="lazy" width="1800" height="1017" src="media/frames/st-phone.jpg" alt="18:44, phone in the right hand and both poles in the other, on a steep foggy pitch">
       <figcaption><span class="tag fix"><span lang="en">Phone</span><span lang="zh">手机</span></span><span class="time">18:44</span><br><strong><span lang="en">One hand on the phone. Both poles in the other.</span><span lang="zh">一只手拿着手机。两支雪杖在另一只手里。</span></strong> <span lang="en">The pitch is still steep. A chair tower sits in the fog. One skier is ahead. The pole touch from the groomer has nowhere to go while the phone is up.</span><span lang="zh">坡还是陡的。雾里有一座吊椅塔。前面有一个人。手机举着的时候，压雪道上的点杖没有地方去。</span></figcaption>
     </figure>
     <figure class="keep">
-      <img src="media/frames/st-back.jpg" alt="19:24, both gloved hands on separate poles as the slope eases">
+      <img loading="lazy" width="1800" height="1017" src="media/frames/st-back.jpg" alt="19:24, both gloved hands on separate poles as the slope eases">
       <figcaption><span class="tag keep"><span lang="en">Poles back</span><span lang="zh">雪杖回来了</span></span><span class="time">19:24</span><br><strong><span lang="en">A pole in each hand, eyes on the hill.</span><span lang="zh">一手一支杖，眼睛看着山。</span></strong> <span lang="en">Gloves on, yellow straps, trees and a lift tower ahead. The slope has eased. This is the hands to have before 16:44, while the pitch is still steep.</span><span lang="zh">手套戴着，黄色杖带，前面是树和吊椅塔。坡已经缓了。16:44 之前、坡还陡的时候，手就该是这样。</span></figcaption>
     </figure>
   </div>
@@ -626,13 +718,95 @@
       <li><span lang="en">Finish each turn across the hill, so the bottom of the pitch is no faster than the top.</span><span lang="zh">每个弯都收到横向上，坡底不比坡顶快。</span></li>
       <li><span lang="en">A pole stays in each hand the whole way down. The 19:24 picture belongs at 16:44.</span><span lang="zh">一路下滑，一手一支杖。19:24 的画面要出现在 16:44。</span></li>
     </ol>
-    <p><span lang="en">The level stays about a PSIA 5. At 15:00 the tops still face the camera. On the pitch the head comes up, which is the keep. These frames leave the edge for the next session. The phone is the limit on this hill.</span><span lang="zh">水平还是大约 PSIA 5。15:00 板面仍正对镜头。上了陡坡头抬起来了，这是要保持的。立刃留到下一次。在这座山上，手机是限制。</span></p>
+    <p><span lang="en">The ski tops at 15:00 tell us little about edge control on the steeper section. The clear change here is the phone occupying your pole hand.</span><span lang="zh">15:00 的板面角度很难说明陡坡上的控刃情况。画面里最明显的变化是拿手机占用了一只握杖的手。</span></p>
   </div>
+</section>
+
+<section id="face-turns" data-for="face">
+  <div class="review-head">
+    <h2><span lang="en">Compare two turns</span><span lang="zh">对比两个弯</span></h2>
+    <div class="moments" role="group" aria-label="Left clip / 左侧片段">
+      <span class="k"><span lang="en">Left clip</span><span lang="zh">左侧片段</span></span>
+      <button type="button" data-clip="1328" aria-pressed="true">13:28</button>
+      <button type="button" data-clip="1458" aria-pressed="false">14:58</button>
+      <button type="button" data-clip="1502" aria-pressed="false">15:02</button>
+    </div>
+  </div>
+  <div class="review">
+    <figure>
+      <div class="pair" id="turn-replay">
+        <div>
+          <div class="film-label"><span lang="en">Wedge</span><span lang="zh">犁式入弯</span><output aria-live="off">13:28.4</output></div>
+          <div class="stage">
+            <video playsinline loop muted preload="none" width="1008" height="570" poster="media/frames/turn-1328.jpg" aria-label="Tips moving closer / 板尖靠拢"></video>
+            <i aria-hidden="true"></i><i aria-hidden="true"></i>
+          </div>
+        </div>
+        <div>
+          <div class="film-label"><span lang="en">Steadier spacing</span><span lang="zh">间距更稳</span><output aria-live="off">13:44.4</output></div>
+          <div class="stage">
+            <video playsinline loop muted preload="none" width="1008" height="570" poster="media/frames/turn-1344.jpg" aria-label="Steadier ski tip spacing / 板尖间距更稳"></video>
+            <i aria-hidden="true"></i><i aria-hidden="true"></i>
+          </div>
+        </div>
+      </div>
+      <div class="playbar">
+        <button class="toggle" type="button" aria-controls="turn-replay">
+          <span class="play-text"><span lang="en">Play</span><span lang="zh">播放</span> ¼×</span>
+          <span class="pause-text"><span lang="en">Pause</span><span lang="zh">暂停</span></span>
+        </button>
+        <input type="range" min="0" max="95" value="48" step="1" aria-label="Scrub both turns / 同步查看两个弯">
+        <button class="freeze" type="button" aria-controls="turn-replay"><span lang="en">Key frame</span><span lang="zh">关键帧</span></button>
+      </div>
+      <p role="alert" hidden><span lang="en">Can’t play the clips. Check your connection or use the stills above.</span><span lang="zh">暂时无法播放，请检查网络连接，或对比上面的定格画面。</span></p>
+      <figcaption id="turn-caption" aria-live="polite">
+        <div><span lang="en"><strong>13:28.4</strong> · On the left, the tips nearly touch while the boots stay apart. On the right, the gap stays more even. Aim for that timing with a relaxed stance.</span><span lang="zh"><strong>13:28.4</strong> · 左边的两个板尖几乎碰到一起，雪鞋仍相距很远。右边的板尖间距更稳定。保持自然站距，体会右边双脚配合的节奏。</span></div>
+
+        <div hidden><span lang="en"><strong>14:58.4</strong> · After the pause, the wedge returns. Watch the gap narrow, then open again as the right ski changes direction.</span><span lang="zh"><strong>14:58.4</strong> · 停下来再出发后，又出现了犁式。板尖先靠拢，随后右板换向，间距又拉开。</span></div>
+        <div hidden><span lang="en"><strong>15:02.5</strong> · The tips briefly overlap in the camera view. It’s hard to tell if they touched. Watch how quickly they separate again.</span><span lang="zh"><strong>15:02.5</strong> · 两个板尖在画面里短暂重叠，很难判断是否真的碰到了。注意它们很快就又分开了。</span></div>
+      </figcaption>
+    </figure>
+  </div>
+  <p class="review-note"><span lang="en"><strong>What to keep.</strong> You link turns from 13:23–13:54 and again from 14:49–15:19. You bring the skis back toward parallel several times. When one ski turns faster, a wedge appears. An earlier release of the downhill ski is the first thing I’d test.</span><span lang="zh"><strong>值得保持的是节奏。</strong>13:23–13:54 和 14:49–15:19 两段里，你能连续转弯，也能多次让两块板回到接近平行的位置。两块板转向速度不一致时，板尖就会靠拢形成犁式。建议先试试让山下板早一点松刃。</span></p>
+  <p class="review-note"><span lang="en"><strong>Early intermediate, roughly 4–5 of 9.</strong> Think closer to 4 on this pitch and 5 if you’re mostly parallel on comfortable blue runs. The yellow markers follow the tips. This view can’t establish edge angle, hip position or how much pressure each ski carries. <a href="https://www.aspensnowmass.com/visit/lessons/meeting-locations-and-lesson-faqs">Ski school level guide</a></span><span lang="zh"><strong>中级入门，九级制约 4–5 级。</strong>这段坡上的表现更接近 4 级。如果你在熟悉的蓝道上大多能平行转弯，就更接近 5 级。黄色标记跟随板尖移动。单凭这个视角，很难判断立刃角度、髋部位置和两板的受力分配。<a href="https://www.aspensnowmass.com/visit/lessons/meeting-locations-and-lesson-faqs">滑雪学校分级参考</a></span></p>
+</section>
+
+<section id="face-drills" data-for="face">
+  <div class="practice-head">
+    <h2><span lang="en">Your first three laps</span><span lang="zh">上雪前三趟</span></h2>
+    <div class="practice-status"><span aria-live="polite"><span id="completed">0 / 3</span> <span lang="en">done</span><span lang="zh">已完成</span></span><button type="button" id="clear-laps" disabled><span lang="en">Reset</span><span lang="zh">重置</span></button></div>
+  </div>
+  <p class="sub"><span lang="en">Start on a quiet, gentle groomer. Give each drill a separate lap. Check off each one when you’ve stopped. Your progress stays in this browser.</span><span lang="zh">从人少、平缓的压雪道开始，每趟只练一个动作。停稳后再勾选完成的练习，进度保存在这个浏览器中。</span></p>
+  <div class="drills">
+    <article class="card">
+      <p class="k"><span lang="en">01 · Release</span><span lang="zh">01 · 松刃</span></p>
+      <h3><span lang="en">Sideslip both ways</span><span lang="zh">双向横板侧滑</span></h3>
+      <p><span lang="en">Set both skis parallel across the slope. Gradually flatten them until you slip sideways. Tip them back onto their uphill edges to stop. Repeat ten times facing each way.</span><span lang="zh">两板平行，横在坡面上。慢慢减小立刃角度，让雪板向坡下侧滑。再用靠山的一侧板刃停住。板尖朝左、朝右各练十次。</span></p>
+      <label><input type="checkbox"><span lang="en">Released both ways</span><span lang="zh">两侧都能松刃</span></label>
+    </article>
+    <article class="card">
+      <p class="k"><span lang="en">02 · Steer</span><span lang="zh">02 · 转向</span></p>
+      <h3><span lang="en">Guide the inside foot</span><span lang="zh">内脚主动带方向</span></h3>
+      <p><span lang="en">For a right turn, soften the right leg and release the right ski’s edge. Guide both feet right as pressure builds under the left foot. Reverse for a left turn. Keep both skis on the snow and your knees relaxed.</span><span lang="zh">向右转时，右腿放松，右板松刃。双脚一起向右转，让压力逐渐移到左脚下。左转时反过来。保持双板贴雪，膝盖自然放松，别用力往里夹。</span></p>
+      <label><input type="checkbox"><span lang="en">Steered both feet</span><span lang="zh">双脚同步转向</span></label>
+    </article>
+    <article class="card">
+      <p class="k"><span lang="en">03 · Speed control</span><span lang="zh">03 · 控速</span></p>
+      <h3><span lang="en">Link ten round turns</span><span lang="zh">连续滑十个圆弯</span></h3>
+      <p><span lang="en">On an easy blue, let each turn finish across the hill. Aim for ten turns of similar size at a steady speed, with the skis staying parallel through each change of direction and no hard brake at the end.</span><span lang="zh">在简单的蓝道上，每个弯都转到横过坡面的方向。争取匀速连滑十个大小相近的弯，换向时双板仍然平行，弯末无需急刹。</span></p>
+      <label><input type="checkbox"><span lang="en">Linked ten turns</span><span lang="zh">连滑十个弯</span></label>
+    </article>
+  </div>
+  <blockquote class="lesson">
+    <p class="k"><span lang="en">Tell your instructor</span><span lang="zh">上课时可以这样说</span></p>
+    <p><span lang="en">“On steeper runs my tips sometimes almost cross. Can you watch when I release the downhill ski and help me start the next turn with both skis parallel?”</span><span lang="zh">“坡一陡，我的两个板尖有时就快交叉了。能帮我看一下山下板松刃的时机，教我怎么让双板平行入弯吗？”</span></p>
+  </blockquote>
+  <p class="next"><a href="#plan"><span lang="en">Next season’s practice plan</span><span lang="zh">下个雪季的练习计划</span></a> · <a href="https://psia-c.org/education/alpine/alpine-resources/side-slip-with-edge-set/"><span lang="en">PSIA sideslip</span><span lang="zh">PSIA 横板侧滑</span></a> · <a href="https://psia-c.org/education/alpine/alpine-resources/wedge-christie/"><span lang="en">PSIA wedge christie</span><span lang="zh">PSIA 半犁式转弯</span></a></p>
 </section>
 
 <section id="face" data-for="face">
   <h2><span lang="en">The opening face</span><span lang="zh">开场这段坡</span></h2>
-  <p class="sub"><span lang="en">Same level, about a PSIA 5. No trail sign. From the start to about 8:00 the snow is soft and the light is flat. The head stays on the skis. At 2:50 and 3:29 the crest is in the frame. Around 5:30 and 6:40 the skis are stopped in the snow. At 8:02 a chair is overhead and the group is gathered.</span><span lang="zh">同一水平，大约 PSIA 5。画面里没有看清雪道名牌。从开头到大约 8:00，雪是软的，光线是平的。头停在雪板上。2:50 和 3:29 坡顶进了画面。大约 5:30 和 6:40 雪板停在雪里。8:02 头顶是吊椅，人都聚在那里。</span></p>
+  <p class="sub"><span lang="en">No trail sign. From the start to about 8:00 the snow is soft and the light is flat. The head stays on the skis. At 2:50 and 3:29 the crest is in the frame. Around 5:30 and 6:40 the skis are stopped in the snow. At 8:02 a chair is overhead and the group is gathered.</span><span lang="zh">画面里没有看清雪道名牌。从开头到大约 8:00，雪是软的，光线是平的。头停在雪板上。2:50 和 3:29 坡顶进了画面。大约 5:30 和 6:40 雪板停在雪里。8:02 头顶是吊椅，人都聚在那里。</span></p>
   <div class="run">
     <div><b>0:00–8:00</b><span lang="en">The white face. Head mostly on the skis.</span><span lang="zh">这段白坡。头大多在雪板上。</span></div>
     <div class="hot"><b>2:50–3:29</b><span lang="en">The crest. One skier to follow.</span><span lang="zh">坡顶。跟着一个人。</span></div>
@@ -645,34 +819,34 @@
   <p class="sub"><span lang="en">Hold the crest for the whole face. From about 0:30 through 5:00 the frame is the boots, with snow stacked on the HEAD tops.</span><span lang="zh">整段坡都看着坡顶。大约 0:30 到 5:00，画面是雪鞋，HEAD 板面上堆着雪。</span></p>
   <div class="grid two">
     <figure class="keep">
-      <img src="media/frames/face-crest.jpg" alt="2:50, looking over a white crest with one skier on the skyline">
+      <img loading="lazy" width="1800" height="1017" src="media/frames/face-crest.jpg" alt="2:50, looking over a white crest with one skier on the skyline">
       <figcaption><span class="tag keep"><span lang="en">Keep</span><span lang="zh">保持</span></span><span class="time">2:50</span><br><strong><span lang="en">The crest, and one person on it.</span><span lang="zh">坡顶，上面有一个人。</span></strong> <span lang="en">The hill fills the frame. A pole is planted. This is the picture the boots replace for most of the eight minutes.</span><span lang="zh">山占满了画面。一支雪杖插着。这八分钟里，大部分时间雪鞋替掉了这个画面。</span></figcaption>
     </figure>
     <figure class="keep">
-      <img src="media/frames/face-line.jpg" alt="3:29, a skier on the shoulder of a white face, more people on the ridge">
-      <figcaption><span class="tag keep"><span lang="en">Keep</span><span lang="zh">保持</span></span><span class="time">3:29</span><br><strong><span lang="en">Ski to that person.</span><span lang="zh">滑向那个人。</span></strong> <span lang="en">One skier on the shoulder, three more on the skyline, snow falling. Eight turns of one size, eyes on that skier.</span><span lang="zh">肩线上一个人，天际线上还有三个，雪在下。八个同样大小的弯，眼睛看着那个人。</span></figcaption>
+      <img loading="lazy" width="1800" height="1017" src="media/frames/face-line.jpg" alt="3:29, a skier on the shoulder of a white face, more people on the ridge">
+      <figcaption><span class="tag keep"><span lang="en">Keep</span><span lang="zh">保持</span></span><span class="time">3:29</span><br><strong><span lang="en">Look for a clear line.</span><span lang="zh">看好前方空旷的路线。</span></strong> <span lang="en">One skier on the shoulder, three more on the skyline, snow falling. Make even turns in open space, leaving other skiers plenty of room.</span><span lang="zh">肩线上一个人，天际线上还有三个，雪在下。在空旷处均匀转弯，给其他滑雪者留出足够的空间。</span></figcaption>
     </figure>
   </div>
 </section>
 
 <section id="face-move" data-for="face">
   <h2><span lang="en">Finish across the hill</span><span lang="zh">收到横向上</span></h2>
-  <p class="sub"><span lang="en">A pause in this snow buries the ski. Finish each turn toward the person on the shoulder, and start the next one while the skis are still moving.</span><span lang="zh">在这种雪里停一下，雪板就会埋进去。每个弯收到肩线上那个人的方向，雪板还在走的时候就开始下一个。</span></p>
+  <p class="sub"><span lang="en">A pause in this snow buries the ski. Finish each turn across the slope and start the next while you still have a little glide.</span><span lang="zh">在这种雪里停一下，雪板就会埋进去。每个弯都转到横过坡面的方向，趁着还有滑行的惯性进入下一个弯。</span></p>
   <div class="grid two">
     <figure class="fix">
-      <img src="media/frames/face-poles.jpg" alt="3:21, both poles planted beside the skis in deep snow">
+      <img loading="lazy" width="1800" height="1017" src="media/frames/face-poles.jpg" alt="3:21, both poles planted beside the skis in deep snow">
       <figcaption><span class="tag fix"><span lang="en">Brake</span><span lang="zh">刹车</span></span><span class="time">3:21</span><br><strong><span lang="en">Both poles in the snow beside the boots.</span><span lang="zh">两支雪杖插在雪鞋旁边。</span></strong> <span lang="en">The skis are buried. One touch as the skis flatten, then both hands come home to the hips.</span><span lang="zh">雪板埋着。雪板放平时点一下，然后两只手回到髋的旁边。</span></figcaption>
     </figure>
     <figure class="fix">
-      <img src="media/frames/face-snow.jpg" alt="5:30, the group above on a soft face and a leg sunk in the snow">
-      <figcaption><span class="tag fix"><span lang="en">Stopped</span><span lang="zh">停住了</span></span><span class="time">5:30</span><br><strong><span lang="en">The group is above you. A leg is in the mound.</span><span lang="zh">人都在你上面。一条腿陷在雪堆里。</span></strong> <span lang="en">Someone is sitting high on the bank. The turn finishes across the hill, toward them, before the ski sinks.</span><span lang="zh">有人坐在高处的雪坡上。弯要收到横向上，收到他们那边，赶在雪板陷进去之前。</span></figcaption>
+      <img loading="lazy" width="1800" height="1017" src="media/frames/face-snow.jpg" alt="5:30, the group above on a soft face and a leg sunk in the snow">
+      <figcaption><span class="tag fix"><span lang="en">Stopped</span><span lang="zh">停住了</span></span><span class="time">5:30</span><br><strong><span lang="en">The group is above you. A leg is in the mound.</span><span lang="zh">人都在你上面。一条腿陷在雪堆里。</span></strong> <span lang="en">Someone is sitting high on the bank. Choose a clear line with room to finish the turn.</span><span lang="zh">有人坐在高处的雪坡上。选择空旷的路线，给收弯留出空间。</span></figcaption>
     </figure>
     <figure class="fix">
-      <img src="media/frames/face-stop.jpg" alt="6:42, the group stopped in soft snow with a ski down in front">
+      <img loading="lazy" width="1800" height="1017" src="media/frames/face-stop.jpg" alt="6:42, the group stopped in soft snow with a ski down in front">
       <figcaption><span class="tag fix"><span lang="en">Stopped</span><span lang="zh">停住了</span></span><span class="time">6:42</span><br><strong><span lang="en">The group is standing. A ski is down in the snow.</span><span lang="zh">人都站着。一支雪板躺在雪里。</span></strong> <span lang="en">This is the same face, a minute later. Still moving is the whole job.</span><span lang="zh">还是这座坡，一分钟之后。整件事就是雪板还在走。</span></figcaption>
     </figure>
     <figure class="keep">
-      <img src="media/frames/face-chair.jpg" alt="8:02, the group gathered under a chair after the soft face">
+      <img loading="lazy" width="1800" height="1017" src="media/frames/face-chair.jpg" alt="8:02, the group gathered under a chair after the soft face">
       <figcaption><span class="tag keep"><span lang="en">Finish</span><span lang="zh">终点</span></span><span class="time">8:02</span><br><strong><span lang="en">The chair. The steep part is over.</span><span lang="zh">吊椅。陡的这段结束了。</span></strong> <span lang="en">The group is gathered, someone in red is on the snow. The phone stays in a pocket until here.</span><span lang="zh">人都聚在这里，一个穿红衣的人坐在雪上。手机留在口袋里，到了这里再用。</span></figcaption>
     </figure>
   </div>
@@ -684,45 +858,63 @@
       <li><span lang="en">One pole touch as the skis flatten, then both hands home. The 3:21 picture is the brake.</span><span lang="zh">雪板放平时点一下杖，然后两只手回来。3:21 的画面是刹车。</span></li>
       <li><span lang="en">The phone stays in a pocket until the chair.</span><span lang="zh">到吊椅之前，手机留在口袋里。</span></li>
     </ol>
-    <p><span lang="en">The level stays about a PSIA 5. When the skis show, the tops face the camera under the snow. The thin line still belongs on the green. This face is where that turn keeps moving.</span><span lang="zh">水平还是大约 PSIA 5。雪板露出来的时候，板面在雪下面正对镜头。细线还是缓道上的事。这段坡要的是那个弯一直在走。</span></p>
+    <p><span lang="en">The deeper snow hides much of each ski. For a clearer view of how the turns start, <a href="#face-turns">compare the later turns</a> from this same run.</span><span lang="zh">深雪遮住了大半块雪板。想看清入弯时两块板的动作，可以<a href="#face-turns">对比同一段视频后面的转弯</a>。</span></p>
   </div>
 </section>
 
 <section id="plan">
-  <h2><span lang="en">On this trip</span><span lang="zh">这次行程怎么练</span></h2>
-  <p class="sub"><span lang="en">Same Head skis are enough. One focus per lap at Hanazono, then ski the rest of the run normally. Jan 13 is the day for the first drill, before the group skis over to Hirafu.</span><span lang="zh">现在的 HEAD 雪板够用。在花园每趟只抓一件事，剩下的道正常滑。1月13日全员去比罗夫之前，先做第一个练习。</span></p>
-  <div class="plan">
-    <div class="card step"><div class="n">1</div><div><b><span lang="en">Railroad tracks on a green.</span><span lang="zh">缓道上的火车轨道。</span></b><p><span lang="en">Ten tipped turns. Thin lines. A scrape means a twist. Do this before chasing speed.</span><span lang="zh">十个立刃的弯。细线。刮雪声就是拧了。先做这个，再去追速度。</span></p></div></div>
-    <div class="card step"><div class="n">2</div><div><b><span lang="en">Garlands, then outside-ski turns.</span><span lang="zh">先花环，再外侧板转弯。</span></b><p><span lang="en">Roll both skis together. Lighten the inside tail for five turns. Tips stay matched.</span><span lang="zh">两块板一起翻。五个弯放轻内侧板尾。板尖保持对齐。</span></p></div></div>
-    <div class="card step"><div class="n">3</div><div><b><span lang="en">The same turn on a steeper blue.</span><span lang="zh">把同一个弯拿到更陡的蓝道。</span></b><p><span lang="en">Eight to ten turns of one size. Finish each across the hill so the bottom is no faster than the top. The Jan 22 night pitch is that test. Pocket the phone before it steepens, and keep one skier or one tree. Hanazono’s easier runs are for the first drills.</span><span lang="zh">八到十个同样大小的弯。每个弯都收到横向上，山下不比山上快。1月22日夜里那段坡就是这一关。坡变陡之前把手机放进口袋，眼睛留在一个人或一棵树上。花园的缓道用来做前面的练习。</span></p></div></div>
-    <div class="card step"><div class="n">4</div><div><b><span lang="en">Add the pole touch.</span><span lang="zh">再加上点杖。</span></b><p><span lang="en">Tap as the skis flatten, then tip. Hands stay where they can be seen without looking.</span><span lang="zh">雪板放平时点一下，然后立刃。手停在不用低头也能看见的地方。</span></p></div></div>
-    <div class="card step"><div class="n">5</div><div><b><span lang="en">One new terrain, after the groomer feels automatic.</span><span lang="zh">压雪道变成自动的以后，再加一种地形。</span></b><p><span lang="en">Easy bumps: look two moguls ahead, turn in the troughs, let the legs absorb. The soft snow is the Jan 20 opening face: eight turns, eyes on one person, finish across the hill, still moving at the chair. One of these a day.</span><span lang="zh">简单雪包：眼睛看前面两个包，在槽里转弯，腿去吸收。软雪就是 1月20日的开场陡坡：八个弯，眼睛看一个人，收到横向上，到吊椅时雪板还在走。一天只加一种。</span></p></div></div>
+  <h2><span lang="en">A season of steadier turns</span><span lang="zh">这个雪季，练稳平行弯</span></h2>
+  <p class="sub"><span lang="en">On Jan 13 at Hanazono, start with the <a href="?run=face#face-drills">sideslip drill</a>. Spread the next steps across the season. Move on when you feel ready.</span><span lang="zh">1 月 13 日在花园，先从<a href="?run=face#face-drills">横板侧滑</a>练起。以下按整个雪季的上雪天数安排，练到从容再进入下一阶段。</span></p>
+  <div class="season">
+    <article>
+      <p class="k"><span lang="en">Days 1–2</span><span lang="zh">第 1–2 天</span></p>
+      <h3><span lang="en">Release on a green</span><span lang="zh">缓坡松刃</span></h3>
+      <p><span lang="en">Sideslip on either side. Can you start sliding and stop again without stepping a ski out?</span><span lang="zh">左右两侧都练横板侧滑。能否让双板一起开始滑动，再一起停住，全程不用蹬开一块板？</span></p>
+    </article>
+    <article>
+      <p class="k"><span lang="en">Days 3–5</span><span lang="zh">第 3–5 天</span></p>
+      <h3><span lang="en">Match on an easy blue</span><span lang="zh">简单蓝道练同步</span></h3>
+      <p><span lang="en">Link ten round turns at a steady pace. Let the new inside foot turn with the outside foot. A little skidding is fine.</span><span lang="zh">匀速连滑十个圆弯，让新弯的内脚和外脚一起转向。稍微搓雪也没关系。</span></p>
+    </article>
+    <article>
+      <p class="k"><span lang="en">Days 6–8</span><span lang="zh">第 6–8 天</span></p>
+      <h3><span lang="en">Vary the turn size</span><span lang="zh">改变弯形大小</span></h3>
+      <p><span lang="en">Try shorter turns on a moderate blue. Can you keep the same rhythm to the left and right? Add a light pole touch as the skis flatten.</span><span lang="zh">在中等坡度的蓝道上缩小弯形。左右转能否保持相同的节奏？雪板放平时可以加上轻点杖。</span></p>
+    </article>
+    <article>
+      <p class="k"><span lang="en">Days 9–12</span><span lang="zh">第 9–12 天</span></p>
+      <h3><span lang="en">Change one thing</span><span lang="zh">一次只加一个难点</span></h3>
+      <p><span lang="en">Try a slightly steeper groomer or shallow soft snow on an easy slope. If the wedge keeps returning, go back to gentler terrain.</span><span lang="zh">试试稍陡的压雪道，或在缓坡上体验一层浅软雪。如果频繁出现犁式，就回到更缓的坡面。</span></p>
+    </article>
   </div>
+  <p class="season-goal"><span lang="en"><b>Season goal · Level 6.</b> Build confident parallel turns across groomed blue runs before focusing on carving. Ask a friend to film a short sequence from the side so you can check your balance and see when each ski starts turning.</span><span lang="zh"><b>雪季目标 · 6 级。</b>先在不同的蓝色压雪道上从容地连续滑出平行弯，再专门练刻滑。请朋友从侧面拍一小段连续转弯，看看身体平衡和双板开始转向的时机。</span></p>
 </section>
 
 </main>
 
-<footer><span lang="en">Hirafu times are from the Jan 22, 2026 village-groomer clip. Hanazono times are from the Jan 20, 2026 clip. The opening-face times are from the first eight minutes of the later Jan 20 clip. The steep times are from the next clip on Jan 22 night. Loops play at the speed of that run, except the night loop, which is a short repeat of 16:16–16:24. All four stay about a PSIA 5. On the opening face the phone waits until the chair. On the night pitch the phone is the limit. The carve, and bumps, are still ahead.</span><span lang="zh">比罗夫的时间从 2026年1月22日进村压雪道那段算起。花园的时间从 2026年1月20日那段算起。开场陡坡的时间从当天稍晚那段的前八分钟算起。陡坡的时间从 1月22日夜里的下一段算起。循环按当时的速度播放，夜里那段除外：它是 16:16–16:24 的一小段重复。四段都还是大约 PSIA 5。开场陡坡上，手机留到吊椅再用。夜里那段坡上，手机是限制。刻滑和雪包还在后面。</span></footer>
+<footer><span lang="en">Niseko · January 2026. The Jan 20 comparison plays at quarter speed. The opening face comes from the first eight minutes of the same recording. Silver Dream is a separate Jan 20 run. The Hirafu groomer and night pitch are from Jan 22.</span><span lang="zh">二世古 · 2026 年 1 月。1 月 20 日的转弯对比为四分之一速回放，开场陡坡取自同一段视频的前八分钟。银梦是当天的另一趟。比罗夫压雪道和夜滑陡坡拍摄于 1 月 22 日。</span></footer>
 
+<script src="turns.js"></script>
 <script>
   const HANA = { hanazono:1, 'hz-keep':1, 'hz-open':1, 'hz-flat':1, 'hz-lower':1 };
   const HIRA = { hirafu:1, level:1, keep:1, turn:1, tip:1, aframe:1, look:1, hands:1 };
   const STEEP = { steep:1, 'st-run':1, 'st-line':1, 'st-phone':1 };
-  const FACE = { face:1, 'face-eyes':1, 'face-move':1 };
+  const FACE = { face:1, 'face-eyes':1, 'face-move':1, 'face-turns':1, 'face-drills':1 };
   const RUNS = { hirafu:1, hanazono:1, steep:1, face:1 };
   const ORDER = ['hirafu', 'hanazono', 'steep', 'face'];
   const TITLES = {
-    en: { hirafu:'Ski teachings · Hirafu', hanazono:'Ski teachings · Hanazono', steep:'Ski teachings · Steep', face:'Ski teachings · Soft snow' },
-    zh: { hirafu:'滑雪课 · 比罗夫', hanazono:'滑雪课 · 花园', steep:'滑雪课 · 陡坡', face:'滑雪课 · 软雪' }
+    en: { hirafu:'Ski teachings · Hirafu', hanazono:'Ski teachings · Hanazono', steep:'Ski teachings · Steep', face:'From wedge to parallel · Niseko' },
+    zh: { hirafu:'滑雪课 · 比罗夫', hanazono:'滑雪课 · 花园', steep:'滑雪课 · 陡坡', face:'二世古滑雪课 · 从犁式到平行式' }
   };
   function normalize(run){
-    return RUNS[run] ? run : 'hirafu';
+    return RUNS[run] ? run : 'face';
   }
   function paint(){
     const h = document.documentElement;
     const lang = h.dataset.lang === 'zh' ? 'zh' : 'en';
     const run = normalize(h.dataset.run);
     document.title = TITLES[lang][run];
+    if (run !== 'face') document.querySelectorAll('.stage video').forEach(video => video.pause());
     ORDER.forEach(function(name){
       const tab = document.getElementById('tab-' + name);
       const on = name === run;
