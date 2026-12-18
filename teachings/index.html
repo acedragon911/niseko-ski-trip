@@ -11,11 +11,21 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
 <script>
   (function(){
-    var q = new URLSearchParams(location.search).get('lang');
-    var l = q || localStorage.getItem('lang') || ((navigator.language||'').toLowerCase().startsWith('zh') ? 'zh' : 'en');
+    var q = new URLSearchParams(location.search);
+    var l = q.get('lang') || localStorage.getItem('lang') || ((navigator.language||'').toLowerCase().startsWith('zh') ? 'zh' : 'en');
     l = l === 'zh' ? 'zh' : 'en';
     document.documentElement.dataset.lang = l;
     document.documentElement.lang = l === 'zh' ? 'zh-CN' : 'en';
+    var h = (location.hash || '').slice(1);
+    var run = q.get('run');
+    var hana = { hanazono:1, 'hz-keep':1, 'hz-open':1, 'hz-flat':1, 'hz-lower':1 };
+    var hira = { hirafu:1, level:1, keep:1, turn:1, tip:1, aframe:1, look:1, hands:1 };
+    if (run !== 'hirafu' && run !== 'hanazono') {
+      if (hana[h]) run = 'hanazono';
+      else if (hira[h]) run = 'hirafu';
+      else run = localStorage.getItem('run') === 'hanazono' ? 'hanazono' : 'hirafu';
+    }
+    document.documentElement.dataset.run = run;
   })();
 </script>
 <style>
@@ -55,6 +65,20 @@
   .langtog{position:absolute;top:0;right:0;display:inline-flex;padding:3px;gap:2px;border-radius:999px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.3)}
   .langtog button{border:0;background:transparent;color:#fff;font:600 14px/1 var(--sans);padding:8px 14px;border-radius:999px;cursor:pointer;min-height:36px}
   html[data-lang="en"] .langtog [data-set="en"], html[data-lang="zh"] .langtog [data-set="zh"]{background:#fff;color:#0F1E3A}
+  html[data-run="hirafu"] [data-for="hanazono"],
+  html[data-run="hanazono"] [data-for="hirafu"]{display:none !important}
+  html[data-run="hanazono"] main{display:flex;flex-direction:column}
+  html[data-run="hanazono"] main [data-for="hanazono"]{order:1}
+  html[data-run="hanazono"] #read{order:2}
+  html[data-run="hanazono"] #plan{order:3}
+  .chooser{display:grid;grid-template-columns:1fr 1fr;gap:8px;max-width:1040px;margin:0 auto;padding:10px 12px;border-bottom:1px solid var(--line)}
+  .chooser button{appearance:none;text-align:left;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:12px;padding:10px 12px;cursor:pointer;font:inherit;min-height:52px}
+  .chooser button b{display:block;font-size:15px;letter-spacing:-.01em}
+  .chooser button small{display:block;margin-top:2px;color:var(--muted);font-size:12px;font-weight:550;line-height:1.3}
+  html[data-run="hirafu"] .chooser [data-run="hirafu"],
+  html[data-run="hanazono"] .chooser [data-run="hanazono"]{background:#0F1E3A;color:#fff;border-color:#0F1E3A}
+  html[data-run="hirafu"] .chooser [data-run="hirafu"] small,
+  html[data-run="hanazono"] .chooser [data-run="hanazono"] small{color:#E9CF8F}
   nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--card) 86%,transparent);backdrop-filter:saturate(1.4) blur(12px);-webkit-backdrop-filter:saturate(1.4) blur(12px);border-bottom:1px solid var(--line)}
   nav .wrap{max-width:1040px;margin:0 auto;padding:0 12px}
   nav .links{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
@@ -62,7 +86,7 @@
   nav a{position:relative;white-space:nowrap;padding:12px 10px;color:var(--muted);text-decoration:none;font-size:14px;font-weight:600}
   nav a:hover{color:var(--accent)}
   main{max-width:1040px;margin:0 auto;padding:8px 20px 48px}
-  section{padding-top:36px}
+  section{padding-top:36px;scroll-margin-top:132px}
   .sub{color:var(--muted);margin:0 0 12px;max-width:70ch}
   .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:14px 16px;margin-top:10px}
   .meter-top{display:flex;justify-content:space-between;gap:12px;align-items:baseline}
@@ -109,8 +133,9 @@
   @media (max-width:760px){
     .key,.grid.four,.run{grid-template-columns:1fr 1fr}
     .beats,.split,.grid.two{grid-template-columns:1fr}
-    header.top{padding-top:64px}
-    .langtog{top:16px;right:16px}
+    header.top{padding:18px 20px 28px}
+    header.top .wrap{display:flex;flex-direction:column;align-items:stretch}
+    .langtog{position:static;align-self:flex-end;margin:0 0 8px}
   }
 </style>
 </head>
@@ -123,28 +148,53 @@
       <button type="button" data-set="zh">中文</button>
     </div>
     <a class="back" href="../"><span lang="en">← Trip plan</span><span lang="zh">← 返回行程</span></a>
-    <p class="eyebrow"><span lang="en">Grand Hirafu groomer · Jan 22, 2026</span><span lang="zh">比罗夫压雪道 · 2026年1月22日</span></p>
+    <p class="eyebrow" data-for="hirafu"><span lang="en">Grand Hirafu groomer · Jan 22, 2026</span><span lang="zh">比罗夫压雪道 · 2026年1月22日</span></p>
+    <p class="eyebrow" data-for="hanazono"><span lang="en">Silver Dream · Hanazono · Jan 20, 2026</span><span lang="zh">银梦 · 花园 · 2026年1月20日</span></p>
     <h1><span lang="en">Ski teachings</span><span lang="zh">滑雪课</span></h1>
-    <p class="lede"><span lang="en">Solid intermediate, about a PSIA 5. Parallel turns are already linked, and speed stays polite on this easy groomer. The loops show the motion. The stills freeze the three habits that decide whether this trip starts to carve.</span><span lang="zh">扎实的中级，大约 PSIA 5。平行弯已经能连起来，在这条缓压雪道上速度也控制得稳。循环视频看动作，定格看三个习惯——它们决定这次行程能不能开始刻滑。</span></p>
+    <p class="lede" data-for="hirafu"><span lang="en">Solid intermediate, about a PSIA 5. Parallel turns are already linked, and speed stays polite on this easy groomer. The loops show the motion. The stills freeze the three habits that decide whether this trip starts to carve.</span><span lang="zh">扎实的中级，大约 PSIA 5。平行弯已经能连起来，在这条缓压雪道上速度也控制得稳。循环视频看动作，定格看三个习惯——它们决定这次行程能不能开始刻滑。</span></p>
+    <p class="lede" data-for="hanazono"><span lang="en">The same level, on a longer cruise in flat light. The loops are the minutes the head stays on the boots. The stills are the A-frame that opens anyway.</span><span lang="zh">同一水平，平光里滑得更长。循环是头停在雪鞋上的那几分钟。定格是照样张开的 A 字。</span></p>
   </div>
 </header>
 
-<nav><div class="wrap"><div class="links">
-  <a href="../"><span lang="en">Trip</span><span lang="zh">行程</span></a>
-  <a href="#read"><span lang="en">How to read</span><span lang="zh">怎么看</span></a>
-  <a href="#keep"><span lang="en">Keep</span><span lang="zh">保持</span></a>
-  <a href="#turn"><span lang="en">The turn</span><span lang="zh">这个弯</span></a>
-  <a href="#tip"><span lang="en">Tip</span><span lang="zh">立刃</span></a>
-  <a href="#aframe"><span lang="en">A-frame</span><span lang="zh">A字</span></a>
-  <a href="#look"><span lang="en">Eyes</span><span lang="zh">视线</span></a>
-  <a href="#hands"><span lang="en">Hands</span><span lang="zh">手</span></a>
-  <a href="#plan"><span lang="en">This trip</span><span lang="zh">这次练</span></a>
-  <a href="#hanazono"><span lang="en">Hanazono</span><span lang="zh">花园</span></a>
-</div></div></nav>
+<nav>
+  <div class="chooser" role="tablist" aria-label="Which run / 哪条雪道">
+    <button type="button" role="tab" id="tab-hirafu" data-run="hirafu" aria-controls="level">
+      <b><span lang="en">Hirafu</span><span lang="zh">比罗夫</span></b>
+      <small><span lang="en">Jan 22 · village groomer</span><span lang="zh">1月22日 · 进村压雪道</span></small>
+    </button>
+    <button type="button" role="tab" id="tab-hanazono" data-run="hanazono" aria-controls="hanazono">
+      <b><span lang="en">Hanazono</span><span lang="zh">花园</span></b>
+      <small><span lang="en">Jan 20 · Silver Dream</span><span lang="zh">1月20日 · 银梦</span></small>
+    </button>
+  </div>
+  <div class="wrap">
+    <div class="links" data-for="hirafu">
+      <a href="../"><span lang="en">Trip</span><span lang="zh">行程</span></a>
+      <a href="#read"><span lang="en">How to read</span><span lang="zh">怎么看</span></a>
+      <a href="#keep"><span lang="en">Keep</span><span lang="zh">保持</span></a>
+      <a href="#turn"><span lang="en">The turn</span><span lang="zh">这个弯</span></a>
+      <a href="#tip"><span lang="en">Tip</span><span lang="zh">立刃</span></a>
+      <a href="#aframe"><span lang="en">A-frame</span><span lang="zh">A字</span></a>
+      <a href="#look"><span lang="en">Eyes</span><span lang="zh">视线</span></a>
+      <a href="#hands"><span lang="en">Hands</span><span lang="zh">手</span></a>
+      <a href="#plan"><span lang="en">This trip</span><span lang="zh">这次练</span></a>
+    </div>
+    <div class="links" data-for="hanazono">
+      <a href="../"><span lang="en">Trip</span><span lang="zh">行程</span></a>
+      <a href="#hanazono"><span lang="en">The run</span><span lang="zh">这条道</span></a>
+      <a href="#hz-keep"><span lang="en">Eyes</span><span lang="zh">视线</span></a>
+      <a href="#hz-open"><span lang="en">Tips</span><span lang="zh">板尖</span></a>
+      <a href="#hz-flat"><span lang="en">Flat</span><span lang="zh">放平</span></a>
+      <a href="#hz-lower"><span lang="en">Later</span><span lang="zh">后段</span></a>
+      <a href="#read"><span lang="en">How to read</span><span lang="zh">怎么看</span></a>
+      <a href="#plan"><span lang="en">This trip</span><span lang="zh">这次练</span></a>
+    </div>
+  </div>
+</nav>
 
 <main>
 
-<section id="level">
+<section id="level" data-for="hirafu">
   <div class="card">
     <div class="meter-top">
       <strong><span lang="en">About a PSIA 5</span><span lang="zh">大约 PSIA 5</span></strong>
@@ -168,7 +218,7 @@
 
 <section id="read">
   <h2><span lang="en">How to read a frame</span><span lang="zh">怎么看这些画面</span></h2>
-  <p class="sub"><span lang="en">Same four checks on every still and both loops. The wide lens makes the stance look a little wider than it is. Judge the change from one moment to the next.</span><span lang="zh">每张定格和两段循环都用这四条。广角会把站姿显得比实际更宽。看的是前后变化，不是绝对宽度。</span></p>
+  <p class="sub"><span lang="en">Same four checks on every still and every loop. The wide lens makes the stance look a little wider than it is. Judge the change from one moment to the next.</span><span lang="zh">每张定格和每段循环都用这四条。广角会把站姿显得比实际更宽。看的是前后变化，不是绝对宽度。</span></p>
   <div class="key">
     <article>
       <svg width="72" height="36" viewBox="0 0 72 36" aria-hidden="true"><rect x="22" y="2" width="12" height="32" rx="3" fill="currentColor"/><rect x="38" y="2" width="12" height="32" rx="3" fill="currentColor"/></svg>
@@ -197,7 +247,7 @@
   </figure>
 </section>
 
-<section id="keep">
+<section id="keep" data-for="hirafu">
   <h2><span lang="en">Keep this</span><span lang="zh">这些要保持</span></h2>
   <p class="sub"><span lang="en">Most of the run looks like the left frame. The right frame is the exception, at 2:29.</span><span lang="zh">大部分时候像左边。右边是 2:29 的例外。</span></p>
   <div class="grid two">
@@ -212,7 +262,7 @@
   </div>
 </section>
 
-<section id="turn">
+<section id="turn" data-for="hirafu">
   <h2><span lang="en">Watch the turn</span><span lang="zh">看这个弯</span></h2>
   <p class="sub"><span class="time">2:00 – 2:07</span> · <span lang="en">Real speed. Loops.</span><span lang="zh">真实速度，循环播放。</span></p>
   <figure>
@@ -230,7 +280,7 @@
   </div>
 </section>
 
-<section id="tip">
+<section id="tip" data-for="hirafu">
   <h2><span lang="en">Tip the ski. Don’t twist it.</span><span lang="zh">立刃，不要拧。</span></h2>
   <p class="sub"><span lang="en">Cue: roll both ankles before the tips point down the hill. A scrape means the ski was twisted.</span><span lang="zh">口令：板尖还没指向山下时，两边脚踝一起翻。听到刮雪声，就是拧了。</span></p>
   <div class="grid four">
@@ -270,7 +320,7 @@
   </div>
 </section>
 
-<section id="aframe">
+<section id="aframe" data-for="hirafu">
   <h2><span lang="en">Close the A-frame</span><span lang="zh">把 A 字收上</span></h2>
   <p class="sub"><span lang="en">Cue: at the end of the turn, the tips are the same distance apart as at the start. Replay the ski loop and watch 3 to 4 seconds.</span><span lang="zh">口令：弯结束时，板尖的间距和起弯时一样。把上面的雪板循环放到 3 到 4 秒看。</span></p>
   <div class="grid four">
@@ -322,7 +372,7 @@
   </div>
 </section>
 
-<section id="look">
+<section id="look" data-for="hirafu">
   <h2><span lang="en">Watch the look down</span><span lang="zh">看这一次低头</span></h2>
   <p class="sub"><span class="time">2:28 – 2:35</span> · <span lang="en">Real speed. Loops.</span><span lang="zh">真实速度，循环播放。</span></p>
   <figure>
@@ -340,7 +390,7 @@
   </div>
 </section>
 
-<section id="hands">
+<section id="hands" data-for="hirafu">
   <h2><span lang="en">Touch the pole, then tip</span><span lang="zh">先点杖，再立刃</span></h2>
   <p class="sub"><span lang="en">Cue: the hand stays in front of the hip. It shows up beside the ski when the pole is late.</span><span lang="zh">口令：手停在髋的前面。它出现在雪板旁边，就是点杖晚了。</span></p>
   <div class="grid two">
@@ -364,19 +414,7 @@
   </div>
 </section>
 
-<section id="plan">
-  <h2><span lang="en">On this trip</span><span lang="zh">这次行程怎么练</span></h2>
-  <p class="sub"><span lang="en">Same Head skis are enough. One focus per lap at Hanazono, then ski the rest of the run normally. Jan 13 is the day for the first drill, before the group skis over to Hirafu.</span><span lang="zh">现在的 HEAD 雪板够用。在花园每趟只抓一件事，剩下的道正常滑。1月13日全员去比罗夫之前，先做第一个练习。</span></p>
-  <div class="plan">
-    <div class="card step"><div class="n">1</div><div><b><span lang="en">Railroad tracks on a green.</span><span lang="zh">缓道上的火车轨道。</span></b><p><span lang="en">Ten tipped turns. Thin lines. A scrape means a twist. Do this before chasing speed.</span><span lang="zh">十个立刃的弯。细线。刮雪声就是拧了。先做这个，再去追速度。</span></p></div></div>
-    <div class="card step"><div class="n">2</div><div><b><span lang="en">Garlands, then outside-ski turns.</span><span lang="zh">先花环，再外侧板转弯。</span></b><p><span lang="en">Roll both skis together. Lighten the inside tail for five turns. Tips stay matched.</span><span lang="zh">两块板一起翻。五个弯放轻内侧板尾。板尖保持对齐。</span></p></div></div>
-    <div class="card step"><div class="n">3</div><div><b><span lang="en">The same turn on a steeper blue.</span><span lang="zh">把同一个弯拿到更陡的蓝道。</span></b><p><span lang="en">Eight to ten turns of one size. Finish each across the hill so the bottom is no faster than the top. Hirafu has the pitch. Hanazono’s easier runs are for the drill.</span><span lang="zh">八到十个同样大小的弯。每个弯都收到横向上，山下不比山上快。比罗夫有坡度。花园的缓道用来做练习。</span></p></div></div>
-    <div class="card step"><div class="n">4</div><div><b><span lang="en">Add the pole touch.</span><span lang="zh">再加上点杖。</span></b><p><span lang="en">Tap as the skis flatten, then tip. Hands stay where they can be seen without looking.</span><span lang="zh">雪板放平时点一下，然后立刃。手停在不用低头也能看见的地方。</span></p></div></div>
-    <div class="card step"><div class="n">5</div><div><b><span lang="en">One new terrain, after the groomer feels automatic.</span><span lang="zh">压雪道变成自动的以后，再加一种地形。</span></b><p><span lang="en">Easy bumps: look two moguls ahead, turn in the troughs, let the legs absorb. On a snowy morning, use the soft edge of a groomer and stay over the middle of the ski. One of these a day.</span><span lang="zh">简单雪包：眼睛看前面两个包，在槽里转弯，腿去吸收。下雪的早晨，用压雪道边上的软雪，人留在雪板中部上方。一天只加一种。</span></p></div></div>
-  </div>
-</section>
-
-<section id="hanazono">
+<section id="hanazono" data-for="hanazono">
   <h2><span lang="en">Silver Dream, Jan 20</span><span lang="zh">银梦，1月20日</span></h2>
   <p class="sub"><span lang="en">Same level, on a longer run. About twenty minutes of skiing, flat light, snow falling. The clip starts at a hooded-chair unload and ends at Hanazono Edge, beside Hooded Lift #1. That chair serves Silver Dream, the long Hanazono cruise. No trail sign was readable. The length and the finish fit that run. Most of it is gentle. The steeper middle is not in these frames.</span><span lang="zh">同一水平，滑得更长。大约二十分钟，平光，下着雪。视频从罩椅山顶下车开始，停在花园 Edge，就在 1 号罩椅旁边。这条吊椅通银梦，花园最长的那条巡航道。画面里没有看清雪道名牌。长度和终点对得上。大部分很缓。更陡的中段不在这些画面里。</span></p>
   <div class="run">
@@ -396,7 +434,7 @@
   </div>
 </section>
 
-<section id="hz-keep">
+<section id="hz-keep" data-for="hanazono">
   <h2><span lang="en">Keep the eyes up</span><span lang="zh">眼睛留在山上</span></h2>
   <p class="sub"><span lang="en">Flat light pulled the head down for almost three minutes. When the slope opened up, the quiet picture came back on its own.</span><span lang="zh">平光让头低了将近三分钟。坡一开阔，安静的画面自己就回来了。</span></p>
   <div class="grid two">
@@ -411,7 +449,7 @@
   </div>
 </section>
 
-<section id="hz-open">
+<section id="hz-open" data-for="hanazono">
   <h2><span lang="en">Watch the tips open</span><span lang="zh">看板尖张开</span></h2>
   <p class="sub"><span class="time">2:16 – 2:23</span> · <span lang="en">Real speed. Loops.</span><span lang="zh">真实速度，循环播放。</span></p>
   <figure>
@@ -429,7 +467,7 @@
   </div>
 </section>
 
-<section id="hz-flat">
+<section id="hz-flat" data-for="hanazono">
   <h2><span lang="en">Matched, and still flat</span><span lang="zh">对齐了，却还是平的</span></h2>
   <p class="sub"><span class="time">3:10 – 3:17</span> · <span lang="en">Real speed. Loops. This is the best match on the run, and the tops of the skis never leave the camera.</span><span lang="zh">真实速度，循环播放。这是这段里对齐得最好的时候，板面却一直对着镜头。</span></p>
   <figure>
@@ -452,7 +490,7 @@
   </div>
 </section>
 
-<section id="hz-lower">
+<section id="hz-lower" data-for="hanazono">
   <h2><span lang="en">Same split, later</span><span lang="zh">后半段还是分开</span></h2>
   <p class="sub"><span class="time">15:06 – 15:13</span> · <span lang="en">Real speed. The eyes are higher here. The skis have not caught up.</span><span lang="zh">真实速度。这里视线高了一些。雪板还没跟上。</span></p>
   <figure>
@@ -480,21 +518,118 @@
   </div>
 </section>
 
+<section id="plan">
+  <h2><span lang="en">On this trip</span><span lang="zh">这次行程怎么练</span></h2>
+  <p class="sub"><span lang="en">Same Head skis are enough. One focus per lap at Hanazono, then ski the rest of the run normally. Jan 13 is the day for the first drill, before the group skis over to Hirafu.</span><span lang="zh">现在的 HEAD 雪板够用。在花园每趟只抓一件事，剩下的道正常滑。1月13日全员去比罗夫之前，先做第一个练习。</span></p>
+  <div class="plan">
+    <div class="card step"><div class="n">1</div><div><b><span lang="en">Railroad tracks on a green.</span><span lang="zh">缓道上的火车轨道。</span></b><p><span lang="en">Ten tipped turns. Thin lines. A scrape means a twist. Do this before chasing speed.</span><span lang="zh">十个立刃的弯。细线。刮雪声就是拧了。先做这个，再去追速度。</span></p></div></div>
+    <div class="card step"><div class="n">2</div><div><b><span lang="en">Garlands, then outside-ski turns.</span><span lang="zh">先花环，再外侧板转弯。</span></b><p><span lang="en">Roll both skis together. Lighten the inside tail for five turns. Tips stay matched.</span><span lang="zh">两块板一起翻。五个弯放轻内侧板尾。板尖保持对齐。</span></p></div></div>
+    <div class="card step"><div class="n">3</div><div><b><span lang="en">The same turn on a steeper blue.</span><span lang="zh">把同一个弯拿到更陡的蓝道。</span></b><p><span lang="en">Eight to ten turns of one size. Finish each across the hill so the bottom is no faster than the top. Hirafu has the pitch. Hanazono’s easier runs are for the drill.</span><span lang="zh">八到十个同样大小的弯。每个弯都收到横向上，山下不比山上快。比罗夫有坡度。花园的缓道用来做练习。</span></p></div></div>
+    <div class="card step"><div class="n">4</div><div><b><span lang="en">Add the pole touch.</span><span lang="zh">再加上点杖。</span></b><p><span lang="en">Tap as the skis flatten, then tip. Hands stay where they can be seen without looking.</span><span lang="zh">雪板放平时点一下，然后立刃。手停在不用低头也能看见的地方。</span></p></div></div>
+    <div class="card step"><div class="n">5</div><div><b><span lang="en">One new terrain, after the groomer feels automatic.</span><span lang="zh">压雪道变成自动的以后，再加一种地形。</span></b><p><span lang="en">Easy bumps: look two moguls ahead, turn in the troughs, let the legs absorb. On a snowy morning, use the soft edge of a groomer and stay over the middle of the ski. One of these a day.</span><span lang="zh">简单雪包：眼睛看前面两个包，在槽里转弯，腿去吸收。下雪的早晨，用压雪道边上的软雪，人留在雪板中部上方。一天只加一种。</span></p></div></div>
+  </div>
+</section>
+
 </main>
 
 <footer><span lang="en">Hirafu times are from the Jan 22, 2026 clip. Hanazono times are from the Jan 20, 2026 clip. Loops play at the speed of that run. Both sections rate the groomer in the frame. A steeper pitch, bumps, or softer snow would move the level.</span><span lang="zh">比罗夫的时间从 2026年1月22日那段视频算起。花园的时间从 2026年1月20日那段视频算起。循环按当时的速度播放。两段评的都是画面里的压雪道。更陡的坡、雪包或软雪会改变评级。</span></footer>
 
 <script>
-  const TITLES = { en:'Ski teachings · Niseko', zh:'滑雪课 · 二世谷' };
+  const HANA = { hanazono:1, 'hz-keep':1, 'hz-open':1, 'hz-flat':1, 'hz-lower':1 };
+  const HIRA = { hirafu:1, level:1, keep:1, turn:1, tip:1, aframe:1, look:1, hands:1 };
+  const ORDER = ['hirafu', 'hanazono'];
+  const TITLES = {
+    en: { hirafu:'Ski teachings · Hirafu', hanazono:'Ski teachings · Hanazono' },
+    zh: { hirafu:'滑雪课 · 比罗夫', hanazono:'滑雪课 · 花园' }
+  };
+  function paint(){
+    const h = document.documentElement;
+    const lang = h.dataset.lang === 'zh' ? 'zh' : 'en';
+    const run = h.dataset.run === 'hanazono' ? 'hanazono' : 'hirafu';
+    document.title = TITLES[lang][run];
+    ORDER.forEach(function(name){
+      const tab = document.getElementById('tab-' + name);
+      const on = name === run;
+      tab.setAttribute('aria-selected', on ? 'true' : 'false');
+      tab.tabIndex = on ? 0 : -1;
+    });
+  }
   function setLang(l){
     const h = document.documentElement;
-    h.dataset.lang = l;
-    h.lang = l === 'zh' ? 'zh-CN' : 'en';
-    document.title = TITLES[l];
-    localStorage.setItem('lang', l);
+    h.dataset.lang = l === 'zh' ? 'zh' : 'en';
+    h.lang = h.dataset.lang === 'zh' ? 'zh-CN' : 'en';
+    localStorage.setItem('lang', l === 'zh' ? 'zh' : 'en');
+    paint();
   }
-  document.querySelectorAll('.langtog button').forEach(b => b.addEventListener('click', () => setLang(b.dataset.set)));
+  function runFromLocation(){
+    const q = new URLSearchParams(location.search).get('run');
+    const id = (location.hash || '').slice(1);
+    if (q === 'hirafu' || q === 'hanazono') return q;
+    if (HANA[id]) return 'hanazono';
+    if (HIRA[id]) return 'hirafu';
+    return localStorage.getItem('run') === 'hanazono' ? 'hanazono' : 'hirafu';
+  }
+  function applyRun(run){
+    document.documentElement.dataset.run = run === 'hanazono' ? 'hanazono' : 'hirafu';
+    paint();
+  }
+  function writeUrl(run, push){
+    const url = new URL(location.href);
+    url.searchParams.set('run', run);
+    if (push) {
+      const id = (url.hash || '').slice(1);
+      if ((run === 'hirafu' && HANA[id]) || (run === 'hanazono' && HIRA[id])) url.hash = '';
+      history.pushState({ run: run }, '', url);
+    } else {
+      history.replaceState({ run: run }, '', url);
+    }
+  }
+  function setRun(run, scroll){
+    run = run === 'hanazono' ? 'hanazono' : 'hirafu';
+    applyRun(run);
+    localStorage.setItem('run', run);
+    writeUrl(run, true);
+    if (scroll) window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+  document.querySelectorAll('.langtog button').forEach(function(b){
+    b.addEventListener('click', function(){ setLang(b.dataset.set); });
+  });
+  document.querySelectorAll('.chooser button').forEach(function(b){
+    b.addEventListener('click', function(){
+      if (document.documentElement.dataset.run === b.dataset.run) {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        return;
+      }
+      setRun(b.dataset.run, true);
+    });
+  });
+  document.querySelector('.chooser').addEventListener('keydown', function(e){
+    const sideways = e.key === 'ArrowRight' || e.key === 'ArrowDown' || e.key === 'ArrowLeft' || e.key === 'ArrowUp';
+    if (!sideways && e.key !== 'Home' && e.key !== 'End') return;
+    e.preventDefault();
+    let i = ORDER.indexOf(document.documentElement.dataset.run);
+    if (e.key === 'Home') i = 0;
+    else if (e.key === 'End') i = ORDER.length - 1;
+    else if (e.key === 'ArrowRight' || e.key === 'ArrowDown') i = (i + 1) % ORDER.length;
+    else i = (i + ORDER.length - 1) % ORDER.length;
+    setRun(ORDER[i], true);
+    document.getElementById('tab-' + ORDER[i]).focus();
+  });
+  window.addEventListener('hashchange', function(){
+    const id = (location.hash || '').slice(1);
+    const cur = document.documentElement.dataset.run;
+    let next = '';
+    if (HANA[id] && cur !== 'hanazono') next = 'hanazono';
+    else if (HIRA[id] && cur !== 'hirafu') next = 'hirafu';
+    if (!next) return;
+    applyRun(next);
+    localStorage.setItem('run', next);
+    writeUrl(next, false);
+  });
+  window.addEventListener('popstate', function(){ applyRun(runFromLocation()); });
   setLang(document.documentElement.dataset.lang);
+  applyRun(document.documentElement.dataset.run);
+  writeUrl(document.documentElement.dataset.run, false);
 </script>
 </body>
 </html>
