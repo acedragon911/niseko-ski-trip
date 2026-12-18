@@ -20,10 +20,16 @@
     var run = q.get('run');
     var hana = { hanazono:1, 'hz-keep':1, 'hz-open':1, 'hz-flat':1, 'hz-lower':1 };
     var hira = { hirafu:1, level:1, keep:1, turn:1, tip:1, aframe:1, look:1, hands:1 };
-    if (run !== 'hirafu' && run !== 'hanazono') {
+    var steep = { steep:1, 'st-run':1, 'st-line':1, 'st-phone':1 };
+    var known = { hirafu:1, hanazono:1, steep:1 };
+    if (!known[run]) {
       if (hana[h]) run = 'hanazono';
+      else if (steep[h]) run = 'steep';
       else if (hira[h]) run = 'hirafu';
-      else run = localStorage.getItem('run') === 'hanazono' ? 'hanazono' : 'hirafu';
+      else {
+        var saved = localStorage.getItem('run');
+        run = known[saved] ? saved : 'hirafu';
+      }
     }
     document.documentElement.dataset.run = run;
   })();
@@ -66,19 +72,29 @@
   .langtog button{border:0;background:transparent;color:#fff;font:600 14px/1 var(--sans);padding:8px 14px;border-radius:999px;cursor:pointer;min-height:36px}
   html[data-lang="en"] .langtog [data-set="en"], html[data-lang="zh"] .langtog [data-set="zh"]{background:#fff;color:#0F1E3A}
   html[data-run="hirafu"] [data-for="hanazono"],
-  html[data-run="hanazono"] [data-for="hirafu"]{display:none !important}
-  html[data-run="hanazono"] main{display:flex;flex-direction:column}
-  html[data-run="hanazono"] main [data-for="hanazono"]{order:1}
-  html[data-run="hanazono"] #read{order:2}
-  html[data-run="hanazono"] #plan{order:3}
-  .chooser{display:grid;grid-template-columns:1fr 1fr;gap:8px;max-width:1040px;margin:0 auto;padding:10px 12px;border-bottom:1px solid var(--line)}
+  html[data-run="hirafu"] [data-for="steep"],
+  html[data-run="hanazono"] [data-for="hirafu"],
+  html[data-run="hanazono"] [data-for="steep"],
+  html[data-run="steep"] [data-for="hirafu"],
+  html[data-run="steep"] [data-for="hanazono"]{display:none !important}
+  html[data-run="hanazono"] main,
+  html[data-run="steep"] main{display:flex;flex-direction:column}
+  html[data-run="hanazono"] main [data-for="hanazono"],
+  html[data-run="steep"] main [data-for="steep"]{order:1}
+  html[data-run="hanazono"] #read,
+  html[data-run="steep"] #read{order:2}
+  html[data-run="hanazono"] #plan,
+  html[data-run="steep"] #plan{order:3}
+  .chooser{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;max-width:1040px;margin:0 auto;padding:10px 12px;border-bottom:1px solid var(--line)}
   .chooser button{appearance:none;text-align:left;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:12px;padding:10px 12px;cursor:pointer;font:inherit;min-height:52px}
   .chooser button b{display:block;font-size:15px;letter-spacing:-.01em}
   .chooser button small{display:block;margin-top:2px;color:var(--muted);font-size:12px;font-weight:550;line-height:1.3}
   html[data-run="hirafu"] .chooser [data-run="hirafu"],
-  html[data-run="hanazono"] .chooser [data-run="hanazono"]{background:#0F1E3A;color:#fff;border-color:#0F1E3A}
+  html[data-run="hanazono"] .chooser [data-run="hanazono"],
+  html[data-run="steep"] .chooser [data-run="steep"]{background:#0F1E3A;color:#fff;border-color:#0F1E3A}
   html[data-run="hirafu"] .chooser [data-run="hirafu"] small,
-  html[data-run="hanazono"] .chooser [data-run="hanazono"] small{color:#E9CF8F}
+  html[data-run="hanazono"] .chooser [data-run="hanazono"] small,
+  html[data-run="steep"] .chooser [data-run="steep"] small{color:#E9CF8F}
   nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--card) 86%,transparent);backdrop-filter:saturate(1.4) blur(12px);-webkit-backdrop-filter:saturate(1.4) blur(12px);border-bottom:1px solid var(--line)}
   nav .wrap{max-width:1040px;margin:0 auto;padding:0 12px}
   nav .links{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
@@ -132,6 +148,7 @@
   footer{color:var(--muted);font-size:13px;padding:8px 20px 36px;max-width:1040px;margin:0 auto}
   @media (max-width:760px){
     .key,.grid.four,.run{grid-template-columns:1fr 1fr}
+    .chooser{grid-template-columns:1fr}
     .beats,.split,.grid.two{grid-template-columns:1fr}
     header.top{padding:18px 20px 28px}
     header.top .wrap{display:flex;flex-direction:column;align-items:stretch}
@@ -150,9 +167,11 @@
     <a class="back" href="../"><span lang="en">← Trip plan</span><span lang="zh">← 返回行程</span></a>
     <p class="eyebrow" data-for="hirafu"><span lang="en">Grand Hirafu groomer · Jan 22, 2026</span><span lang="zh">比罗夫压雪道 · 2026年1月22日</span></p>
     <p class="eyebrow" data-for="hanazono"><span lang="en">Silver Dream · Hanazono · Jan 20, 2026</span><span lang="zh">银梦 · 花园 · 2026年1月20日</span></p>
+    <p class="eyebrow" data-for="steep"><span lang="en">Steep pitch in the snow · Jan 22, 2026 night</span><span lang="zh">风雪里的陡坡 · 2026年1月22日夜</span></p>
     <h1><span lang="en">Ski teachings</span><span lang="zh">滑雪课</span></h1>
     <p class="lede" data-for="hirafu"><span lang="en">Solid intermediate, about a PSIA 5. Parallel turns are already linked, and speed stays polite on this easy groomer. The loops show the motion. The stills freeze the three habits that decide whether this trip starts to carve.</span><span lang="zh">扎实的中级，大约 PSIA 5。平行弯已经能连起来，在这条缓压雪道上速度也控制得稳。循环视频看动作，定格看三个习惯——它们决定这次行程能不能开始刻滑。</span></p>
     <p class="lede" data-for="hanazono"><span lang="en">The same level, on a longer cruise in flat light. The loops are the minutes the head stays on the boots. The stills are the A-frame that opens anyway.</span><span lang="zh">同一水平，平光里滑得更长。循环是头停在雪鞋上的那几分钟。定格是照样张开的 A 字。</span></p>
+    <p class="lede" data-for="steep"><span lang="en">The same level, once the hill steepens and the trees fade into falling snow and fog. For a short stretch the eyes stay on the skier ahead. Then the phone takes the pole hand until the slope eases.</span><span lang="zh">同一水平。坡变陡，树淡进落雪和雾里。有一小段眼睛停在前面的人身上。然后手机占了点杖的那只手，直到坡缓下来。</span></p>
   </div>
 </header>
 
@@ -165,6 +184,10 @@
     <button type="button" role="tab" id="tab-hanazono" data-run="hanazono" aria-controls="hanazono">
       <b><span lang="en">Hanazono</span><span lang="zh">花园</span></b>
       <small><span lang="en">Jan 20 · Silver Dream</span><span lang="zh">1月20日 · 银梦</span></small>
+    </button>
+    <button type="button" role="tab" id="tab-steep" data-run="steep" aria-controls="st-run">
+      <b><span lang="en">Steep</span><span lang="zh">陡坡</span></b>
+      <small><span lang="en">Jan 22 night · snow and fog</span><span lang="zh">1月22日夜 · 雪和雾</span></small>
     </button>
   </div>
   <div class="wrap">
@@ -186,6 +209,14 @@
       <a href="#hz-open"><span lang="en">Tips</span><span lang="zh">板尖</span></a>
       <a href="#hz-flat"><span lang="en">Flat</span><span lang="zh">放平</span></a>
       <a href="#hz-lower"><span lang="en">Later</span><span lang="zh">后段</span></a>
+      <a href="#read"><span lang="en">How to read</span><span lang="zh">怎么看</span></a>
+      <a href="#plan"><span lang="en">This trip</span><span lang="zh">这次练</span></a>
+    </div>
+    <div class="links" data-for="steep">
+      <a href="../"><span lang="en">Trip</span><span lang="zh">行程</span></a>
+      <a href="#st-run"><span lang="en">The pitch</span><span lang="zh">这段坡</span></a>
+      <a href="#st-line"><span lang="en">Eyes</span><span lang="zh">视线</span></a>
+      <a href="#st-phone"><span lang="en">Phone</span><span lang="zh">手机</span></a>
       <a href="#read"><span lang="en">How to read</span><span lang="zh">怎么看</span></a>
       <a href="#plan"><span lang="en">This trip</span><span lang="zh">这次练</span></a>
     </div>
@@ -243,7 +274,7 @@
   </div>
   <figure>
     <img src="media/frames/ctx-slope.jpg" alt="Wide groomer into Hirafu village at 2:40">
-    <figcaption><span class="time">2:40</span> · <span lang="en">The rating sits on this hill: wide, mellow, packed, running into the village. Steeps, bumps, and powder are not in the clip. The gondola boarded afterward is lettered Grand Hirafu.</span><span lang="zh">评级就基于这条道：宽、缓、压过雪、一直滑进村子。片段里没有陡坡、雪包和粉雪。后面坐上的缆车写着 Grand Hirafu。</span></figcaption>
+    <figcaption><span class="time">2:40</span> · <span lang="en">The Hirafu rating sits on this hill: wide, mellow, packed, running into the village. The steeper pitch is the Jan 22 night clip. Bumps and powder are still ahead of these frames. The gondola boarded afterward is lettered Grand Hirafu.</span><span lang="zh">比罗夫的评级就基于这条道：宽、缓、压过雪、一直滑进村子。更陡的坡在 1月22日夜里那段。雪包和粉雪还在这些画面之外。后面坐上的缆车写着 Grand Hirafu。</span></figcaption>
   </figure>
 </section>
 
@@ -416,7 +447,7 @@
 
 <section id="hanazono" data-for="hanazono">
   <h2><span lang="en">Silver Dream, Jan 20</span><span lang="zh">银梦，1月20日</span></h2>
-  <p class="sub"><span lang="en">Same level, on a longer run. About twenty minutes of skiing, flat light, snow falling. The clip starts at a hooded-chair unload and ends at Hanazono Edge, beside Hooded Lift #1. That chair serves Silver Dream, the long Hanazono cruise. No trail sign was readable. The length and the finish fit that run. Most of it is gentle. The steeper middle is not in these frames.</span><span lang="zh">同一水平，滑得更长。大约二十分钟，平光，下着雪。视频从罩椅山顶下车开始，停在花园 Edge，就在 1 号罩椅旁边。这条吊椅通银梦，花园最长的那条巡航道。画面里没有看清雪道名牌。长度和终点对得上。大部分很缓。更陡的中段不在这些画面里。</span></p>
+  <p class="sub"><span lang="en">Same level, on a longer run. About twenty minutes of skiing, flat light, snow falling. The clip starts at a hooded-chair unload and ends at Hanazono Edge, beside Hooded Lift #1. That chair serves Silver Dream, the long Hanazono cruise. No trail sign was readable. The length and the finish fit that run. Most of it is gentle. The steeper middle of this cruise waits for another day. The pitch already on film is the Jan 22 night clip.</span><span lang="zh">同一水平，滑得更长。大约二十分钟，平光，下着雪。视频从罩椅山顶下车开始，停在花园 Edge，就在 1 号罩椅旁边。这条吊椅通银梦，花园最长的那条巡航道。画面里没有看清雪道名牌。长度和终点对得上。大部分很缓。这条巡航道更陡的中段留到以后。已经拍到的陡坡是 1月22日夜里那段。</span></p>
   <div class="run">
     <div><b>0:00–1:30</b><span lang="en">Top of the chair, traffic, getting going</span><span lang="zh">吊椅山顶，人多，刚起步</span></div>
     <div class="hot"><b>1:40–4:20</b><span lang="en">Head down. The loops below are from here.</span><span lang="zh">头低下去。下面的循环来自这一段。</span></div>
@@ -514,7 +545,65 @@
       <li><span lang="en">Close the 2:20 frame before the turn ends. The check is 2:20 against 3:19: same closeness, both skis tipped.</span><span lang="zh">弯结束前先收上 2:20 的画面。对照是 2:20 和 3:19：一样近，而且两块板都立刃。</span></li>
       <li><span lang="en">In flat light, pick one tree and keep it. The 1:40–4:20 stretch is the one to replace. Hands stay where they can be seen without looking.</span><span lang="zh">平光里选定一棵树，盯住它。1:40 到 4:20 这段是要换掉的。手停在不用低头也能看见的地方。</span></li>
     </ol>
-    <p><span lang="en">When that is automatic, the steeper middle of this same run is the next test: same turn, finish across the hill. These frames do not show that pitch yet.</span><span lang="zh">这变成自动的以后，同一条道更陡的中段就是下一关：同一个弯，收到横向上。这些画面里还没有那段坡。</span></p>
+    <p><span lang="en">When that is automatic, the Jan 22 night pitch is the steeper test: the same turn, finished across the hill, with the phone in a pocket before the fog.</span><span lang="zh">这变成自动的以后，1月22日夜里那段陡坡就是下一关：同一个弯，收到横向上，进雾之前把手机放进口袋。</span></p>
+  </div>
+</section>
+
+<section id="st-run" data-for="steep">
+  <h2><span lang="en">The night pitch</span><span lang="zh">夜里这段坡</span></h2>
+  <p class="sub"><span lang="en">Same level, about a PSIA 5. This is the clip right after the village groomer. At 15:00 the hill is still the wide, flatter groomer, and the HEAD tops still face the camera. From about 16:00 the pitch steepens, the snow is tracked, trees sit on one side, and falling snow and fog take the far hill. No trail sign was readable. Later the clip ends on a chair.</span><span lang="zh">同一水平，大约 PSIA 5。这是进村压雪道之后的下一段。15:00 还是宽而缓的压雪道，HEAD 板面仍正对镜头。大约 16:00 起坡变陡，雪是轧过的，一侧是树，远处的山淡进落雪和雾里。画面里没有看清雪道名牌。视频后来停在吊椅上。</span></p>
+  <div class="run">
+    <div><b>15:00</b><span lang="en">Flatter groomer. Same tops, tips a little apart.</span><span lang="zh">较缓的压雪道。板面一样，板尖稍微分开。</span></div>
+    <div class="hot"><b>16:00–16:36</b><span lang="en">The pitch. Eyes on the skier ahead.</span><span lang="zh">这段坡。眼睛看前面的人。</span></div>
+    <div><b>16:44–19:24</b><span lang="en">Phone up through the fog. Poles return as it eases.</span><span lang="zh">雾里手机举着。坡缓下来，雪杖回到手里。</span></div>
+  </div>
+  <div class="grid two" style="margin-top:10px">
+    <figure>
+      <img src="media/frames/st-skis.jpg" alt="15:00, HEAD ski tops facing the camera on a wide groomer">
+      <figcaption><span class="time">15:00</span> · <span lang="en">The shape from the easier runs, still here. Both HEAD tops face the camera. The tips sit a little apart. Other skiers are on the same wide hill.</span><span lang="zh">缓道上的形状，这里还在。两块 HEAD 板面正对镜头。板尖稍微分开。旁边还有别人，在同一条宽道上。</span></figcaption>
+    </figure>
+    <figure>
+      <img src="media/frames/st-pitch.jpg" alt="16:28, a steep tracked pitch in falling snow, a skier in a light jacket ahead">
+      <figcaption><span class="time">16:28</span> · <span lang="en">The hill this section is about. Tracked snow, trees along one side, a light jacket ahead, a yellow pole strap in the corner. Fog is already taking the far slope.</span><span lang="zh">这一节说的就是这座山。轧过的雪，一侧是树，前面一件浅色外套，角落里一条黄色杖带。远处的坡已经进雾了。</span></figcaption>
+    </figure>
+  </div>
+</section>
+
+<section id="st-line" data-for="steep">
+  <h2><span lang="en">Keep the eyes on the jacket</span><span lang="zh">眼睛留在那件外套上</span></h2>
+  <p class="sub"><span class="time">16:16 – 16:24</span> · <span lang="en">A short loop of that window, about three seconds. The head is up, and the hill stays in the frame.</span><span lang="zh">这一小段收成大约三秒的循环。头是抬着的，山留在画面里。</span></p>
+  <figure class="keep">
+    <img src="media/clips/st-line.gif" alt="Short loop around 16:16 to 16:24, eyes on a skier ahead on a steep snowy pitch">
+    <figcaption><span class="tag keep"><span lang="en">Keep</span><span lang="zh">保持</span></span><strong><span lang="en">The light jacket, and the pitch under it.</span><span lang="zh">浅色外套，和它脚下的坡。</span></strong> <span lang="en">This is the window before the phone comes up. Falling snow is in the air. The skis themselves stay out of the picture, which is what eyes-down-the-hill looks like from this camera.</span><span lang="zh">这是手机举起来之前的那一小段。空中在落雪。雪板自己不在画面里，从头戴相机看，这就是眼睛看着山下。</span></figcaption>
+  </figure>
+  <figure class="keep">
+    <img src="media/frames/st-line.jpg" alt="16:20, eyes on a skier in a light jacket on a steep tracked pitch">
+    <figcaption><span class="tag keep"><span lang="en">Keep</span><span lang="zh">保持</span></span><span class="time">16:20</span><br><strong><span lang="en">One person, on a hill you can still read.</span><span lang="zh">一个人，山还看得清。</span></strong> <span lang="en">Trees on the left, tracked snow, the jacket in the middle. This is the picture to take into the fog: one skier, or one tree, for eight to ten turns.</span><span lang="zh">左边是树，雪是轧过的，外套在中间。把这个画面带进雾里：一个人，或一棵树，滑八到十个弯。</span></figcaption>
+  </figure>
+</section>
+
+<section id="st-phone" data-for="steep">
+  <h2><span lang="en">The phone takes the pole hand</span><span lang="zh">手机占了点杖的手</span></h2>
+  <p class="sub"><span lang="en">By 16:44 the phone is in the bare right hand. It stays up through the steep fog. At 19:24 both gloves are back on separate poles, and the slope has eased.</span><span lang="zh">16:44 手机已经在没戴手套的右手里。陡坡和雾的这一段它一直举着。19:24 两只手套各自握回雪杖，坡也缓了。</span></p>
+  <div class="grid two">
+    <figure class="fix">
+      <img src="media/frames/st-phone.jpg" alt="18:44, phone in the right hand and both poles in the other, on a steep foggy pitch">
+      <figcaption><span class="tag fix"><span lang="en">Phone</span><span lang="zh">手机</span></span><span class="time">18:44</span><br><strong><span lang="en">One hand on the phone. Both poles in the other.</span><span lang="zh">一只手拿着手机。两支雪杖在另一只手里。</span></strong> <span lang="en">The pitch is still steep. A chair tower sits in the fog. One skier is ahead. The pole touch from the groomer has nowhere to go while the phone is up.</span><span lang="zh">坡还是陡的。雾里有一座吊椅塔。前面有一个人。手机举着的时候，压雪道上的点杖没有地方去。</span></figcaption>
+    </figure>
+    <figure class="keep">
+      <img src="media/frames/st-back.jpg" alt="19:24, both gloved hands on separate poles as the slope eases">
+      <figcaption><span class="tag keep"><span lang="en">Poles back</span><span lang="zh">雪杖回来了</span></span><span class="time">19:24</span><br><strong><span lang="en">A pole in each hand, eyes on the hill.</span><span lang="zh">一手一支杖，眼睛看着山。</span></strong> <span lang="en">Gloves on, yellow straps, trees and a lift tower ahead. The slope has eased. This is the hands to have before 16:44, while the pitch is still steep.</span><span lang="zh">手套戴着，黄色杖带，前面是树和吊椅塔。坡已经缓了。16:44 之前、坡还陡的时候，手就该是这样。</span></figcaption>
+    </figure>
+  </div>
+  <div class="card">
+    <p class="k"><span lang="en">On this pitch</span><span lang="zh">在这段坡上</span></p>
+    <ol>
+      <li><span lang="en">Phone in a pocket before the fog. The window to copy is 16:16–16:36, while both hands are still free.</span><span lang="zh">进雾之前把手机放进口袋。要照着的是 16:16 到 16:36，那时候两只手还空着。</span></li>
+      <li><span lang="en">Eight to ten turns. Eyes on the light jacket, or on one tree when the jacket is gone.</span><span lang="zh">八到十个弯。眼睛看那件浅色外套；外套不在了，就看一棵树。</span></li>
+      <li><span lang="en">Finish each turn across the hill, so the bottom of the pitch is no faster than the top.</span><span lang="zh">每个弯都收到横向上，坡底不比坡顶快。</span></li>
+      <li><span lang="en">A pole stays in each hand the whole way down. The 19:24 picture belongs at 16:44.</span><span lang="zh">一路下滑，一手一支杖。19:24 的画面要出现在 16:44。</span></li>
+    </ol>
+    <p><span lang="en">The level stays about a PSIA 5. At 15:00 the tops still face the camera. On the pitch the head comes up, which is the keep. These frames leave the edge for the next session. The phone is the limit on this hill.</span><span lang="zh">水平还是大约 PSIA 5。15:00 板面仍正对镜头。上了陡坡头抬起来了，这是要保持的。立刃留到下一次。在这座山上，手机是限制。</span></p>
   </div>
 </section>
 
@@ -524,7 +613,7 @@
   <div class="plan">
     <div class="card step"><div class="n">1</div><div><b><span lang="en">Railroad tracks on a green.</span><span lang="zh">缓道上的火车轨道。</span></b><p><span lang="en">Ten tipped turns. Thin lines. A scrape means a twist. Do this before chasing speed.</span><span lang="zh">十个立刃的弯。细线。刮雪声就是拧了。先做这个，再去追速度。</span></p></div></div>
     <div class="card step"><div class="n">2</div><div><b><span lang="en">Garlands, then outside-ski turns.</span><span lang="zh">先花环，再外侧板转弯。</span></b><p><span lang="en">Roll both skis together. Lighten the inside tail for five turns. Tips stay matched.</span><span lang="zh">两块板一起翻。五个弯放轻内侧板尾。板尖保持对齐。</span></p></div></div>
-    <div class="card step"><div class="n">3</div><div><b><span lang="en">The same turn on a steeper blue.</span><span lang="zh">把同一个弯拿到更陡的蓝道。</span></b><p><span lang="en">Eight to ten turns of one size. Finish each across the hill so the bottom is no faster than the top. Hirafu has the pitch. Hanazono’s easier runs are for the drill.</span><span lang="zh">八到十个同样大小的弯。每个弯都收到横向上，山下不比山上快。比罗夫有坡度。花园的缓道用来做练习。</span></p></div></div>
+    <div class="card step"><div class="n">3</div><div><b><span lang="en">The same turn on a steeper blue.</span><span lang="zh">把同一个弯拿到更陡的蓝道。</span></b><p><span lang="en">Eight to ten turns of one size. Finish each across the hill so the bottom is no faster than the top. The Jan 22 night pitch is that test. Pocket the phone before it steepens, and keep one skier or one tree. Hanazono’s easier runs are for the first drills.</span><span lang="zh">八到十个同样大小的弯。每个弯都收到横向上，山下不比山上快。1月22日夜里那段坡就是这一关。坡变陡之前把手机放进口袋，眼睛留在一个人或一棵树上。花园的缓道用来做前面的练习。</span></p></div></div>
     <div class="card step"><div class="n">4</div><div><b><span lang="en">Add the pole touch.</span><span lang="zh">再加上点杖。</span></b><p><span lang="en">Tap as the skis flatten, then tip. Hands stay where they can be seen without looking.</span><span lang="zh">雪板放平时点一下，然后立刃。手停在不用低头也能看见的地方。</span></p></div></div>
     <div class="card step"><div class="n">5</div><div><b><span lang="en">One new terrain, after the groomer feels automatic.</span><span lang="zh">压雪道变成自动的以后，再加一种地形。</span></b><p><span lang="en">Easy bumps: look two moguls ahead, turn in the troughs, let the legs absorb. On a snowy morning, use the soft edge of a groomer and stay over the middle of the ski. One of these a day.</span><span lang="zh">简单雪包：眼睛看前面两个包，在槽里转弯，腿去吸收。下雪的早晨，用压雪道边上的软雪，人留在雪板中部上方。一天只加一种。</span></p></div></div>
   </div>
@@ -532,20 +621,25 @@
 
 </main>
 
-<footer><span lang="en">Hirafu times are from the Jan 22, 2026 clip. Hanazono times are from the Jan 20, 2026 clip. Loops play at the speed of that run. Both sections rate the groomer in the frame. A steeper pitch, bumps, or softer snow would move the level.</span><span lang="zh">比罗夫的时间从 2026年1月22日那段视频算起。花园的时间从 2026年1月20日那段视频算起。循环按当时的速度播放。两段评的都是画面里的压雪道。更陡的坡、雪包或软雪会改变评级。</span></footer>
+<footer><span lang="en">Hirafu times are from the Jan 22, 2026 village-groomer clip. Hanazono times are from the Jan 20, 2026 clip. The steep times are from the next clip that same night. Loops play at the speed of that run, except the night loop, which is a short repeat of 16:16–16:24. All three stay about a PSIA 5. The night pitch is steeper, with falling snow and fog, and the carve is still ahead. The phone is the limit there. Bumps and softer snow are still ahead of these frames.</span><span lang="zh">比罗夫的时间从 2026年1月22日进村压雪道那段算起。花园的时间从 2026年1月20日那段算起。陡坡的时间从同一天夜里的下一段算起。循环按当时的速度播放，夜里那段除外：它是 16:16–16:24 的一小段重复。三段都还是大约 PSIA 5。夜里那段更陡，下着雪，有雾，刻滑还在后面。手机是那里的限制。雪包和软雪还在这些画面之外。</span></footer>
 
 <script>
   const HANA = { hanazono:1, 'hz-keep':1, 'hz-open':1, 'hz-flat':1, 'hz-lower':1 };
   const HIRA = { hirafu:1, level:1, keep:1, turn:1, tip:1, aframe:1, look:1, hands:1 };
-  const ORDER = ['hirafu', 'hanazono'];
+  const STEEP = { steep:1, 'st-run':1, 'st-line':1, 'st-phone':1 };
+  const RUNS = { hirafu:1, hanazono:1, steep:1 };
+  const ORDER = ['hirafu', 'hanazono', 'steep'];
   const TITLES = {
-    en: { hirafu:'Ski teachings · Hirafu', hanazono:'Ski teachings · Hanazono' },
-    zh: { hirafu:'滑雪课 · 比罗夫', hanazono:'滑雪课 · 花园' }
+    en: { hirafu:'Ski teachings · Hirafu', hanazono:'Ski teachings · Hanazono', steep:'Ski teachings · Steep' },
+    zh: { hirafu:'滑雪课 · 比罗夫', hanazono:'滑雪课 · 花园', steep:'滑雪课 · 陡坡' }
   };
+  function normalize(run){
+    return RUNS[run] ? run : 'hirafu';
+  }
   function paint(){
     const h = document.documentElement;
     const lang = h.dataset.lang === 'zh' ? 'zh' : 'en';
-    const run = h.dataset.run === 'hanazono' ? 'hanazono' : 'hirafu';
+    const run = normalize(h.dataset.run);
     document.title = TITLES[lang][run];
     ORDER.forEach(function(name){
       const tab = document.getElementById('tab-' + name);
@@ -561,16 +655,22 @@
     localStorage.setItem('lang', l === 'zh' ? 'zh' : 'en');
     paint();
   }
+  function ownerOf(id){
+    if (HANA[id]) return 'hanazono';
+    if (STEEP[id]) return 'steep';
+    if (HIRA[id]) return 'hirafu';
+    return '';
+  }
   function runFromLocation(){
     const q = new URLSearchParams(location.search).get('run');
     const id = (location.hash || '').slice(1);
-    if (q === 'hirafu' || q === 'hanazono') return q;
-    if (HANA[id]) return 'hanazono';
-    if (HIRA[id]) return 'hirafu';
-    return localStorage.getItem('run') === 'hanazono' ? 'hanazono' : 'hirafu';
+    if (RUNS[q]) return q;
+    const fromHash = ownerOf(id);
+    if (fromHash) return fromHash;
+    return normalize(localStorage.getItem('run'));
   }
   function applyRun(run){
-    document.documentElement.dataset.run = run === 'hanazono' ? 'hanazono' : 'hirafu';
+    document.documentElement.dataset.run = normalize(run);
     paint();
   }
   function writeUrl(run, push){
@@ -578,14 +678,15 @@
     url.searchParams.set('run', run);
     if (push) {
       const id = (url.hash || '').slice(1);
-      if ((run === 'hirafu' && HANA[id]) || (run === 'hanazono' && HIRA[id])) url.hash = '';
+      const owner = ownerOf(id);
+      if (owner && owner !== run) url.hash = '';
       history.pushState({ run: run }, '', url);
     } else {
       history.replaceState({ run: run }, '', url);
     }
   }
   function setRun(run, scroll){
-    run = run === 'hanazono' ? 'hanazono' : 'hirafu';
+    run = normalize(run);
     applyRun(run);
     localStorage.setItem('run', run);
     writeUrl(run, true);
@@ -618,10 +719,8 @@
   window.addEventListener('hashchange', function(){
     const id = (location.hash || '').slice(1);
     const cur = document.documentElement.dataset.run;
-    let next = '';
-    if (HANA[id] && cur !== 'hanazono') next = 'hanazono';
-    else if (HIRA[id] && cur !== 'hirafu') next = 'hirafu';
-    if (!next) return;
+    const next = ownerOf(id);
+    if (!next || next === cur) return;
     applyRun(next);
     localStorage.setItem('run', next);
     writeUrl(next, false);
