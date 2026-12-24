@@ -102,6 +102,12 @@
   ul.check{list-style:none;padding:0;margin:0}
   ul.check li{padding:7px 0;border-bottom:1px solid var(--line)}
   ul.check li:last-child{border-bottom:0}
+  .progress-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;font-weight:600;font-variant-numeric:tabular-nums}
+  .progress-head b{font:600 24px/1.1 var(--serif);color:var(--ok)}
+  .progress{height:10px;margin-top:10px;border-radius:999px;background:var(--line);overflow:hidden}
+  .progress i{display:block;height:100%;width:0;border-radius:999px;background:var(--ok);transition:width .9s var(--ease) .25s}
+  html.js .reveal:not(.in) .progress i{width:0 !important}
+  @media (prefers-reduced-motion: reduce){ .progress i{transition:none} }
   footer{color:var(--muted);font-size:13px;text-align:center;padding:30px 20px}
   .mapbox{position:relative;overflow:auto;border:1px solid var(--line);border-radius:10px;background:#fff;max-height:78vh;cursor:zoom-in;-webkit-overflow-scrolling:touch;touch-action:pan-x pan-y pinch-zoom}
   .mapbox img{display:block;width:100%;height:auto;user-select:none;-webkit-user-drag:none}
@@ -1470,6 +1476,13 @@
 <!-- TODO -->
 <section id="todo">
   <h2><span lang="en">To-do</span><span lang="zh">待办事项</span></h2>
+  <div class="card" id="todo-progress" hidden>
+    <div class="progress-head">
+      <span id="todo-progress-label"><span lang="en"><span data-n="done"></span> of <span data-n="total"></span> done</span><span lang="zh">已完成 <span data-n="done"></span> / <span data-n="total"></span> 项</span></span>
+      <b data-n="pct"></b>
+    </div>
+    <div class="progress" role="progressbar" aria-labelledby="todo-progress-label" aria-valuemin="0"><i></i></div>
+  </div>
   <div class="card">
     <ul class="check">
       <li><span class="tag t-warn"><span lang="en">Open</span><span lang="zh">待办</span></span> <span lang="en">Book a hotel near Haneda for the night of Jan 11 (JL501 leaves 06:25 on Jan 12)</span><span lang="zh">预订1月11日晚羽田附近的酒店（JL501 于1月12日06:25起飞）</span></li>
@@ -1547,6 +1560,20 @@
 
   // ---- dinner booked labels ----
   document.querySelectorAll('.dinner').forEach(c=>{ c.dataset.bookedLabel = document.documentElement.dataset.lang==='zh' ? '已预订 ✓' : 'Booked ✓'; });
+
+  // ---- to-do progress, counted from the list (Optional / Plan rows don't count) ----
+  (function(){
+    const box=document.getElementById('todo-progress'); if(!box) return;
+    const labels=[...document.querySelectorAll('#todo ul.check > li > .tag [lang="en"]')].map(e=>e.textContent.trim());
+    const done=labels.filter(t=>t==='Done').length, total=done+labels.filter(t=>t==='Open').length;
+    if(!total) return;
+    const pct=Math.round(done/total*100), bar=box.querySelector('[role="progressbar"]');
+    const n={done:done,total:total,pct:pct+'%'};
+    box.querySelectorAll('[data-n]').forEach(e=>e.textContent=n[e.dataset.n]);
+    bar.setAttribute('aria-valuemax',total); bar.setAttribute('aria-valuenow',done);
+    bar.firstElementChild.style.width=pct+'%';
+    box.hidden=false;
+  })();
 
   // ---- scroll reveal ----
   (function(){
