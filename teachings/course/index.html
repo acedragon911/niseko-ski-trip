@@ -1,0 +1,439 @@
+<!doctype html>
+<html lang="en" data-lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ski refresher course · Niseko</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0F1E3A">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect fill='%230f1e3a' width='32' height='32' rx='7'/%3E%3Cpath fill='%23e9cf8f' d='M3 25 16 5 29 25H23L16 14 9 25Z'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+<script>
+  (function(){
+    var l = new URLSearchParams(location.search).get('lang');
+    try { l = l || localStorage.getItem('lang'); } catch (e) {}
+    l = l || ((navigator.language||'').toLowerCase().startsWith('zh') ? 'zh' : 'en');
+    l = l === 'zh' ? 'zh' : 'en';
+    document.documentElement.dataset.lang = l;
+    document.documentElement.lang = l === 'zh' ? 'zh-CN' : 'en';
+  })();
+</script>
+<style>
+  :root{
+    --bg:#F6F7FA; --card:#FFFFFF; --ink:#0F1E3A; --muted:#55627A; --line:#E2E7EF;
+    --accent:#1E3A8A; --accent-soft:#E9EEFA; --ok:#17663D; --ok-soft:#E4F4EA;
+    --fire:#B43C0C; --fire-soft:#FFF0E7;
+    --gold:#A16207; --gold-line:#C9A24A; --gold-soft:#FBF4E4;
+    --shadow:0 1px 2px rgba(15,30,58,.04),0 8px 24px -12px rgba(15,30,58,.12);
+    --radius:16px; --serif:"Playfair Display","Songti SC","Noto Serif SC","STSong",Georgia,serif;
+    --sans:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{ --bg:#0B1220; --card:#121B2E; --ink:#E8EDF6; --muted:#9DABC2; --line:#23314B;
+      --accent:#9DB8FF; --accent-soft:#18264A; --ok:#6FD49B; --ok-soft:#12301F;
+      --fire:#FF9A62; --fire-soft:#3A1D10;
+      --gold:#E3BC66; --gold-line:#C9A24A; --gold-soft:#2A2213;
+      --shadow:0 1px 2px rgba(0,0,0,.3),0 10px 30px -14px rgba(0,0,0,.6); }
+  }
+  html[data-lang="en"] [lang="zh"], html[data-lang="zh"] [lang="en"]{display:none !important}
+  *{box-sizing:border-box}
+  [hidden]{display:none !important}
+  html{scroll-behavior:smooth;scroll-padding-top:58px}
+  @media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} .progress i{transition:none !important} }
+  body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--sans);-webkit-font-smoothing:antialiased}
+  h1,h2,h3{font-family:var(--serif);letter-spacing:-.01em;font-weight:600}
+  h1{font-size:clamp(36px,6vw,60px);line-height:1.05;margin:8px 0}
+  h2{font-size:clamp(25px,3vw,34px);line-height:1.2;margin:0 0 6px}
+  h3{font-size:20px;margin:26px 0 10px}
+  a{color:var(--accent);text-underline-offset:3px}
+  :focus-visible{outline:3px solid var(--gold-line);outline-offset:2px}
+  .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+  header.top{background:#0F1E3A;color:#fff;padding:28px 20px 32px}
+  header.top .wrap{max-width:1040px;margin:0 auto;position:relative}
+  .back{display:inline-block;padding:10px 0;color:#E9CF8F;font-weight:650;font-size:15px;text-decoration:none}
+  .back:hover{color:#fff}
+  .eyebrow{margin:10px 0 0;font:600 12px/1.4 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:#E9CF8F}
+  .lede{margin:0;max-width:62ch;color:rgba(255,255,255,.92);font-size:17px}
+  .langtog{position:absolute;top:0;right:0;display:inline-flex;padding:3px;gap:2px;border-radius:999px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.3)}
+  .langtog button{border:0;background:transparent;color:#fff;font:600 14px/1 var(--sans);padding:8px 14px;border-radius:999px;cursor:pointer;min-height:40px}
+  html[data-lang="en"] .langtog [data-set="en"], html[data-lang="zh"] .langtog [data-set="zh"]{background:#fff;color:#0F1E3A}
+  nav{position:sticky;top:0;z-index:5;background:var(--card);border-bottom:1px solid var(--line)}
+  nav .links{display:flex;max-width:1040px;margin:0 auto;padding:0 12px;overflow-x:auto;scrollbar-width:none}
+  nav .links::-webkit-scrollbar{display:none}
+  nav a{white-space:nowrap;padding:13px 10px;color:var(--muted);text-decoration:none;font-size:14px;font-weight:600}
+  nav a:focus-visible{outline-offset:-3px}
+  nav a b{color:var(--gold)}
+  nav a.ticked, nav a.ticked b{color:var(--ok)}
+  nav a:hover{color:var(--accent)}
+  main{max-width:1040px;margin:0 auto;padding:8px 20px 32px}
+  section{padding-top:24px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:16px}
+  .sub{color:var(--muted);margin:14px 0;max-width:72ch}
+  .small{color:var(--muted);font-size:14px;max-width:80ch}
+  .k{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--gold);font-weight:700;margin:0 0 3px}
+  .progress-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;font-weight:600;font-variant-numeric:tabular-nums}
+  .progress-head b{font:600 24px/1.1 var(--serif);color:var(--ok)}
+  .progress{height:10px;margin-top:10px;border-radius:999px;background:var(--line);overflow:hidden}
+  .progress i{display:block;height:100%;width:0;border-radius:999px;background:var(--ok);transition:width .5s ease}
+  .saved{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:8px;color:var(--muted);font-size:14px}
+  .saved button{font:600 14px var(--sans);color:var(--accent);background:transparent;border:1px solid var(--line);border-radius:10px;min-height:44px;padding:0 16px;cursor:pointer}
+  .saved button:disabled{opacity:.5;cursor:default}
+  .map{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:12px;align-items:start}
+  .grp{background:var(--card);border:1px solid var(--line);border-top:4px solid var(--line);border-radius:12px;padding:14px 14px 8px}
+  .grp h3{font:700 16px/1.3 var(--sans);margin:0}
+  .grp p{margin:2px 0 6px;color:var(--muted);font-size:14px}
+  .grp.ref{border-top-color:var(--accent)} .grp.here{border-top-color:var(--fire)} .grp.next{border-top-color:var(--gold-line)}
+  .grp ol{list-style:none;margin:0;padding:0}
+  .grp li+li{border-top:1px solid var(--line)}
+  .grp a{display:flex;justify-content:space-between;align-items:center;gap:8px;min-height:46px;padding:6px 0;text-decoration:none;color:var(--ink);font-weight:550;font-size:15px;line-height:1.3}
+  .grp a:hover{color:var(--accent)}
+  .grp a b{display:inline-block;min-width:22px;color:var(--muted);font-variant-numeric:tabular-nums}
+  .grp a[href="#parallel"]{font-weight:700}
+  .grp a[href="#parallel"] b{color:var(--fire)}
+  .mark{color:var(--ok);font-size:13px;font-weight:700;white-space:nowrap}
+  .key ul{list-style:none;margin:8px 0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:8px 20px}
+  .key li{display:flex;align-items:center;gap:12px;font-size:15px}
+  .key p:last-child{margin:0;color:var(--muted);font-size:15px}
+  .key i{flex:none;width:34px;height:22px;display:block}
+  .key .dot{width:22px;margin:0 6px;border-radius:50%;background:rgba(226,87,15,.55);border:1.5px solid #E2570F}
+  .key .edge{height:9px;border-radius:5px;background:#1B2B4B;border-bottom:4px solid #E2570F}
+  .key .thin{height:3px;background:#7F95B5}
+  .key .wide{height:16px;background:#A9BAD3}
+  .tag{display:inline-block;font:700 12px/1.3 var(--sans);padding:3px 9px;border-radius:99px;background:var(--accent-soft);color:var(--accent)}
+  .tag.here{background:var(--fire);color:#fff}
+  .tag.with{background:var(--fire-soft);color:var(--fire)}
+  .tag.next{background:var(--gold-soft);color:var(--gold)}
+  .plan{list-style:none;margin:0 0 12px;padding:0;display:grid;gap:8px}
+  .plan li{display:grid;grid-template-columns:76px 1fr;gap:14px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px}
+  .plan h3{font:700 17px/1.35 var(--sans);margin:0}
+  .plan p{margin:3px 0 0}
+  .plan .where{color:var(--muted);font-size:15px}
+  .plan .mins{color:var(--muted);font-size:14px}
+  .plan .mins b{display:block;font:600 30px/1.1 var(--serif);color:var(--ink)}
+  .plan .ll a{display:inline-block;padding:9px 14px 9px 0;font-size:15px;font-weight:600}
+  .stoprule{border-color:var(--fire);background:var(--fire-soft)}
+  .stoprule h3{margin:0;font:700 17px/1.35 var(--sans);color:var(--fire)}
+  .stoprule p{margin:4px 0 0}
+  .lesson-card{margin-top:34px;padding-top:26px;border-top:1px solid var(--line)}
+  .current{border:2px solid var(--fire);border-radius:20px;padding:22px 20px;margin-left:-20px;margin-right:-20px}
+  .lh{display:flex;gap:14px;align-items:center}
+  .lh h2{margin:4px 0 0}
+  .num{flex:none;width:50px;height:50px;border-radius:50%;display:grid;place-items:center;background:var(--accent-soft);color:var(--accent);font:600 24px/1 var(--serif)}
+  .current .num{background:var(--fire);color:#fff}
+  .idea{font-size:19px;line-height:1.45;margin:12px 0 14px;max-width:60ch}
+  .body{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:20px;align-items:start}
+  .notes{display:grid;gap:14px}
+  .notes p,.notes ul{margin:0}
+  .notes ul{padding-left:18px}
+  .notes li+li{margin-top:5px}
+  .notes .clips ul{list-style:none;padding:0}
+  .clips a{display:inline-block;padding:9px 0;font-weight:600;font-size:15px}
+  .note{padding-left:12px;border-left:3px solid var(--gold-line);font-size:15px}
+  .ready{background:var(--ok-soft);border-radius:12px;padding:12px 14px 4px}
+  .ready .k{color:var(--ok)}
+  .done{display:flex;align-items:center;gap:12px;min-height:52px;font-weight:700;color:var(--ok);cursor:pointer}
+  .done input{width:26px;height:26px;margin:0;accent-color:var(--ok);flex:none}
+  .notes.wide{margin-top:20px}
+  .beats,.ladder{margin:0;padding-left:24px}
+  .beats li,.ladder li{margin:0 0 12px;padding-left:4px}
+  .beats li::marker,.ladder li::marker{font-weight:700;color:var(--fire)}
+  .ladder b,.beats b{display:block}
+  .fixes{display:grid;grid-template-columns:1fr 1fr;gap:4px 24px;margin:0}
+  .fixes>div{border-top:1px solid var(--line);padding:10px 0}
+  .fixes dt{font-weight:700}
+  .fixes dd{margin:2px 0 0;color:var(--muted)}
+  figure{margin:0;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow)}
+  .anim canvas{display:block;width:100%;height:410px;background:#0F1E3A}
+  .anim.short canvas{height:300px}
+  .modes{display:flex;gap:6px;padding:8px}
+  .modes button{flex:1 1 0;min-height:46px;padding:4px 8px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font:650 14px/1.2 var(--sans);cursor:pointer}
+  .modes .yes::before{content:"✓ "} .modes .no::before{content:"✕ "}
+  .modes .yes[aria-pressed=true]{background:#17663D;border-color:#17663D;color:#fff}
+  .modes .no[aria-pressed=true]{background:#B43C0C;border-color:#B43C0C;color:#fff}
+  .phases{list-style:none;display:flex;gap:3px;margin:0;padding:0;background:#0F1E3A}
+  .phases li{flex:1 1 0;display:grid;place-items:center;text-align:center;min-height:40px;padding:4px 3px;color:#B9C6DD;font:600 12.5px/1.2 var(--sans);border-bottom:4px solid transparent}
+  .phases li.on{color:#fff;background:#24407A;border-bottom-color:#E9CF8F}
+  .cue{margin:0;padding:10px 14px 0;min-height:4.3em;font-size:16px;line-height:1.4;font-weight:550}
+  .playbar{display:flex;align-items:center;gap:10px;padding:4px 10px 8px}
+  .playbar button{min-height:46px;min-width:76px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font:650 14px var(--sans);cursor:pointer;padding:0 10px}
+  .playbar .toggle{background:#0F1E3A;color:#fff;border-color:#0F1E3A;min-width:88px}
+  .anim:not(.playing) .pause-text,.anim.playing .play-text{display:none}
+  .playbar .slow[aria-pressed=true]{background:var(--gold-soft);border-color:var(--gold-line);color:var(--gold)}
+  .playbar input{flex:1;min-width:0;width:100%;height:46px;margin:0;accent-color:var(--fire);cursor:pointer;touch-action:pan-y}
+  figcaption{padding:10px 14px 14px;font-size:14px;color:var(--muted);border-top:1px solid var(--line)}
+  figcaption strong{color:var(--ink)}
+  #help{margin-top:34px;padding:16px}
+  #help p{margin:0}
+  #help p+p{margin-top:8px}
+  footer{color:var(--muted);font-size:13px;padding:8px 20px 40px;max-width:1040px;margin:0 auto;overflow-wrap:anywhere}
+  @media (max-width:860px){
+    .body{grid-template-columns:minmax(0,1fr);gap:16px}
+    .map{grid-template-columns:minmax(0,1fr)}
+    .flip .beats{order:0}
+  }
+  @media (max-width:560px){
+    header.top{padding:18px 16px 24px}
+    main{padding-left:12px;padding-right:12px}
+    .current{margin-left:-8px;margin-right:-8px;padding:18px 7px}
+    .key ul,.fixes{grid-template-columns:minmax(0,1fr)}
+    .plan li{grid-template-columns:54px 1fr;gap:10px;padding:12px}
+    .anim canvas{height:340px}
+    .anim.short canvas{height:260px}
+    .modes button{font-size:13.5px;padding:4px}
+    .phases li{font-size:11.5px}
+    .num{width:44px;height:44px}
+    .idea{font-size:18px}
+  }
+
+@media (prefers-color-scheme:dark){.playbar .toggle{box-shadow:inset 0 0 0 1px rgba(255,255,255,.35)}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <div class="langtog" role="group" aria-label="Language / 语言">
+      <button type="button" data-set="en">EN</button>
+      <button type="button" data-set="zh">中文</button>
+    </div>
+    <a class="back" href="../"><span lang="en">← Ski teachings</span><span lang="zh">← 返回滑雪课</span></a>
+    <p class="eyebrow"><span lang="en">12 lessons · from the basics to now</span><span lang="zh">12 课 · 从基础到现在</span></p>
+    <h1><span lang="en">Ski refresher course</span><span lang="zh">滑雪复习课</span></h1>
+    <p class="lede"><span lang="en">Start at the top, tick off what still feels easy, and slow down at lesson 7. Every drawing moves: play it, slow it down or drag it.</span><span lang="zh">从头开始，仍然轻松的就打勾，到第 7 课放慢脚步。每张图都会动：可以播放、慢放，也可以拖动。</span></p>
+  </div>
+</header>
+
+<nav aria-label="Lessons / 课程"><div class="links">
+  <a href="#map"><span lang="en">Course</span><span lang="zh">课程</span></a>
+  <a href="#plan"><span lang="en">First morning</span><span lang="zh">第一个上午</span></a>
+  <a href="#stance"><b>1</b> <span lang="en">Stance</span><span lang="zh">站姿</span></a><a href="#edges"><b>2</b> <span lang="en">Edges</span><span lang="zh">板刃</span></a><a href="#wedge"><b>3</b> <span lang="en">Wedge</span><span lang="zh">犁式</span></a><a href="#wedge-turns"><b>4</b> <span lang="en">Wedge turns</span><span lang="zh">犁式转弯</span></a><a href="#speed"><b>5</b> <span lang="en">Speed</span><span lang="zh">控速</span></a><a href="#match"><b>6</b> <span lang="en">Matching</span><span lang="zh">并板</span></a><a href="#parallel"><b>7</b> <span lang="en">Parallel entry</span><span lang="zh">平行入弯</span></a><a href="#outside"><b>8</b> <span lang="en">Outside ski</span><span lang="zh">外侧板</span></a><a href="#hands"><b>9</b> <span lang="en">Hands, eyes</span><span lang="zh">手和视线</span></a><a href="#stop"><b>10</b> <span lang="en">Stopping</span><span lang="zh">急停</span></a><a href="#steep"><b>11</b> <span lang="en">Steeper</span><span lang="zh">更陡</span></a><a href="#carve"><b>12</b> <span lang="en">Carving</span><span lang="zh">刻滑</span></a>
+</div></nav>
+
+<main>
+<section id="map">
+  <div class="card">
+    <div class="progress-head"><span id="progress-label"><span lang="en"><span data-n="done">0</span> of <span data-n="total">12</span> lessons done</span><span lang="zh">已完成 <span data-n="done">0</span> / <span data-n="total">12</span> 课</span></span><b data-n="pct">0%</b></div>
+    <div class="progress" role="progressbar" aria-labelledby="progress-label" aria-valuemin="0" aria-valuemax="12" aria-valuenow="0"><i></i></div>
+    <div class="saved"><span><span lang="en">Ticks are saved on this device.</span><span lang="zh">勾选记录保存在这台设备上。</span></span><button type="button" id="reset" disabled><span lang="en">Reset</span><span lang="zh">重置</span></button></div>
+  </div>
+  <div class="map"><div class="grp ref"><h3><span lang="en">Refresher</span><span lang="zh">复习</span></h3><p><span lang="en">From the first slide to matching skis</span><span lang="zh">从第一次滑行到并板</span></p><ol start="1"><li><a href="#stance"><span class="t"><b>1</b> <span lang="en">Stance and balance</span><span lang="zh">站姿与平衡</span></span><span class="mark"></span></a></li><li><a href="#edges"><span class="t"><b>2</b> <span lang="en">Edges: hold, slip, traverse</span><span lang="zh">板刃：站住、侧滑、斜滑降</span></span><span class="mark"></span></a></li><li><a href="#wedge"><span class="t"><b>3</b> <span lang="en">Wedge glide and wedge stop</span><span lang="zh">犁式滑行与停止</span></span><span class="mark"></span></a></li><li><a href="#wedge-turns"><span class="t"><b>4</b> <span lang="en">Wedge turns on the outside ski</span><span lang="zh">犁式转弯：踩外侧板</span></span><span class="mark"></span></a></li><li><a href="#speed"><span class="t"><b>5</b> <span lang="en">Speed control by turn shape</span><span lang="zh">用弯形控速</span></span><span class="mark"></span></a></li><li><a href="#match"><span class="t"><b>6</b> <span lang="en">From wedge to parallel</span><span lang="zh">从犁式到平行</span></span><span class="mark"></span></a></li></ol></div><div class="grp here"><h3><span lang="en">You are here</span><span lang="zh">你在这里</span></h3><p><span lang="en">The current lesson, plus two habits to work on with it</span><span lang="zh">当前课程，外加两个配合练习的习惯</span></p><ol start="7"><li><a href="#parallel"><span class="t"><b>7</b> <span lang="en">Parallel turn entry</span><span lang="zh">平行入弯</span></span><span class="mark"></span></a></li><li><a href="#outside"><span class="t"><b>8</b> <span lang="en">Outside ski, no A-frame</span><span lang="zh">外侧板，告别 A 字腿</span></span><span class="mark"></span></a></li><li><a href="#hands"><span class="t"><b>9</b> <span lang="en">Hands, eyes and pole touch</span><span lang="zh">手、视线与点杖</span></span><span class="mark"></span></a></li></ol></div><div class="grp next"><h3><span lang="en">Comes next</span><span lang="zh">接下来</span></h3><p><span lang="en">When ten parallel turns on an easy blue feel calm</span><span lang="zh">等你能在简单蓝道上从容连滑十个平行弯</span></p><ol start="10"><li><a href="#stop"><span class="t"><b>10</b> <span lang="en">Hockey stop and safe stopping</span><span lang="zh">双板急停与安全停止</span></span><span class="mark"></span></a></li><li><a href="#steep"><span class="t"><b>11</b> <span lang="en">Steeper snow, falling snow, flat light</span><span lang="zh">更陡、下雪、平光</span></span><span class="mark"></span></a></li><li><a href="#carve"><span class="t"><b>12</b> <span lang="en">First carved turns</span><span lang="zh">第一次刻滑</span></span><span class="mark"></span></a></li></ol></div></div>
+  <p class="sub"><span lang="en">“You are here” follows the level on the <a href="../?run=hirafu#level">teachings page</a>, about 4–5 of 9. Friends: start at the first lesson whose check you can’t pass yet.</span><span lang="zh">“你在这里”依据<a href="../?run=hirafu#level">滑雪课页面</a>的评级，九级制约 4–5 级。朋友们：从第一个还达不到标准的课开始。</span></p>
+  <div class="card key">
+    <p class="k"><span lang="en">How to read the drawings</span><span lang="zh">怎么看这些图</span></p>
+    <ul>
+      <li><i class="dot"></i><span lang="en">Weight on that foot. Bigger means more.</span><span lang="zh">这只脚的受力，越大越重。</span></li>
+      <li><i class="edge"></i><span lang="en">The edge that is biting the snow.</span><span lang="zh">正在咬雪的板刃。</span></li>
+      <li><i class="thin"></i><span lang="en">Thin line in the snow: the ski is running along its edge.</span><span lang="zh">雪上的细线：雪板沿着板刃走。</span></li>
+      <li><i class="wide"></i><span lang="en">Wide band: the ski is skidding.</span><span lang="zh">雪上的宽带：雪板在搓雪。</span></li>
+    </ul>
+    <p><span lang="en">In a left turn the right ski is the outside ski; in a right turn it is the left. Turns are drawn tighter than real ones so the skis stay easy to see.</span><span lang="zh">左转时右板是外侧板，右转时左板是外侧板。为了看清雪板，图里的弯比真实的更紧凑。</span></p>
+  </div>
+</section>
+
+<section id="plan">
+  <h2><span lang="en">First morning back</span><span lang="zh">回到雪上的第一个上午</span></h2>
+  <p class="sub"><span lang="en">About 85 minutes, easiest first. Short on time? Do the first three steps, about 45 minutes, plus one lap of parallel entries on the same green.</span><span lang="zh">大约 85 分钟，从最简单的开始。时间不够？做前三步，约 45 分钟，再在同一条绿道上加一趟平行入弯。</span></p>
+  <ol class="plan"><li><span class="mins"><b>10</b> <span lang="en">min</span><span lang="zh">分钟</span></span><div><h3><span lang="en">Flat ground by the base</span><span lang="zh">山脚平地</span></h3><p class="where"><span lang="en">Beginner ski area at the Hanazono base</span><span lang="zh">花园山脚的初学者区域</span></p><p><span lang="en">Buckle up, walk, glide on one ski, then 10 ankle bends.</span><span lang="zh">扣好雪鞋，走一走，只穿一块板滑几步，再屈脚踝 10 次。</span></p><p class="ll"><a href="#stance"><span lang="en">Lesson 1</span><span lang="zh">第 1 课</span></a></p></div></li><li><span class="mins"><b>10</b> <span lang="en">min</span><span lang="zh">分钟</span></span><div><h3><span lang="en">Very gentle slope</span><span lang="zh">很缓的坡</span></h3><p class="where"><span lang="en">Same area</span><span lang="zh">同一区域</span></p><p><span lang="en">5 wedge glides, 5 wedge stops, 5 sideslips each way.</span><span lang="zh">犁式滑行 5 次，犁式停止 5 次，侧滑左右各 5 次。</span></p><p class="ll"><a href="#edges"><span lang="en">Lesson 2</span><span lang="zh">第 2 课</span></a> <a href="#wedge"><span lang="en">Lesson 3</span><span lang="zh">第 3 课</span></a></p></div></li><li><span class="mins"><b>25</b> <span lang="en">min</span><span lang="zh">分钟</span></span><div><h3><span lang="en">Easy green, 2–3 laps</span><span lang="zh">简单绿道，滑 2–3 趟</span></h3><p class="where"><span lang="en">Juicy Fruit from the gondola’s middle station: beginner, 800 m, 7° average, 12° at the steepest</span><span lang="zh">Juicy Fruit，从缆车中间站下：初级，800 米，平均 7°，最陡 12°</span></p><p><span lang="en">Lap 1: wedge turns on the outside ski. Lap 2: finish every turn across the hill. Lap 3: match earlier. Get off at the middle station: the run from the top is intermediate and reaches 22°.</span><span lang="zh">第 1 趟：犁式转弯，踩外侧板。第 2 趟：每个弯都横过坡面。第 3 趟：早一点并板。记得在中间站下：从山顶站下来的是中级道，最陡 22°。</span></p><p class="ll"><a href="#wedge-turns"><span lang="en">Lesson 4</span><span lang="zh">第 4 课</span></a> <a href="#speed"><span lang="en">Lesson 5</span><span lang="zh">第 5 课</span></a> <a href="#match"><span lang="en">Lesson 6</span><span lang="zh">第 6 课</span></a></p></div></li><li><span class="mins"><b>20</b> <span lang="en">min</span><span lang="zh">分钟</span></span><div><h3><span lang="en">Wide green, 2 laps</span><span lang="zh">宽阔绿道，滑 2 趟</span></h3><p class="where"><span lang="en">Mango Salad on Quad Lift #2: beginner, 800 m, 7° average, 8° at the steepest</span><span lang="zh">Mango Salad，坐 2 号四人吊椅：初级，800 米，平均 7°，最陡 8°</span></p><p><span lang="en">Garlands both ways, then single parallel entries, then link ten. Only intermediate runs lead from here back to the Hanazono base, so go up only if Silver Dream sounds fine today.</span><span lang="zh">左右花环，再做单个平行入弯，最后连滑十个。从这里回花园山脚只有中级道，觉得今天能滑银梦再上来。</span></p><p class="ll"><a href="#parallel"><span lang="en">Lesson 7</span><span lang="zh">第 7 课</span></a></p></div></li><li><span class="mins"><b>20</b> <span lang="en">min</span><span lang="zh">分钟</span></span><div><h3><span lang="en">First easy intermediate run</span><span lang="zh">第一条简单的中级道</span></h3><p class="where"><span lang="en">Silver Dream back to the base: intermediate, 2,700 m, 8° average, with a 20° section midway</span><span lang="zh">银梦（Silver Dream）滑回山脚：中级，2,700 米，平均 8°，中段有 20° 的坡</span></p><p><span lang="en">Ten round turns, rest, repeat. Sideslip the 20° part if you want to.</span><span lang="zh">十个圆弯，休息，再来。20° 那段可以侧滑下去。</span></p><p class="ll"><a href="#speed"><span lang="en">Lesson 5</span><span lang="zh">第 5 课</span></a> <a href="#parallel"><span lang="en">Lesson 7</span><span lang="zh">第 7 课</span></a> <a href="#steep"><span lang="en">Lesson 11</span><span lang="zh">第 11 课</span></a></p></div></li></ol>
+  <div class="card stoprule"><h3><span lang="en">Stop rule</span><span lang="zh">停下来的规则</span></h3>
+    <p><span lang="en">Stop for a rest if your legs shake, your turns get rushed or the wedge comes back twice in a row. If it is no better after the break, go back one step or finish for the morning.</span><span lang="zh">双腿发抖、弯越做越急，或者连续两次又出现犁式，就停下来休息。休息后没有好转，就退回上一步，或者今天上午到此为止。</span></p></div>
+  <p class="small"><span lang="en">Hanazono’s official map has no blue runs: green is beginner, red is intermediate, black is advanced. Where this page says “easy blue”, look for the gentler red runs. Slopes and lifts can change, so check the board that morning.</span><span lang="zh">花园官方雪道图没有蓝道：绿色是初级，红色是中级，黑色是高级。本页说的“简单蓝道”，对应的是较缓的红道。雪道和缆车可能变动，当天早上请看公告牌。</span></p>
+</section>
+
+<section id="stance" class="lesson-card" aria-labelledby="stance-h">
+    <header class="lh"><span class="num" aria-hidden="true">1</span><div><span class="tag ref"><span lang="en">Refresher</span><span lang="zh">复习</span></span><h2 id="stance-h"><span class="sr"><span lang="en">Lesson 1: </span><span lang="zh">第 1 课：</span></span><span lang="en">Stance and balance</span><span lang="zh">站姿与平衡</span></h2></div></header>
+    <p class="idea"><span lang="en">Stand over the middle of your feet so both ends of the ski can work.</span><span lang="zh">重心站在脚掌中部，雪板的前后两端才都能用上。</span></p>
+    <div class="body">
+    <figure class="anim" data-scene="stance" data-en="Balance seen from the side" data-zh="侧面看平衡">
+      <figcaption id="cap-stance"><strong><span lang="en">Balance seen from the side</span><span lang="zh">侧面看平衡</span></strong> <span lang="en">The bars under the ski show where the weight lands. The dashed line drops from your centre of mass.</span><span lang="zh">雪板下的竖条是受力位置，虚线从身体重心落到雪面。</span></figcaption>
+      <script type="application/json">[[["Ankles, knees and hips all bent a little. Weight in the middle of the foot.","脚踝、膝盖、髋都微屈，重心在脚掌中部。"],["Sink by bending the ankles first. The weight stays in the middle.","下沉时先屈脚踝，重心仍在中部。"],["Shins rest on the tongues. Hands stay ahead of the hips.","小腿轻贴鞋舌，双手保持在髋的前方。"],["Legs fold and unfold over the roll. The head barely moves.","双腿一屈一伸吸收起伏，头几乎不动。"]],[["It starts well.","起步还不错。"],["The hips drop behind the heels and the shins leave the tongues.","臀部落到脚跟后面，小腿离开鞋舌。"],["Weight sits on the tails, so the tips are hard to steer.","重心压在板尾，板尖很难带动方向。"],["The thighs are doing all the work now.","现在全靠大腿硬撑。"]],[["It starts well.","起步还不错。"],["Folding forward from the waist drives the shins into the boots.","从腰部往前折，小腿死死压进鞋舌。"],["The weight has moved past mid-foot. The tails go light and wash out.","重心越过脚掌中部，板尾变轻，容易甩开。"],["Nothing is left to absorb the roll.","没有余地再吸收起伏。"]]]</script>
+      <noscript><p class="cue"><span lang="en">Turn on JavaScript to see the animation.</span><span lang="zh">请开启 JavaScript 查看动画。</span></p></noscript>
+    </figure>
+    <div class="notes"><div><p class="k"><span lang="en">What it feels like</span><span lang="zh">应有的感觉</span></p><p><span lang="en">Whole foot on the boot sole. Shins rest on the tongues like leaning on a handrail, never jammed.</span><span lang="zh">整个脚掌踩实。小腿轻靠鞋舌，像扶着栏杆，而不是死压上去。</span></p></div><div><p class="k"><span lang="en">Drill</span><span lang="zh">练习</span></p><p><span lang="en">Flat ground, then a very gentle green. 10 slow ankle bends standing still. Then 3 short straight glides: rock to the toes, rock to the heels, settle in the middle.</span><span lang="zh">先在平地，再到很缓的绿道。原地慢慢屈脚踝 10 次。然后 3 段短直滑：重心移到脚尖，移到脚跟，再回到中间。</span></p></div><p class="note"><span lang="en">The head camera can’t show fore-aft balance. A friend filming from the side can.</span><span lang="zh">头戴相机拍不出前后平衡，请朋友从侧面拍一段。</span></p><div class="ready"><p class="k"><span lang="en">Ready to move on when</span><span lang="zh">可以进入下一课的标准</span></p><p><span lang="en">You can lift either heel or either toe for a second while gliding, without lurching.</span><span lang="zh">滑行中能短暂抬起任意一侧的脚跟或脚尖，身体不晃。</span></p>
+        <label class="done"><input type="checkbox" value="stance"><span><span lang="en">I can do this</span><span lang="zh">我能做到</span></span></label></div></div>
+    </div>
+  </section>
+<section id="edges" class="lesson-card" aria-labelledby="edges-h">
+    <header class="lh"><span class="num" aria-hidden="true">2</span><div><span class="tag ref"><span lang="en">Refresher</span><span lang="zh">复习</span></span><h2 id="edges-h"><span class="sr"><span lang="en">Lesson 2: </span><span lang="zh">第 2 课：</span></span><span lang="en">Edges: hold, slip, traverse</span><span lang="zh">板刃：站住、侧滑、斜滑降</span></h2></div></header>
+    <p class="idea"><span lang="en">Tipping both skis into the hill makes them grip; flattening both makes them slip.</span><span lang="zh">双板一起向山上立刃就抓雪，一起放平就侧滑。</span></p>
+    <div class="body">
+    <figure class="anim" data-scene="edges" data-en="Edge, slip, stop, traverse" data-zh="立刃、侧滑、停住、斜滑降">
+      <figcaption id="cap-edges"><strong><span lang="en">Edge, slip, stop, traverse</span><span lang="zh">立刃、侧滑、停住、斜滑降</span></strong> <span lang="en">The orange line on each ski is the edge that is biting. Downhill is to the skier’s right here.</span><span lang="zh">雪板上的橙线是正在咬雪的板刃。这里山下在滑雪者右侧。</span></figcaption>
+      <script type="application/json">[[["Both skis tipped into the hill. They hold.","两块板都向山上侧立刃，站得住。"],["Roll both ankles gently downhill. Both skis go flatter and slip together.","双脚踝轻轻向山下放，两块板一起变平、一起侧滑。"],["Tip both back into the hill at the same moment. You stop.","同一时刻把两块板立回山上侧，就停住了。"],["Point the tips slightly down and ride the uphill edges across.","板尖稍稍朝下，用靠山的板刃横穿坡面。"]],[["The body leans towards the hill, so the weight goes to the uphill ski.","身体往山上靠，重心跑到了山上板。"],["The skis slip at different speeds and drift apart.","两块板滑得不一样快，越分越开。"],["The downhill ski has no weight on it, so it keeps sliding.","山下板没有受力，停不住。"],["The tracks smear downhill instead of running across.","雪痕往下抹开，没有横着走。"]]]</script>
+      <noscript><p class="cue"><span lang="en">Turn on JavaScript to see the animation.</span><span lang="zh">请开启 JavaScript 查看动画。</span></p></noscript>
+    </figure>
+    <div class="notes"><div><p class="k"><span lang="en">What it feels like</span><span lang="zh">应有的感觉</span></p><p><span lang="en">Tiny ankle movements, not big knee moves. The downhill foot carries more.</span><span lang="zh">脚踝的小动作，不是膝盖的大动作。山下脚受力更多。</span></p></div><div><p class="k"><span lang="en">Drill</span><span lang="zh">练习</span></p><p><span lang="en">Gentle green, at the side of the run. Slip one ski length, stop, repeat: 10 times facing each way. Then 2 traverses each way, leaving two clean lines.</span><span lang="zh">缓的绿道，靠边练。侧滑一个板长，停住，重复，左右各 10 次。再左右各做 2 次斜滑降，留下两条干净的线。</span></p></div><div class="clips"><p class="k"><span lang="en">On the teachings page</span><span lang="zh">在滑雪课页面对照</span></p><ul><li><a href="../?run=face#face-drills"><span lang="en">Sideslip drill</span><span lang="zh">横板侧滑练习</span></a></li></ul></div><div class="ready"><p class="k"><span lang="en">Ready to move on when</span><span lang="zh">可以进入下一课的标准</span></p><p><span lang="en">You can slip and stop on command both ways, with the skis staying the same distance apart.</span><span lang="zh">两个方向都能说滑就滑、说停就停，两板间距不变。</span></p>
+        <label class="done"><input type="checkbox" value="edges"><span><span lang="en">I can do this</span><span lang="zh">我能做到</span></span></label></div></div>
+    </div>
+  </section>
+<section id="wedge" class="lesson-card" aria-labelledby="wedge-h">
+    <header class="lh"><span class="num" aria-hidden="true">3</span><div><span class="tag ref"><span lang="en">Refresher</span><span lang="zh">复习</span></span><h2 id="wedge-h"><span class="sr"><span lang="en">Lesson 3: </span><span lang="zh">第 3 课：</span></span><span lang="en">Wedge glide and wedge stop</span><span lang="zh">犁式滑行与停止</span></h2></div></header>
+    <p class="idea"><span lang="en">Tips close, tails apart: a small wedge glides, a bigger wedge on its edges stops you.</span><span lang="zh">板尖靠近，板尾分开：小犁式滑行，大犁式加立刃停住。</span></p>
+    <div class="body">
+    <figure class="anim" data-scene="wedge" data-en="Wedge glide and wedge stop" data-zh="犁式滑行与犁式停止">
+      <figcaption id="cap-wedge"><strong><span lang="en">Wedge glide and wedge stop</span><span lang="zh">犁式滑行与犁式停止</span></strong> <span lang="en">Tips together, tails apart. A bigger wedge on firmer edges slows you more.</span><span lang="zh">板尖靠近，板尾分开。犁式越大、立刃越多，减速越快。</span></figcaption>
+      <script type="application/json">[[["Small wedge, skis nearly flat. You still glide.","小犁式，雪板接近放平，仍在滑行。"],["Keep the tips where they are and push both tails out evenly.","板尖不动，两边板尾均匀推开。"],["Both inside edges hold. You stop facing downhill.","两块板的内刃一起咬住，面朝山下停稳。"]],[["The feet are too close, so the tips have no room.","两脚太近，板尖没有空间。"],["Pushing the tails out from here slides one tip over the other.","这时推板尾，一个板尖就会压到另一个上面。"],["The skis stay flat, the weight goes back and you keep moving.","雪板立不起来，重心后坐，停不下来。"]]]</script>
+      <noscript><p class="cue"><span lang="en">Turn on JavaScript to see the animation.</span><span lang="zh">请开启 JavaScript 查看动画。</span></p></noscript>
+    </figure>
+    <div class="notes"><div><p class="k"><span lang="en">What it feels like</span><span lang="zh">应有的感觉</span></p><p><span lang="en">Even pressure along the inside of both feet. Legs turning in, not knees squeezing.</span><span lang="zh">两脚内侧受力均匀。是双腿往里转，不是膝盖往里夹。</span></p></div><div><p class="k"><span lang="en">Drill</span><span lang="zh">练习</span></p><p><span lang="en">Very gentle green with a flat run-out. 5 glides in a small wedge. Then 5 stops at a spot you choose first.</span><span lang="zh">很缓、末端平坦的绿道。小犁式滑行 5 次，再做 5 次定点停，先选好停在哪里。</span></p></div><div class="ready"><p class="k"><span lang="en">Ready to move on when</span><span lang="zh">可以进入下一课的标准</span></p><p><span lang="en">You stop within a ski length of the spot, five times out of five.</span><span lang="zh">5 次都能停在目标点一个板长以内。</span></p>
+        <label class="done"><input type="checkbox" value="wedge"><span><span lang="en">I can do this</span><span lang="zh">我能做到</span></span></label></div></div>
+    </div>
+  </section>
+<section id="wedge-turns" class="lesson-card" aria-labelledby="wedge-turns-h">
+    <header class="lh"><span class="num" aria-hidden="true">4</span><div><span class="tag ref"><span lang="en">Refresher</span><span lang="zh">复习</span></span><h2 id="wedge-turns-h"><span class="sr"><span lang="en">Lesson 4: </span><span lang="zh">第 4 课：</span></span><span lang="en">Wedge turns on the outside ski</span><span lang="zh">犁式转弯：踩外侧板</span></h2></div></header>
+    <p class="idea"><span lang="en">To turn right, press the left foot; to turn left, press the right foot.</span><span lang="zh">右转踩左脚，左转踩右脚。</span></p>
+    <div class="body">
+    <figure class="anim" data-scene="wedgeTurn" data-en="Linked wedge turns" data-zh="连续犁式转弯">
+      <figcaption id="cap-wedgeTurn"><strong><span lang="en">Linked wedge turns</span><span lang="zh">连续犁式转弯</span></strong> <span lang="en">The bigger the orange circle, the more weight on that foot.</span><span lang="zh">橙色圆越大，那只脚受力越多。</span></figcaption>
+      <script type="application/json">[[["Rise a little and even out both feet.","身体稍微升高，两脚受力变均匀。"],["Turning right, press left. Turning left, press right. The outside ski steers.","右转踩左脚，左转踩右脚，由外侧板带方向。"],["Stay over the outside foot as the skis point down.","雪板朝山下时，重心留在外侧脚上。"],["Keep turning until you slow down, then change feet.","继续转到速度降下来，再换脚。"]],[["The head and shoulders tip into the turn first.","头和肩膀先倒向弯内。"],["Weight lands on the inside foot.","重心落到内侧脚上。"],["The outside ski is light, so it skids and hardly turns.","外侧板太轻，只会打滑，几乎不转。"],["The turn never finishes and speed builds.","弯收不完，速度越来越快。"]]]</script>
+      <noscript><p class="cue"><span lang="en">Turn on JavaScript to see the animation.</span><span lang="zh">请开启 JavaScript 查看动画。</span></p></noscript>
+    </figure>
+    <div class="notes"><div><p class="k"><span lang="en">What it feels like</span><span lang="zh">应有的感觉</span></p><p><span lang="en">The outside foot feels heavy and the inside foot feels light enough to tap.</span><span lang="zh">外侧脚沉，内侧脚轻得可以点一点雪。</span></p></div><div><p class="k"><span lang="en">Drill</span><span lang="zh">练习</span></p><p><span lang="en">Gentle green. 3 sets of 6 linked turns. In the last set, tap the inside tail once in each turn.</span><span lang="zh">缓的绿道。6 个连续弯为一组，做 3 组。最后一组每个弯轻点一次内侧板尾。</span></p></div><div class="clips"><p class="k"><span lang="en">On the teachings page</span><span lang="zh">在滑雪课页面对照</span></p><ul><li><a href="../?run=hanazono#hz-open"><span lang="en">Tips opening at 2:20: the outside ski gets no clean edge</span><span lang="zh">2:20 板尖张开：外侧板没有得到干净的刃</span></a></li></ul></div><div class="ready"><p class="k"><span lang="en">Ready to move on when</span><span lang="zh">可以进入下一课的标准</span></p><p><span lang="en">You can tap the inside tail in every turn without the turn stopping.</span><span lang="zh">每个弯都能点一下内侧板尾，转弯不中断。</span></p>
+        <label class="done"><input type="checkbox" value="wedge-turns"><span><span lang="en">I can do this</span><span lang="zh">我能做到</span></span></label></div></div>
+    </div>
+  </section>
+<section id="speed" class="lesson-card" aria-labelledby="speed-h">
+    <header class="lh"><span class="num" aria-hidden="true">5</span><div><span class="tag ref"><span lang="en">Refresher</span><span lang="zh">复习</span></span><h2 id="speed-h"><span class="sr"><span lang="en">Lesson 5: </span><span lang="zh">第 5 课：</span></span><span lang="en">Speed control by turn shape</span><span lang="zh">用弯形控速</span></h2></div></header>
+    <p class="idea"><span lang="en">Finish each turn across the hill and the hill slows you down.</span><span lang="zh">每个弯都转到横过坡面，坡自己就会帮你减速。</span></p>
+    <div class="body">
+    <figure class="anim" data-scene="shape" data-en="Three turns and your speed" data-zh="三个弯和速度变化">
+      <figcaption id="cap-shape"><strong><span lang="en">Three turns and your speed</span><span lang="zh">三个弯和速度变化</span></strong> <span lang="en">Solid line: this skier. Dashed line: the other version on the same slope.</span><span lang="zh">实线是当前画面的速度，虚线是同一坡面上另一种滑法的速度。</span></figcaption>
+      <script type="application/json">[[["Start the new turn while you are still moving across the hill.","趁还在横向滑行时进入新弯。"],["Let the skis come round to the fall line. No rush.","让雪板慢慢转向滚落线，不着急。"],["This is the fastest point. Keep steering.","这里最快，继续转。"],["Skis almost straight across the hill. Watch the speed drop.","雪板几乎横过坡面，看速度降下来。"]],[["The next turn starts while the skis still point down.","雪板还朝着山下，就急着换下一个弯。"],["There is little left to turn.","几乎没有转弯的余地。"],["Fastest point, and it comes sooner every turn.","最快的位置，而且一个弯比一个弯更快。"],["The skis never get across the hill, so nothing slows you.","雪板始终没横过来，自然慢不下来。"]]]</script>
+      <noscript><p class="cue"><span lang="en">Turn on JavaScript to see the animation.</span><span lang="zh">请开启 JavaScript 查看动画。</span></p></noscript>
+    </figure>
+    <div class="notes"><div><p class="k"><span lang="en">What it feels like</span><span lang="zh">应有的感觉</span></p><p><span lang="en">Patient. The end of the turn feels long and calm, with no hard brake.</span><span lang="zh">有耐心。弯的后半段又长又稳，不需要急刹。</span></p></div><div><p class="k"><span lang="en">Drill</span><span lang="zh">练习</span></p><p><span lang="en">Green run. 2 sets of 8 turns. Count “one, two, three” from the fall line to the finish. Try to end the run no faster than you began.</span><span lang="zh">绿道。8 个弯为一组，做 2 组。从滚落线到收弯数“一、二、三”。争取到底时不比起步快。</span></p></div><div class="clips"><p class="k"><span lang="en">On the teachings page</span><span lang="zh">在滑雪课页面对照</span></p><ul><li><a href="../?run=face#face-move"><span lang="en">Finish across the hill</span><span lang="zh">收到横向上</span></a></li></ul></div><div class="ready"><p class="k"><span lang="en">Ready to move on when</span><span lang="zh">可以进入下一课的标准</span></p><p><span lang="en">The last turn is the same speed as the first, without a braking push.</span><span lang="zh">最后一个弯和第一个弯速度一样，中间没有用力刹车。</span></p>
+        <label class="done"><input type="checkbox" value="speed"><span><span lang="en">I can do this</span><span lang="zh">我能做到</span></span></label></div></div>
+    </div>
+  </section>
+<section id="match" class="lesson-card" aria-labelledby="match-h">
+    <header class="lh"><span class="num" aria-hidden="true">6</span><div><span class="tag ref"><span lang="en">Refresher</span><span lang="zh">复习</span></span><h2 id="match-h"><span class="sr"><span lang="en">Lesson 6: </span><span lang="zh">第 6 课：</span></span><span lang="en">From wedge to parallel</span><span lang="zh">从犁式到平行</span></h2></div></header>
+    <p class="idea"><span lang="en">Start with a small wedge, then match the skis a little earlier in every turn.</span><span lang="zh">用小犁式起步，每个弯都早一点并板。</span></p>
+    <div class="body">
+    <figure class="anim" data-scene="match" data-en="Matching earlier, turn by turn" data-zh="并板一个弯比一个弯早">
+      <figcaption id="cap-match"><strong><span lang="en">Matching earlier, turn by turn</span><span lang="zh">并板一个弯比一个弯早</span></strong> <span lang="en">The green dots mark where the wedge turns into parallel skis.</span><span lang="zh">绿点是犁式变成平行的位置。</span></figcaption>
+      <script type="application/json">[[["Open a small wedge to start.","用一个小犁式起步。"],["Weight on the outside foot. The inside foot gets light.","重心到外侧脚，内侧脚变轻。"],["Roll the light inside foot to its other edge. The skis come parallel.","把变轻的内侧脚翻到另一侧板刃，双板并成平行。"],["Finish the turn with both skis steering together.","双板一起转向，把弯收完。"]],[["A wedge to start is fine.","用犁式起步没问题。"],["Weight stays between both feet, so the inside ski never gets light enough to match.","重心一直在两脚之间，内侧板始终没有变轻，也就并不过来。"]]]</script>
+      <noscript><p class="cue"><span lang="en">Turn on JavaScript to see the animation.</span><span lang="zh">请开启 JavaScript 查看动画。</span></p></noscript>
+    </figure>
+    <div class="notes"><div><p class="k"><span lang="en">What it feels like</span><span lang="zh">应有的感觉</span></p><p><span lang="en">The inside foot goes light, then rolls towards its little toe. It is not dragged in.</span><span lang="zh">内侧脚先变轻，再朝小脚趾方向翻过去，不是硬拖过来。</span></p></div><div><p class="k"><span lang="en">Drill</span><span lang="zh">练习</span></p><p><span lang="en">Wide green with a little more glide. 3 runs of 8 turns: match at the finish, then at the fall line, then before it.</span><span lang="zh">宽阔、稍有速度的绿道。滑 3 趟，每趟 8 个弯：先在收弯时并板，再到滚落线，最后在滚落线之前。</span></p></div><div class="clips"><p class="k"><span lang="en">On the teachings page</span><span lang="zh">在滑雪课页面对照</span></p><ul><li><a href="../?run=hirafu#turn"><span lang="en">The 2:00 loop: back to parallel near 6 s</span><span lang="zh">2:00 循环：约 6 秒时回到平行</span></a></li></ul></div><div class="ready"><p class="k"><span lang="en">Ready to move on when</span><span lang="zh">可以进入下一课的标准</span></p><p><span lang="en">You match before the fall line in most turns, both left and right.</span><span lang="zh">左右两边，大多数弯都能在滚落线之前并板。</span></p>
+        <label class="done"><input type="checkbox" value="match"><span><span lang="en">I can do this</span><span lang="zh">我能做到</span></span></label></div></div>
+    </div>
+  </section>
+<section id="parallel" class="lesson-card current" aria-labelledby="parallel-h">
+    <header class="lh"><span class="num" aria-hidden="true">7</span><div><span class="tag here"><span lang="en">You are here</span><span lang="zh">你在这里</span></span><h2 id="parallel-h"><span class="sr"><span lang="en">Lesson 7: </span><span lang="zh">第 7 课：</span></span><span lang="en">Parallel turn entry</span><span lang="zh">平行入弯</span></h2></div></header>
+    <p class="idea"><span lang="en">Release the old edges first, then let both skis tip and turn together.</span><span lang="zh">先松开旧刃，再让两块板一起翻刃、一起转。</span></p>
+    <div class="body">
+    <figure class="anim" data-scene="parallel" data-en="Two linked parallel turns" data-zh="两个连续的平行弯">
+      <figcaption id="cap-parallel"><strong><span lang="en">Two linked parallel turns</span><span lang="zh">两个连续的平行弯</span></strong> <span lang="en">Watch the tips. On the right way the gap never changes.</span><span lang="zh">盯住板尖：正确做法里，间距始终不变。</span></figcaption>
+      <script type="application/json">[[["Soften the downhill leg. Both skis go flat together, with a light pole touch.","放松山下腿，双板一起放平，同时轻点杖。"],["Both skis tip into the new turn. Weight moves to the new outside foot.","双板一起倒向新弯，重心移到新的外侧脚。"],["Skis parallel, outside leg long, inside leg soft.","双板平行，外侧腿伸长，内侧腿放松。"],["Finish across the hill. That gives you time for the next release.","转到横过坡面，给下一次松刃留出时间。"]],[["The downhill ski is still on its old edge.","山下板还卡在旧刃上。"],["Only the new outside ski turns, so the tips draw together.","只有新的外侧板在转，板尖就靠拢了。"],["You cross the fall line in a wedge.","以犁式越过滚落线。"],["The inside ski catches up late. The turn ends parallel but started as a wedge.","内侧板最后才跟上。收弯是平行的，入弯却是犁式。"]]]</script>
+      <noscript><p class="cue"><span lang="en">Turn on JavaScript to see the animation.</span><span lang="zh">请开启 JavaScript 查看动画。</span></p></noscript>
+    </figure>
+    <div class="notes"><div><p class="k"><span lang="en">What it feels like</span><span lang="zh">应有的感觉</span></p><p><span lang="en">A short, quiet float between turns when both skis are flat. The new inside foot starts the turn.</span><span lang="zh">两弯之间有一瞬间很轻、很安静，双板都是平的。由新的内侧脚带头入弯。</span></p></div>
+      <div><p class="k"><span lang="en">Why the tips draw together</span><span lang="zh">板尖为什么会靠拢</span></p><ul><li><span lang="en">The downhill ski is still gripping. It has to let go before it can turn.</span><span lang="zh">山下板还在咬雪。它得先松开，才能转。</span></li><li><span lang="en">The uphill foot starts alone. Two feet, one movement.</span><span lang="zh">山上脚自己先走了。应该是两只脚，一个动作。</span></li><li><span lang="en">You are almost stopped. Turning both skis at once needs a little glide.</span><span lang="zh">速度几乎停了。双板同时转，需要一点滑行速度。</span></li></ul></div><div class="clips"><p class="k"><span lang="en">On the teachings page</span><span lang="zh">在滑雪课页面对照</span></p><ul><li><a href="../?run=face#face-turns"><span lang="en">Compare 13:28 (wedge) with 13:44 (steadier)</span><span lang="zh">对比 13:28（犁式）和 13:44（更稳）</span></a></li></ul></div>
+    </div></div>
+    <h3><span lang="en">Slow it down: one edge change</span><span lang="zh">放慢看：一次换刃</span></h3>
+    <div class="body flip">
+    <figure class="anim" data-scene="entry" data-en="The entry, close up" data-zh="入弯特写">
+      <figcaption id="cap-entry"><strong><span lang="en">The entry, close up</span><span lang="zh">入弯特写</span></strong> <span lang="en">Compare the gap at the tips with the gap at the tails.</span><span lang="zh">对比板尖间距和板尾间距。</span></figcaption>
+      <script type="application/json">[[["End of the old turn: weight on the downhill ski, uphill edges holding.","旧弯末尾：重心在山下板，靠山的板刃咬着雪。"],["Let the downhill knee soften. Both skis lie flat for a moment.","山下腿的膝盖放松，双板有一瞬间都是平的。"],["Lead with the new inside foot: roll it towards its little toe. The other ski follows at the same time.","由新的内侧脚带头，朝小脚趾方向翻。另一块板同时跟上。"],["Both feet turn at the same rate. Weight grows on the outside foot.","双脚以同样的速度转，外侧脚受力逐渐增加。"]],[["It looks the same up to here.","到这里看起来一样。"],["The uphill ski tips first. The downhill ski is still holding.","山上板先翻刃，山下板还没松。"],["One ski turns, the other does not. The tips close in.","一块板在转，另一块没转，板尖就靠拢了。"],["The inside ski has to catch up after the fall line.","内侧板只能过了滚落线再追上来。"]]]</script>
+      <noscript><p class="cue"><span lang="en">Turn on JavaScript to see the animation.</span><span lang="zh">请开启 JavaScript 查看动画。</span></p></noscript>
+    </figure>
+    <ol class="beats"><li><b><span lang="en">Hold</span><span lang="zh">咬住</span></b> <span lang="en">Finish the old turn across the hill, standing on the downhill ski.</span><span lang="zh">旧弯转到横过坡面，站在山下板上。</span></li>
+      <li><b><span lang="en">Let go</span><span lang="zh">松开</span></b> <span lang="en">Soften that same leg. Both skis go flat.</span><span lang="zh">放松同一条腿，双板放平。</span></li>
+      <li><b><span lang="en">Tip</span><span lang="zh">翻刃</span></b> <span lang="en">Roll both feet the same way. The new inside foot leads.</span><span lang="zh">双脚朝同一侧翻，由新的内侧脚带头。</span></li>
+      <li><b><span lang="en">Turn</span><span lang="zh">转向</span></b> <span lang="en">Guide both feet together while weight builds on the outside foot.</span><span lang="zh">双脚一起转，外侧脚受力逐渐增加。</span></li></ol>
+    </div>
+    <h3><span lang="en">Drill ladder</span><span lang="zh">练习阶梯</span></h3>
+    <div class="body">
+    <figure class="anim short" data-scene="garland" data-en="Drill: garlands" data-zh="练习：花环">
+      <figcaption id="cap-garland"><strong><span lang="en">Drill: garlands</span><span lang="zh">练习：花环</span></strong> <span lang="en">You never cross the fall line, so speed stays low.</span><span lang="zh">全程不越过滚落线，速度一直很低。</span></figcaption>
+      <script type="application/json">[[["Traverse with both skis on their uphill edges.","斜滑降，双板都用靠山的板刃。"],["Soften both ankles. Feel both skis let go together.","双脚踝放松，感觉两块板同时松开。"],["Be patient. The tips drift downhill side by side.","耐心等，两个板尖会并排往山下落。"],["Steer both feet back across the hill, then repeat.","双脚一起转回横向，再来一次。"]],[["Same start.","起点一样。"],["Only the uphill ski is released.","只松开了山上那块板。"],["Its tail gets pushed out: the wedge is back.","板尾被蹬出去，犁式又出现了。"],["Go back to the sideslip and release both feet again.","回到侧滑，重新练双脚一起松刃。"]]]</script>
+      <noscript><p class="cue"><span lang="en">Turn on JavaScript to see the animation.</span><span lang="zh">请开启 JavaScript 查看动画。</span></p></noscript>
+    </figure>
+    <ol class="ladder"><li><b><span lang="en">Sideslip and release</span><span lang="zh">侧滑与松刃</span></b> <span lang="en">Gentle green. Slip, stop, slip: 10 each way. Feel both skis let go at the same instant.</span><span lang="zh">缓的绿道。滑、停、滑，左右各 10 次，感觉双板同一瞬间松开。</span></li><li><b><span lang="en">Garlands</span><span lang="zh">花环</span></b> <span lang="en">Wide green. 5 releases in a row across the hill, then the other way. 2 sets.</span><span lang="zh">宽的绿道。横穿坡面时连续松刃 5 次，再换方向。做 2 组。</span></li><li><b><span lang="en">One turn at a time</span><span lang="zh">一次一个弯</span></b> <span lang="en">Green. Traverse with some glide, soften the downhill leg, turn, stop. 6 each way.</span><span lang="zh">绿道。带点速度斜滑降，放松山下腿，转弯，停。左右各 6 次。</span></li><li><b><span lang="en">Link them</span><span lang="zh">连起来</span></b> <span lang="en">Green first, then an easy blue. 3 sets of 10 round turns. Go back a step if the wedge returns.</span><span lang="zh">先绿道，再到简单蓝道。10 个圆弯为一组，做 3 组。犁式又出现就退回上一步。</span></li></ol>
+    </div>
+    <h3><span lang="en">If it goes wrong</span><span lang="zh">遇到问题时</span></h3>
+    <dl class="fixes"><div><dt><span lang="en">Tips draw together</span><span lang="zh">板尖靠拢</span></dt><dd><span lang="en">Soften the downhill knee earlier. Think “old foot first”.</span><span lang="zh">山下膝盖早一点放松，心里想“旧的那只脚先走”。</span></dd></div><div><dt><span lang="en">Stuck between turns</span><span lang="zh">两弯之间卡住</span></dt><dd><span lang="en">Carry a little more glide, on an easier slope.</span><span lang="zh">换到更缓的坡，多带一点滑行速度。</span></dd></div><div><dt><span lang="en">Both skis flat, nothing happens</span><span lang="zh">双板放平了却没动静</span></dt><dd><span lang="en">Wait one beat. The tips will drop, then steer.</span><span lang="zh">等一拍，板尖会自己往下落，再转。</span></dd></div><div><dt><span lang="en">Only happens on steeper snow</span><span lang="zh">只在陡坡上出现</span></dt><dd><span lang="en">Go back to an easy run, do ten good ones, then try three on the steeper part.</span><span lang="zh">回到缓坡做好十个，再去陡一点的地方试三个。</span></dd></div></dl>
+    <div class="notes wide"><div class="ready"><p class="k"><span lang="en">Ready to move on when</span><span lang="zh">可以进入下一课的标准</span></p><p><span lang="en">On an easy blue, the tips stay as far apart as the boots through ten linked turns, both ways.</span><span lang="zh">在简单蓝道上连滑十个弯，左右换向时板尖间距都和雪鞋间距一样。</span></p>
+        <label class="done"><input type="checkbox" value="parallel"><span><span lang="en">I can do this</span><span lang="zh">我能做到</span></span></label></div></div>
+  </section>
+<section id="outside" class="lesson-card" aria-labelledby="outside-h">
+    <header class="lh"><span class="num" aria-hidden="true">8</span><div><span class="tag with"><span lang="en">Work on with 7</span><span lang="zh">配合第 7 课</span></span><h2 id="outside-h"><span class="sr"><span lang="en">Lesson 8: </span><span lang="zh">第 8 课：</span></span><span lang="en">Outside ski, no A-frame</span><span lang="zh">外侧板，告别 A 字腿</span></h2></div></header>
+    <p class="idea"><span lang="en">Balance on the outside ski and tip the inside shin to match it.</span><span lang="zh">重心站在外侧板上，内侧小腿跟着一起倒。</span></p>
+    <div class="body">
+    <figure class="anim" data-scene="outside" data-en="Shins side by side" data-zh="两条小腿保持平行">
+      <figcaption id="cap-outside"><strong><span lang="en">Shins side by side</span><span lang="zh">两条小腿保持平行</span></strong> <span lang="en">Dashed lines follow the shins. Green: matched. Orange-red: not matched.</span><span lang="zh">虚线沿着小腿方向。绿色表示平行，橙红色表示不平行。</span></figcaption>
+      <script type="application/json">[[["Both shins pass through upright together.","两条小腿一起经过直立。"],["Both shins tip the same amount. Weight builds on the outside foot.","两条小腿倾斜一样多，外侧脚受力增加。"],["Tall outside leg, short inside leg, shoulders level with the hill.","外侧腿长，内侧腿短，肩线与坡面平行。"],["The inside foot is light enough to lift its tail.","内侧脚轻到可以抬起板尾。"]],[["Still matched.","还是平行的。"],["The outside shin tips, the inside shin stays behind.","外侧小腿倒下去，内侧小腿没跟上。"],["Knees pulled together: the legs make an A. The skis are on different edge angles and one runs ahead.","膝盖夹在一起，双腿成了 A 字。两块板立刃角度不同，一块冲到前面。"],["Weight is split between both feet, so the outside ski grips less.","重心分在两脚上，外侧板抓雪变弱。"]],[["Still balanced.","还在平衡中。"],["The shoulder drops into the turn.","肩膀先倒进弯内。"],["Shins match, but the weight is on the inside foot.","小腿虽然平行，重心却在内侧脚。"],["The outside ski slides away and there is no quick way back.","外侧板滑走，来不及补救。"]]]</script>
+      <noscript><p class="cue"><span lang="en">Turn on JavaScript to see the animation.</span><span lang="zh">请开启 JavaScript 查看动画。</span></p></noscript>
+    </figure>
+    <div class="notes"><div><p class="k"><span lang="en">What it feels like</span><span lang="zh">应有的感觉</span></p><p><span lang="en">Outside leg long and strong, inside leg short and soft. Space between the knees.</span><span lang="zh">外侧腿长而有力，内侧腿短而放松，两膝之间留有空间。</span></p></div><div><p class="k"><span lang="en">Drill</span><span lang="zh">练习</span></p><p><span lang="en">Green run. 2 sets of 6 turns with the inside tail just off the snow and its tip still touching. Then 6 turns pressing the inside knee gently away from the other knee.</span><span lang="zh">绿道。每组 6 个弯，内侧板尾微微离雪、板尖仍贴雪，做 2 组。再滑 6 个弯，内侧膝轻轻向外，远离另一侧膝盖。</span></p></div><div class="clips"><p class="k"><span lang="en">On the teachings page</span><span lang="zh">在滑雪课页面对照</span></p><ul><li><a href="../?run=hirafu#aframe"><span lang="en">Coordinate both skis: one ski shoots ahead at 2:04</span><span lang="zh">让双板同步：2:04 一块板冲到前面</span></a></li></ul></div><div class="ready"><p class="k"><span lang="en">Ready to move on when</span><span lang="zh">可以进入下一课的标准</span></p><p><span lang="en">You can hold the inside tail up from the fall line to the finish, both ways.</span><span lang="zh">从滚落线到收弯，左右两边都能让内侧板尾离雪。</span></p>
+        <label class="done"><input type="checkbox" value="outside"><span><span lang="en">I can do this</span><span lang="zh">我能做到</span></span></label></div></div>
+    </div>
+  </section>
+<section id="hands" class="lesson-card" aria-labelledby="hands-h">
+    <header class="lh"><span class="num" aria-hidden="true">9</span><div><span class="tag with"><span lang="en">Work on with 7</span><span lang="zh">配合第 7 课</span></span><h2 id="hands-h"><span class="sr"><span lang="en">Lesson 9: </span><span lang="zh">第 9 课：</span></span><span lang="en">Hands, eyes and pole touch</span><span lang="zh">手、视线与点杖</span></h2></div></header>
+    <p class="idea"><span lang="en">Look to the next turn and touch the pole as the edges change.</span><span lang="zh">看向下一个弯，换刃的同时点杖。</span></p>
+    <div class="body">
+    <figure class="anim" data-scene="pole" data-en="Touch, look, turn" data-zh="点杖、看、转">
+      <figcaption id="cap-pole"><strong><span lang="en">Touch, look, turn</span><span lang="zh">点杖、看、转</span></strong> <span lang="en">Yellow fan: where the eyes are looking. Gold rings: pole touches.</span><span lang="zh">黄色扇形是视线方向，金色圆环是点杖位置。</span></figcaption>
+      <script type="application/json">[[["Touch the downhill pole as the edges change.","换刃的那一刻，山下侧的杖尖点雪。"],["The hand carries on forward past the touch.","点完杖，手继续向前走。"],["Eyes are already on the space for the next turn.","眼睛已经在看下一个弯的空间。"],["Swing the tip from the wrist. The arm stays quiet.","用手腕把杖尖摆出去，手臂保持安静。"]],[["The edges have changed, but no touch yet.","刃已经换了，杖还没点。"],["The touch comes after the turn has begun, so it cannot help the timing.","弯都开始了才点杖，帮不上节奏。"],["The hand falls behind the hip and pulls the shoulder round.","手落到髋后面，把肩膀也带偏了。"],["Eyes on the boots: the next turn is a surprise.","眼睛盯着雪鞋，下一个弯总是来得突然。"]]]</script>
+      <noscript><p class="cue"><span lang="en">Turn on JavaScript to see the animation.</span><span lang="zh">请开启 JavaScript 查看动画。</span></p></noscript>
+    </figure>
+    <div class="notes"><div><p class="k"><span lang="en">What it feels like</span><span lang="zh">应有的感觉</span></p><p><span lang="en">Hands always in the corner of your eye. The touch is a tap, like ringing a small bell.</span><span lang="zh">余光里始终看得到双手。点杖只是轻轻一碰，像按一下小铃。</span></p></div><div><p class="k"><span lang="en">Drill</span><span lang="zh">练习</span></p><p><span lang="en">Standing still: 10 wrist swings each side. Then a green run you know well: 2 sets of 10 turns saying “touch” as the skis go flat.</span><span lang="zh">原地用手腕摆杖，左右各 10 次。再到熟悉的绿道，10 个弯为一组，做 2 组，雪板放平时说“点”。</span></p></div><div class="clips"><p class="k"><span lang="en">On the teachings page</span><span lang="zh">在滑雪课页面对照</span></p><ul><li><a href="../?run=hirafu#hands"><span lang="en">Late hand at 2:00 and 2:34</span><span lang="zh">2:00 和 2:34 的手晚了</span></a></li><li><a href="../?run=hirafu#look"><span lang="en">Eyes drop at 2:29</span><span lang="zh">2:29 视线掉下来</span></a></li></ul></div><div class="ready"><p class="k"><span lang="en">Ready to move on when</span><span lang="zh">可以进入下一课的标准</span></p><p><span lang="en">Ten touches in a row land with the edge change, and you never look at your boots.</span><span lang="zh">连续十次点杖都落在换刃的瞬间，全程不看雪鞋。</span></p>
+        <label class="done"><input type="checkbox" value="hands"><span><span lang="en">I can do this</span><span lang="zh">我能做到</span></span></label></div></div>
+    </div>
+  </section>
+<section id="stop" class="lesson-card" aria-labelledby="stop-h">
+    <header class="lh"><span class="num" aria-hidden="true">10</span><div><span class="tag next"><span lang="en">Comes next</span><span lang="zh">接下来</span></span><h2 id="stop-h"><span class="sr"><span lang="en">Lesson 10: </span><span lang="zh">第 10 课：</span></span><span lang="en">Hockey stop and safe stopping</span><span lang="zh">双板急停与安全停止</span></h2></div></header>
+    <p class="idea"><span lang="en">Turn both legs across the hill, then set both edges, while your chest keeps facing downhill.</span><span lang="zh">双腿一起横过来，再一起立刃，胸口始终朝山下。</span></p>
+    <div class="body">
+    <figure class="anim" data-scene="hockey" data-en="Hockey stop" data-zh="双板急停">
+      <figcaption id="cap-hockey"><strong><span lang="en">Hockey stop</span><span lang="zh">双板急停</span></strong> <span lang="en">The view from behind stays facing downhill, so you can compare the skis with the chest.</span><span lang="zh">“从身后看”的镜头始终朝山下，方便对比雪板和胸口的方向。</span></figcaption>
+      <script type="application/json">[[["Glide straight at walking pace, standing tall.","以走路的速度直滑，站高。"],["Turn both legs under a quiet upper body. The chest keeps facing downhill.","上身安静，双腿在下面一起转，胸口仍朝山下。"],["Sink and tip both skis into the hill. Weight on the downhill ski.","下沉，双板向山上侧立刃，重心在山下板。"],["Balanced, looking downhill, ready to go again.","停稳，看着山下，随时可以再出发。"]],[["Same start.","起点一样。"],["Shoulders and hips throw the skis round.","靠肩膀和髋把雪板甩过去。"],["The body leans uphill and the weight goes to the wrong ski.","身体倒向山上，重心到了错误的板上。"],["You slide on further and end up facing away from the hill below.","又多滑了一段，停下时已经看不到山下。"]]]</script>
+      <noscript><p class="cue"><span lang="en">Turn on JavaScript to see the animation.</span><span lang="zh">请开启 JavaScript 查看动画。</span></p></noscript>
+    </figure>
+    <div class="notes"><div><p class="k"><span lang="en">What it feels like</span><span lang="zh">应有的感觉</span></p><p><span lang="en">Legs twist under a still jacket. Then a firm, even squeeze into the snow.</span><span lang="zh">外套不动，双腿在下面转。然后均匀有力地踩进雪里。</span></p></div><div><p class="k"><span lang="en">Drill</span><span lang="zh">练习</span></p><p><span lang="en">Gentle green, nobody below you. 5 stops to each side at walking pace, then 3 a little faster. Your weaker side goes first.</span><span lang="zh">缓的绿道，下方没人。用走路的速度左右各停 5 次，再稍快一点各停 3 次。先练较弱的一侧。</span></p></div><p class="note"><span lang="en">Always stop at the side of the run, below anyone already standing there, where people above can see you.</span><span lang="zh">永远停在雪道边上、停在已有的人下方，并确保上方的人看得到你。</span></p><div class="ready"><p class="k"><span lang="en">Ready to move on when</span><span lang="zh">可以进入下一课的标准</span></p><p><span lang="en">You stop in about two ski lengths on both sides without falling uphill.</span><span lang="zh">左右两边都能在大约两个板长内停住，不会倒向山上。</span></p>
+        <label class="done"><input type="checkbox" value="stop"><span><span lang="en">I can do this</span><span lang="zh">我能做到</span></span></label></div></div>
+    </div>
+  </section>
+<section id="steep" class="lesson-card" aria-labelledby="steep-h">
+    <header class="lh"><span class="num" aria-hidden="true">11</span><div><span class="tag next"><span lang="en">Comes next</span><span lang="zh">接下来</span></span><h2 id="steep-h"><span class="sr"><span lang="en">Lesson 11: </span><span lang="zh">第 11 课：</span></span><span lang="en">Steeper snow, falling snow, flat light</span><span lang="zh">更陡、下雪、平光</span></h2></div></header>
+    <p class="idea"><span lang="en">Make smaller, rounder turns, and keep the sideslip as your way out.</span><span lang="zh">弯做小、做圆，侧滑永远是你的退路。</span></p>
+    <div class="body">
+    <figure class="anim" data-scene="steep" data-en="Steeper, in flat light" data-zh="更陡，而且平光">
+      <figcaption id="cap-steep"><strong><span lang="en">Steeper, in flat light</span><span lang="zh">更陡，而且平光</span></strong> <span lang="en">Orange markers are the edge of the run. The eyes use them when the snow has no shadows.</span><span lang="zh">橙色标记是雪道边缘。雪面没有阴影时，用它们做参照。</span></figcaption>
+      <script type="application/json">[[["Release the same way as on the easy run. No extra push.","和缓坡上一样松刃，不要额外用力。"],["Smaller turn, same order: flat, tip, steer.","弯小一点，顺序不变：放平、立刃、转向。"],["Short time in the fall line. Look at a marker or a tree.","在滚落线上停留短一些，眼睛看标记杆或树。"],["Skis right across the hill before the next turn.","雪板完全横过来，再做下一个弯。"],["Had enough? Stay across, flatten both skis a little and slip down.","不想再转了？保持横向，双板稍微放平，慢慢侧滑下去。"]],[["The next turn starts from fear, not from balance.","因为害怕而急着换向，并没有站稳。"],["Leaning back brings the wedge out.","身体后坐，犁式就出来了。"],["Long time pointing downhill.","长时间朝着山下冲。"],["The turn is cut short, so each one is faster than the last.","弯没收完，一个比一个快。"]]]</script>
+      <noscript><p class="cue"><span lang="en">Turn on JavaScript to see the animation.</span><span lang="zh">请开启 JavaScript 查看动画。</span></p></noscript>
+    </figure>
+    <div class="notes"><div><p class="k"><span lang="en">What it feels like</span><span lang="zh">应有的感觉</span></p><p><span lang="en">Slower than you want to go. Each finish feels like a small rest.</span><span lang="zh">比你想要的更慢。每次收弯都像歇一小口气。</span></p></div><div><p class="k"><span lang="en">Drill</span><span lang="zh">练习</span></p><p><span lang="en">The first steeper roll on a run you know. 3 turns, stop at the side, breathe. Repeat 4 times. Sideslip any part you don’t like.</span><span lang="zh">选熟悉雪道上第一段稍陡的坡。滑 3 个弯，靠边停下，喘口气，重复 4 次。不喜欢的地方就侧滑下去。</span></p></div><p class="note"><span lang="en">In flat light: easier runs, slower speed, low-light lens, trees or course markers in view. Put the phone away.</span><span lang="zh">平光时：选更简单的雪道，放慢速度，换低光镜片，视野里留着树或雪道标记。手机收好。</span></p><div class="clips"><p class="k"><span lang="en">On the teachings page</span><span lang="zh">在滑雪课页面对照</span></p><ul><li><a href="../?run=steep#st-line"><span lang="en">Eyes on the jacket, 16:16</span><span lang="zh">16:16 眼睛看着那件外套</span></a></li><li><a href="../?run=steep#st-phone"><span lang="en">The phone takes the pole hand</span><span lang="zh">手机占了点杖的手</span></a></li></ul></div><div class="ready"><p class="k"><span lang="en">Ready to move on when</span><span lang="zh">可以进入下一课的标准</span></p><p><span lang="en">The wedge stays away for three sets in a row and you can sideslip out both ways.</span><span lang="zh">连续三组都没有出现犁式，而且两个方向都能侧滑脱身。</span></p>
+        <label class="done"><input type="checkbox" value="steep"><span><span lang="en">I can do this</span><span lang="zh">我能做到</span></span></label></div></div>
+    </div>
+  </section>
+<section id="carve" class="lesson-card" aria-labelledby="carve-h">
+    <header class="lh"><span class="num" aria-hidden="true">12</span><div><span class="tag next"><span lang="en">Comes next</span><span lang="zh">接下来</span></span><h2 id="carve-h"><span class="sr"><span lang="en">Lesson 12: </span><span lang="zh">第 12 课：</span></span><span lang="en">First carved turns</span><span lang="zh">第一次刻滑</span></h2></div></header>
+    <p class="idea"><span lang="en">Tip both skis and ride the edge, leaving two thin lines.</span><span lang="zh">双板立刃，沿着板刃走，留下两条细线。</span></p>
+    <div class="body">
+    <figure class="anim" data-scene="carve" data-en="Thin lines or a smear" data-zh="细线还是抹痕">
+      <figcaption id="cap-carve"><strong><span lang="en">Thin lines or a smear</span><span lang="zh">细线还是抹痕</span></strong> <span lang="en">Look at the tracks. A carved ski leaves a thin line; a skidded ski leaves a wide brush mark.</span><span lang="zh">看雪痕：刻滑留下细线，搓雪留下宽宽的抹痕。</span></figcaption>
+      <script type="application/json">[[["Skis flat, gliding. Wait.","雪板放平滑行，等一下。"],["Roll both ankles the same amount. Do not twist the feet.","双脚踝翻同样多，不要拧脚。"],["The ski’s curved side makes the turn. Stand on the outside foot.","让雪板自己的弧度完成转弯，站在外侧脚上。"],["Tails follow the tips. Let it come round before you change.","板尾跟着板尖走，等弯走完再换。"]],[["Same start.","起点一样。"],["The feet twist before the skis tip.","雪板还没立刃，脚就先拧了。"],["The tails slide out sideways.","板尾横着滑出去。"],["A wide smear and lost speed. Fine for control, not a carve.","一片抹痕，速度也掉了。用来控速没问题，但不是刻滑。"]],[["Stand a little narrower, both feet as one platform.","站姿略窄，双脚像踩在同一块板上。"],["Tip and turn more slowly than on a groomer.","立刃和转向都比压雪道上慢。"],["Weight more even, still slightly more outside. Keep moving.","两脚受力更均匀，外侧仍稍多。保持滑行。"],["Round finish, then go again before you stop.","圆圆地收弯，停下来之前接着下一个。"]]]</script>
+      <noscript><p class="cue"><span lang="en">Turn on JavaScript to see the animation.</span><span lang="zh">请开启 JavaScript 查看动画。</span></p></noscript>
+    </figure>
+    <div class="notes"><div><p class="k"><span lang="en">What it feels like</span><span lang="zh">应有的感觉</span></p><p><span lang="en">Quiet snow, no scraping sound. The ski turns you.</span><span lang="zh">雪很安静，没有刮雪声。是雪板带着你转。</span></p></div><div><p class="k"><span lang="en">Drill</span><span lang="zh">练习</span></p><p><span lang="en">Very gentle, wide green. 6 shallow turns, stop, look back at your tracks. 3 sets. If speed builds, finish the turn uphill.</span><span lang="zh">很缓、很宽的绿道。6 个浅弯后停下，回头看雪痕，做 3 组。速度起来了，就把弯往山上收完。</span></p></div><p class="note"><span lang="en">Wait until lesson 7 feels easy. Soft snow, in one line: stand a little narrower, share the weight more evenly, move more slowly, keep the turns round.</span><span lang="zh">等第 7 课变轻松了再练。软雪只记一句：站窄一点，两脚受力更均匀，动作更慢，弯保持圆。</span></p><div class="clips"><p class="k"><span lang="en">On the teachings page</span><span lang="zh">在滑雪课页面对照</span></p><ul><li><a href="../?run=hirafu#tip"><span lang="en">Tip the ski, don’t twist it</span><span lang="zh">立刃，不要拧</span></a></li></ul></div><div class="ready"><p class="k"><span lang="en">Ready to move on when</span><span lang="zh">可以进入下一课的标准</span></p><p><span lang="en">You can see two thin lines for at least three turns in a row.</span><span lang="zh">至少连续三个弯能看到两条细线。</span></p>
+        <label class="done"><input type="checkbox" value="carve"><span><span lang="en">I can do this</span><span lang="zh">我能做到</span></span></label></div></div>
+    </div>
+  </section>
+
+<section id="help" class="card">
+  <p><strong><span lang="en">A lesson with an instructor beats any web page.</span><span lang="zh">跟教练上一节课，胜过任何网页。</span></strong> <span lang="en">Show them lesson 7 and ask them to watch your first three entries.</span><span lang="zh">把第 7 课给教练看，请对方看你前三次入弯。</span></p>
+  <p><span lang="en">Lower-leg pain or numbness is not part of learning: stop and have your boots checked.</span><span lang="zh">小腿疼痛或发麻不是学习的必经过程：请停下来，找人检查雪鞋。</span></p>
+</section>
+</main>
+
+<footer>
+  <p><span lang="en">The drawings are simplified teaching diagrams, not measurements of anyone’s skiing. Repetitions and pass marks are practical targets chosen for this page.</span><span lang="zh">图示是简化的教学示意，不是对任何人滑行的测量。练习次数和过关标准是本页设定的实用目标。</span></p>
+  <p><span lang="en">Technique and terrain checked against:</span><span lang="zh">技术与地形参考：</span> PSIA-AASI Central, Alpine Resources: <a href="https://psia-c.org/education/alpine/alpine-resources/side-slip-with-edge-set/">sideslip with edge set</a>, <a href="https://psia-c.org/education/alpine/alpine-resources/wedge-turn/">wedge turn</a>, <a href="https://psia-c.org/education/alpine/alpine-resources/wedge-christie/">wedge christie</a>, <a href="https://psia-c.org/education/alpine/alpine-resources/basic-parallel/">basic parallel</a>, <a href="https://psia-c.org/education/alpine/alpine-resources/stork-turns/">stork turns</a>, <a href="https://psia-c.org/education/alpine/alpine-resources/hockey-stops/">hockey stops</a>, <a href="https://psia-c.org/education/alpine/alpine-resources/railroad-tracks/">railroad tracks</a>, <a href="https://psia-c.org/education/alpine/alpine-resources/short-radius-turns/">short radius turns</a>; PSIA-AASI Northwest: <a href="https://www.psia-nw.org/wp-content/uploads/2018/11/Skiing-Fundamentals.pdf">five skiing fundamentals (PDF)</a>, <a href="https://www.psia-nw.org/wp-content/uploads/PSIA_Alpine_Level2_SG.pdf">Alpine Level II study guide (PDF)</a>; Canadian Ski Instructors’ Alliance (CSIA): <a href="https://snowlandclub.com/wp-content/uploads/2022/12/CSIA-L1CG-EN.pdf">Level 1 candidate guide (PDF)</a>; New Generation Ski School: <a href="https://www.skinewgen.com/ski-blog/ski-tips/how-to-ski-parallel/">how to ski parallel</a>; Carv / Stomp It Tutorials: <a href="https://getcarv.com/blog/3-tips-to-carve-better-on-skis-fixing-the-a-frame">fixing the A-frame</a>; Snowplaza: <a href="https://www.snowplaza.co.uk/blog/51391-skiing-tips-poor-visibility">skiing in poor visibility</a>; Terrain: <a href="https://hanazononiseko.com/en/winter/resort/courses">Hanazono course information</a>, <a href="https://www.niseko.ne.jp/en/map/hanazono/">Niseko United: Hanazono</a>.</p>
+</footer>
+<script src="engine.js"></script>
+<script src="scenes.js"></script>
+<script src="course.js"></script>
+</body>
+</html>
